@@ -112,6 +112,12 @@ void voxelize_trim_light() {
 
     vec3 voxel_pos = scene_to_voxel_space(scene_pos);
 
+    // [Patch refl fix1] Only vertices near the middle of their block column
+    // light it. Armor that pokes a little into the next block (sleeves of an
+    // armor stand standing beside another one) would otherwise overwrite the
+    // neighbour's light in a different order each frame.
+    if (any(greaterThan(abs(fract(voxel_pos.xz) - 0.5), vec2(0.35)))) return;
+
 #ifndef SELF_LIGHTS
     // [Patch enchant light] skip trims on your own body (close around your eyes)
     vec3 from_eye = scene_pos + cameraPosition - eyePosition;

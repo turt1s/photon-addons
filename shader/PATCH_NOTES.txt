@@ -83,3 +83,13 @@ shaders.properties, lang/en_US.lang. All changes are marked "[Patch]".
    Files: include/lighting/specular_lighting.glsl, program/shadow.vsh, settings.glsl,
    shaders.properties, lang/en_US.lang. Changes are marked "[Patch refl]".
    Script: patch_reflections_trimlights.py
+
+   Fix1 (patch_enchant_light_fix1.py): the held glow light no longer flashes every
+   few seconds after the glowing item has left your hand (e.g. after attribute
+   swapping). The stored glow now carries the full frame number (rg32ui image).
+
+7b. [Patch refl fix1] (patch_reflections_trimlights_fix1.py)
+   Stable Reflections no longer fades rough surfaces (that hid reflections), caps the
+   blur, and uses an unblurred reflection in translucent passes. Trim lights: a vertex
+   only lights its block when it is near the block's middle, so a stand's sleeves
+   poking into the neighbouring block can't overwrite the other stand's light.

@@ -14,18 +14,20 @@ writeonly uniform uimage2D enchant_hand_img;
 
 void store_enchant_glow(vec3 color_srgb, float screen_x) {
     uvec3 c = uvec3(clamp(color_srgb, 0.0, 1.0) * 255.0 + 0.5);
-    uint packed_color = (uint(enchant_frame & 255) << 24u) | (c.r << 16u) | (c.g << 8u) | c.b;
-    imageStore(enchant_hand_img, ivec2(screen_x < 0.5 ? 0 : 1, 0), uvec4(packed_color));
+    uint packed_color = (c.r << 16u) | (c.g << 8u) | c.b;
+    // x = frame + 1 (0 = never written), y = colour
+    imageStore(enchant_hand_img, ivec2(screen_x < 0.5 ? 0 : 1, 0), uvec4(uint(enchant_frame) + 1u, packed_color, 0u, 0u));
 }
 #endif
 
 uniform usampler2D enchant_hand_sampler;
 
 vec3 read_enchant_glow(int slot) {
-    uint v = texelFetch(enchant_hand_sampler, ivec2(slot, 0), 0).x;
-    uint tag = v >> 24u;
-    uint now = uint(enchant_frame & 255);
-    if (v == 0u || (tag != now && tag != ((now + 255u) & 255u))) return vec3(0.0);
+    uvec2 t = texelFetch(enchant_hand_sampler, ivec2(slot, 0), 0).xy;
+    // [fix1] full frame number: only this frame's or last frame's glow counts
+    uint now = uint(enchant_frame) + 1u;
+    if (t.x == 0u || (t.x != now && t.x + 1u != now)) return vec3(0.0);
+    uint v = t.y;
     vec3 c = vec3((v >> 16u) & 255u, (v >> 8u) & 255u, v & 255u) / 255.0;
     c = c * c; // to linear (approx.)
     return c / max(max(c.r, max(c.g, c.b)), 1e-3);

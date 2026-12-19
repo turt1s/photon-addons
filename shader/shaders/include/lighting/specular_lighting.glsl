@@ -376,8 +376,9 @@ vec3 get_specular_reflections(
         }
         return reflection * material.ssr_multiplier;
     }
-#else
+#elif !defined STABLE_REFLECTIONS || !defined SSR_ROUGHNESS_SUPPORT || !defined SPECULAR_MAPPING
     // Fade reflection when rough reflections are disabled
+    // ([Patch refl fix1] not with Stable Reflections: it replaces rough ones)
     if (material.roughness > 0.05) {
         material.f0 *= 1.0 - sqr(material.roughness);
         material.ssr_multiplier = sqr(1.0 - material.roughness);
@@ -388,7 +389,11 @@ vec3 get_specular_reflections(
     // [Patch refl] No per-frame random offset, so the reflection holds still,
     // and rough surfaces get a blurred (higher mip) reflection instead of grain
     dither = 0.5;
-    int stable_mip = int(min(8.0 * (1.0 - pow8(1.0 - material.roughness)), 5.0));
+#ifdef PROGRAM_DEFERRED4
+    int stable_mip = int(min(8.0 * (1.0 - pow8(1.0 - material.roughness)), 3.0));
+#else
+    const int stable_mip = 0; // previous frame has no mipmaps in this pass
+#endif
 #else
     const int stable_mip = 0;
 #endif
