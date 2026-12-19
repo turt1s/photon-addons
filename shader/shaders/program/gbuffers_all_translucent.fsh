@@ -17,6 +17,18 @@ layout(location = 0) out vec4 refraction_data;
 layout(location = 1) out vec4 fragment_color;
 
 /* RENDERTARGETS: 3,13 */
+#elif defined PROGRAM_GBUFFERS_ENTITIES_TRANSLUCENT && defined NAMETAG_FIX
+layout(location = 0) out vec4 fragment_color;
+layout(location = 1) out vec4 nametag_coverage;
+
+/* RENDERTARGETS: 13,18 */
+#define NAMETAG_FIX_ACTIVE
+#elif defined PROGRAM_GBUFFERS_ENTITIES_TRANSLUCENT && defined NAMETAG_FIX
+layout(location = 0) out vec4 fragment_color;
+layout(location = 1) out vec4 nametag_coverage;
+
+/* RENDERTARGETS: 13,18 */
+#define NAMETAG_FIX_ACTIVE
 #else
 layout(location = 0) out vec4 fragment_color;
 
@@ -403,6 +415,11 @@ void main() {
 
     // Get material and normal
 
+#ifdef NAMETAG_FIX_ACTIVE
+    bool is_text_background = false;
+    nametag_coverage = vec4(0.0);
+#endif
+
     Material material;
     vec3 normal = tbn[2];
     vec3 normal_tangent = vec3(0.0, 0.0, 1.0);
@@ -512,6 +529,19 @@ void main() {
         // Hit mob tint
         fragment_color.rgb =
             mix(fragment_color.rgb, entityColor.rgb, entityColor.a);
+#endif
+
+#ifdef NAMETAG_FIX_ACTIVE
+        // [Patch] Nametag background: black, partly transparent vertex colour
+        // on the font's white texel
+        if (max_of(tint.rgb) < 0.5 / 255.0 && tint.a >= 0.01 && fragment_color.a >= 0.01) {
+            is_text_background = true;
+            float tex_alpha = fragment_color.a / max(tint.a, 1e-3);
+            fragment_color = vec4(
+                0.0, 0.0, 0.0,
+                tex_alpha * max(tint.a, NAMETAG_BG_MIN_OPACITY)
+            );
+        }
 #endif
 
         if (fragment_color.a < 0.1) {
@@ -693,5 +723,14 @@ void main() {
 #if defined PROGRAM_GBUFFERS_WATER
     refraction_data.xy = split_2x8(normal_tangent.x * 0.5 + 0.5);
     refraction_data.zw = split_2x8(normal_tangent.y * 0.5 + 0.5);
+#endif
+
+#ifdef NAMETAG_FIX_ACTIVE
+    // [Patch] Unlit, unfogged black box; flag the pixel so the composite pass
+    // keeps sky fog and bloom off it
+    if (is_text_background) {
+        fragment_color = vec4(0.0, 0.0, 0.0, fragment_color.a);
+        nametag_coverage = vec4(fragment_color.a, 0.0, 0.0, fragment_color.a);
+    }
 #endif
 }

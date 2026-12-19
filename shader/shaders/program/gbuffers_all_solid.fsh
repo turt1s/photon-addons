@@ -28,6 +28,16 @@ layout(
 /* RENDERTARGETS: 1,2 */
 #endif
 
+#if defined PROGRAM_GBUFFERS_ENTITIES && defined NAMETAG_FIX
+// [Patch] Before MC 26.1 Photon draws translucent entities (and nametags) with
+// this solid program. Nametag backgrounds write no depth, so over the sky the
+// deferred pass draws sky over them. Flag them so c1 can draw them there.
+layout(location = 2) out vec4 nametag_flag;
+
+/* RENDERTARGETS: 1,2,18 */
+#define NAMETAG_FIX_SOLID
+#endif
+
 in vec2 uv;
 in vec2 light_levels;
 in vec3 scene_pos;
@@ -236,6 +246,10 @@ void main() {
     bool parallax_shadow = false;
     float dither = interleaved_gradient_noise(gl_FragCoord.xy, frameCounter);
 
+#ifdef NAMETAG_FIX_SOLID
+    nametag_flag = vec4(0.0);
+#endif
+
 #if defined PROGRAM_GBUFFERS_TERRAIN && defined POM
     float view_distance = length(tangent_pos);
 
@@ -283,6 +297,21 @@ void main() {
     //--//
 
     vec4 base_color = read_tex(gtexture) * tint;
+
+#ifdef NAMETAG_FIX_SOLID
+    // [Patch] Nametag background: in 1.21.11 it is a text "effect" quad that
+    // samples the font's white texel with a black, partly transparent vertex
+    // colour. (Black text would also match, which only paints it black.)
+    if (max_of(tint.rgb) < 0.5 / 255.0 && tint.a >= 0.01 && base_color.a >= 0.01) {
+        float tex_alpha = base_color.a / max(tint.a, 1e-3);
+        base_color = vec4(
+            0.0, 0.0, 0.0,
+            tex_alpha * max(tint.a, NAMETAG_BG_MIN_OPACITY)
+        );
+        if (base_color.a >= 0.1) nametag_flag = vec4(0.0, 1.0, 0.0, 0.0);
+    }
+#endif
+
 #ifdef NORMAL_MAPPING
     vec3 normal_map = read_tex(normals).xyz;
 #endif

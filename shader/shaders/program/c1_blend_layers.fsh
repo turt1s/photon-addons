@@ -52,6 +52,9 @@ uniform sampler2D colortex7; // volumetric fog transmittance
 uniform sampler2D colortex11; // clouds history
 uniform sampler2D colortex12; // clouds data
 uniform sampler2D colortex13; // rendered translucent layer
+#ifdef NAMETAG_FIX
+uniform sampler2D colortex18; // [Patch] nametag background coverage
+#endif
 
 #ifdef SHADOW
 #ifdef AIR_FOG_COLORED_LIGHT_SHAFTS
@@ -238,6 +241,7 @@ void main() {
     }
 #endif
 
+
     bool front_is_lod_terrain = is_lod_terrain(front_depth, front_depth_lod);
     bool back_is_lod_terrain = is_lod_terrain(back_depth, back_depth_lod);
 
@@ -248,6 +252,21 @@ void main() {
 #define front_is_lod_terrain false
 #define back_is_lod_terrain false
 #define is_translucent_lod false
+#endif
+
+#ifdef NAMETAG_FIX
+    // [Patch] Nametag backgrounds don't write depth, so the fog for this pixel
+    // is computed all the way to the sky and would wash them out. Hold the
+    // translucent layer back and blend it on top after fog instead.
+    vec4 nametag_data = texelFetch(colortex18, texel, 0);
+    float nametag_coverage = nametag_data.a; // translucent path (MC 26.1+)
+    bool solid_nametag_bg = nametag_data.g > 0.5; // solid path (older MC)
+    vec4 original_translucent = translucent_color;
+    vec4 held_translucent = vec4(0.0);
+    if (nametag_coverage > 0.002) {
+        held_translucent = translucent_color;
+        translucent_color = vec4(0.0);
+    }
 #endif
 
     bool is_translucent = front_depth != back_depth;
@@ -519,5 +538,24 @@ void main() {
 #elif defined WORLD_END
     bloomy_fog = bloomy_fog * 0.5 + 0.5;
 #endif
+#endif
+
+#ifdef NAMETAG_FIX
+    if (nametag_coverage > 0.002) {
+        fragment_color =
+            fragment_color * (1.0 - held_translucent.a) + held_translucent.rgb;
+#ifdef BLOOMY_FOG
+        bloomy_fog = mix(bloomy_fog, 1.0, clamp01(nametag_coverage));
+#endif
+    }
+    // Solid-path nametag background over the sky: the sky was drawn where the
+    // box should be, so draw the (black) box here, with anything translucent
+    // in front of it on top
+    if (solid_nametag_bg && is_sky) {
+        fragment_color = original_translucent.rgb;
+#ifdef BLOOMY_FOG
+        bloomy_fog = 1.0;
+#endif
+    }
 #endif
 }

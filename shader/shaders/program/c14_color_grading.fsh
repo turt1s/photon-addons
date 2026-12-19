@@ -29,6 +29,12 @@ uniform sampler2D colortex0; // bloom tiles
 uniform sampler2D colortex3; // fog transmittance
 uniform sampler2D colortex5; // scene color
 
+#ifdef EXACT_LINE_COLORS
+uniform sampler2D colortex17; // [Patch] line overlay
+uniform sampler2D depthtex1;
+uniform vec2 view_res;
+#endif
+
 uniform float aspectRatio;
 uniform float blindness;
 uniform float darknessFactor;
@@ -43,6 +49,7 @@ uniform vec2 view_pixel_size;
 #include "/include/post_processing/tonemap_operators.glsl"
 #include "/include/utility/bicubic.glsl"
 #include "/include/utility/color.glsl"
+#include "/include/utility/encoding.glsl"
 
 // Bloom
 
@@ -223,6 +230,23 @@ void main() {
 
     scene_color = clamp01(scene_color * working_to_display_color);
     scene_color = grade_output(scene_color);
+
+#ifdef EXACT_LINE_COLORS
+    // [Patch] Draw lines (hitboxes, mod outlines) in their exact colour on top
+    // of the finished image, so lighting, bloom and the tonemap can't shift it.
+    // Lines hidden behind solid geometry or the hand stay hidden.
+    ivec2 line_texel = ivec2(uv * taau_render_scale * view_res);
+    vec4 line_data = texelFetch(colortex17, line_texel, 0);
+    if (line_data.w > 0.5) {
+        float solid_depth = texelFetch(depthtex1, line_texel, 0).x;
+        if (line_data.z <= solid_depth + 1e-5) {
+            vec2 line_rg = unpack_unorm_2x8(line_data.x);
+            vec2 line_ba = unpack_unorm_2x8(line_data.y);
+            vec3 line_color = srgb_eotf_inv(vec3(line_rg, line_ba.x));
+            scene_color = mix(scene_color, line_color, line_ba.y);
+        }
+    }
+#endif
 
 #if 0 // Tonemap plot
 	const float scale = 2.0;

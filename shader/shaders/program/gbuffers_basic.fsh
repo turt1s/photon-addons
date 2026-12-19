@@ -19,7 +19,13 @@ layout(
     location = 2
 ) out vec4 gbuffer_data_1; // detailed normal, specular map (optional)
 
+#if defined PROGRAM_GBUFFERS_LINE && defined EXACT_LINE_COLORS
+layout(location = 3) out vec4 line_overlay; // packed sRGB colour + alpha, depth
+
+/* RENDERTARGETS: 0,1,2,17 */
+#else
 /* RENDERTARGETS: 0,1,2 */
+#endif
 
 flat in vec2 light_levels;
 flat in vec4 tint;
@@ -89,6 +95,21 @@ void main() {
 
     if (renderStage == MC_RENDER_STAGE_OUTLINE) {
         scene_color.rgb *= 1.0 + BOX_EMISSION;
+    }
+#endif
+
+#if defined PROGRAM_GBUFFERS_LINE && defined EXACT_LINE_COLORS
+    // [Patch] Store the line's exact colour so it can be drawn on top after
+    // tonemapping. The block selection outline keeps Photon's own handling.
+    if (renderStage != MC_RENDER_STAGE_OUTLINE) {
+        line_overlay = vec4(
+            pack_unorm_2x8(clamp01(base_color.rg)),
+            pack_unorm_2x8(clamp01(base_color.b), clamp01(tint.a)),
+            gl_FragCoord.z,
+            1.0
+        );
+    } else {
+        line_overlay = vec4(0.0);
     }
 #endif
 

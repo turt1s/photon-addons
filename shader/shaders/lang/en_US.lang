@@ -748,3 +748,11 @@ option.BOX_EMISSION             = Emission
 option.BOX_EMISSION.comment     = Scales color past 1. Requires bloom.
 option.BOX_LINE_WIDTH           = Line Width
 
+
+# [Patch] exact line colours / nametag fix
+option.EXACT_LINE_COLORS = Exact Line Colors
+option.EXACT_LINE_COLORS.comment = Draws hitboxes and other mod/debug lines in their exact colour on top of the image, skipping lighting, bloom and tonemapping. Does not affect the block selection outline.
+option.NAMETAG_FIX = Nametag Fix
+option.NAMETAG_FIX.comment = Stops sky fog and bloom from washing out nametag backgrounds, so names stay readable against the sky.
+option.NAMETAG_BG_MIN_OPACITY = Min. Nametag Background
+option.NAMETAG_BG_MIN_OPACITY.comment = Makes nametag backgrounds at least this opaque. 0 uses Minecraft's Text Background Opacity setting.

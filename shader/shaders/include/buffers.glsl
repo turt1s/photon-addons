@@ -40,6 +40,15 @@ const vec4 colortex3ClearColor = vec4(0.0, 0.0, 0.0, 0.0);
 const vec4 colortex13ClearColor = vec4(0.0, 0.0, 0.0, 0.0);
 const vec4 shadowcolor0ClearColor = vec4(0.0, 0.0, 0.0, 0.0);
 
+// [Patch] Exact line colours: sRGB line colour + alpha (packed) and depth (line -> c14)
+const int colortex17Format = RGBA32F;
+const bool colortex17Clear = true;
+const vec4 colortex17ClearColor = vec4(0.0, 0.0, 0.0, 0.0);
+// [Patch] Nametag background coverage (entities translucent -> c1)
+const int colortex18Format = RGBA8;
+const bool colortex18Clear = true;
+const vec4 colortex18ClearColor = vec4(0.0, 0.0, 0.0, 0.0);
+
 #ifdef VOXY 
 // Ty Cortex for the extra color textures! 
 const int colortex16Format = RGBA16; // Voxy water gbuffer data 

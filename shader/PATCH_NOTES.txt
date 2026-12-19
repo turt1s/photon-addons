@@ -1,0 +1,22 @@
+Photon v1.3 (v1.3-maintenance branch, commit 90451cc) with two patches.
+
+1. Exact line colours (Options > Misc > Box > Exact Line Colors, on by default)
+   Hitboxes and other mod/debug lines are drawn in their exact colour on top of the
+   finished image, so lighting, bloom and the tonemap can't turn red into orange.
+   Lines behind blocks or your hand stay hidden. The block selection outline keeps
+   Photon's own Box settings.
+   Files: program/gbuffers_basic.fsh, program/c14_color_grading.fsh
+
+2. Nametag fix (Options > Misc > Box > Nametag Fix, on by default)
+   Nametag backgrounds don't write depth, so Photon worked out the fog for those
+   pixels all the way to the sky and washed the box out. Now the box is drawn after
+   fog and kept out of bloomy fog. "Min. Nametag Background" can force a darker box
+   (0 = use Minecraft's Text Background Opacity).
+   On Minecraft before 26.1, Photon draws nametags with its solid entity shader
+   (gbuffers_entities), so over the sky the box was replaced by the sky itself.
+   Patch v2/v3 flags those boxes (v3: detect the 1.21.11 text-effect background quad) and draws them over the sky in c1.
+   Files: program/gbuffers_all_solid.fsh, program/gbuffers_all_translucent.fsh,
+   program/c1_blend_layers.fsh
+
+Shared: include/buffers.glsl (colortex17, colortex18), settings.glsl,
+shaders.properties, lang/en_US.lang. All changes are marked "[Patch]".
