@@ -1,0 +1,12 @@
+{
+  "pack": {
+    "description": "\u00a76Glowing Trim Items\n\u00a77Trims glow on dropped/held armor (patched Photon)",
+    "pack_format": 15,
+    "supported_formats": [
+      15,
+      128
+    ],
+    "min_format": 15,
+    "max_format": 128
+  }
+}
