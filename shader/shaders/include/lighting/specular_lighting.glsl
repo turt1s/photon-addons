@@ -313,7 +313,7 @@ vec3 get_specular_reflections(
     screen_pos = view_to_screen_space(SSRT_PROJECTION_MATRIX, view_pos, true);
 #endif
 
-#if defined SSR_ROUGHNESS_SUPPORT && defined SPECULAR_MAPPING
+#if defined SSR_ROUGHNESS_SUPPORT && defined SPECULAR_MAPPING && !defined STABLE_REFLECTIONS
     if (!is_water) { // Rough reflection
         float mip_level =
             min(8.0 * (1.0 - pow8(1.0 - material.roughness)), 5.0);
@@ -384,6 +384,15 @@ vec3 get_specular_reflections(
     }
 #endif
 
+#ifdef STABLE_REFLECTIONS
+    // [Patch refl] No per-frame random offset, so the reflection holds still,
+    // and rough surfaces get a blurred (higher mip) reflection instead of grain
+    dither = 0.5;
+    int stable_mip = int(min(8.0 * (1.0 - pow8(1.0 - material.roughness)), 5.0));
+#else
+    const int stable_mip = 0;
+#endif
+
     // Mirror-like reflections
 
     vec3 ray_dir = reflect(world_dir, normal);
@@ -416,7 +425,7 @@ vec3 get_specular_reflections(
         skylight,
         SSR_INTERSECTION_STEPS_SMOOTH,
         SSR_REFINEMENT_STEPS,
-        0
+        stable_mip
     );
     reflection *= albedo_tint * fresnel;
 

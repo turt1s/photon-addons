@@ -19,6 +19,7 @@
 #ifdef HANDHELD_LIGHTING
 #include "/include/lighting/handheld_lighting.glsl"
 #endif
+#include "/include/lighting/enchant_light.glsl" // [Patch enchant light]
 
 #if !defined WORLD_OVERWORLD
 #undef CLOUD_SHADOWS
@@ -269,6 +270,9 @@ vec3 get_diffuse_lighting(
 
 #ifdef HANDHELD_LIGHTING
     lighting += get_handheld_lighting(scene_pos, ao);
+#endif
+#ifdef ENCHANT_LIGHTS_ACTIVE
+    lighting += get_enchant_hand_lighting(scene_pos, ao); // [Patch enchant light]
 #endif
 
     lighting += material.emission * emission_scale;

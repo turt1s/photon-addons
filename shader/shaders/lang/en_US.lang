@@ -788,3 +788,11 @@ option.ENCHANT_GLOW = Enchant Glow
 option.ENCHANT_GLOW.comment = Enchantment Outlines glows emit light and bloom in their own colour. Off = Photon's normal look.
 option.ENCHANT_GLOW_STRENGTH = Enchant Glow Brightness
 option.ENCHANT_GLOW_STRENGTH.comment = 0 hides the glow, below 1 fades it, 1 is a normal glow, above 1 is brighter with more bloom.
+
+# [Patch refl]
+option.STABLE_REFLECTIONS = Stable Reflections
+option.STABLE_REFLECTIONS.comment = Replaces the grainy, shimmering rough reflections with one steady reflection that is blurred by surface roughness. Turn off for Photon's original noisy rough reflections.
+option.ENCHANT_LIGHTS = Held Glow Emits Light
+option.ENCHANT_LIGHTS.comment = An enchanted item in your hand lights up the area around you in its glow colour (first person, your own hands).
+option.ENCHANT_LIGHT_STRENGTH = Held Glow Light Strength
+option.ENCHANT_LIGHT_STRENGTH.comment = How bright and far the light from a held enchanted item reaches.

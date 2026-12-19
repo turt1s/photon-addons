@@ -115,6 +115,8 @@ uniform vec4 entityColor;
 
 #include "/include/misc/material_fix.glsl"
 #include "/include/misc/material_masks.glsl"
+#include "/include/lighting/colors/blocklight_color.glsl"
+#include "/include/lighting/enchant_light.glsl" // [Patch enchant light]
 #include "/include/utility/dithering.glsl"
 #include "/include/utility/encoding.glsl"
 #include "/include/utility/fast_math.glsl"
@@ -417,6 +419,9 @@ void main() {
     if (abs(read_tex(gtexture).a * 255.0 - 200.0) < 0.75) {
         if (ENCHANT_GLOW_STRENGTH < 0.005) { discard; return; }
         new_material_mask = MATERIAL_ENCHANT_GLOW;
+#if defined ENCHANT_LIGHTS_ACTIVE && defined PROGRAM_GBUFFERS_HAND
+        store_enchant_glow(read_tex(gtexture).rgb, gl_FragCoord.x * view_pixel_size.x);
+#endif
     }
 #endif
 #define material_mask new_material_mask

@@ -179,6 +179,8 @@ vec3 light_color, ambient_color;
 #include "/include/lighting/specular_lighting.glsl"
 #include "/include/misc/lod_mod_support.glsl"
 #include "/include/misc/material_masks.glsl"
+#include "/include/lighting/colors/blocklight_color.glsl"
+#include "/include/lighting/enchant_light.glsl" // [Patch enchant light]
 #include "/include/misc/purkinje_shift.glsl"
 #include "/include/surface/material.glsl"
 #include "/include/surface/water_normal.glsl"
@@ -554,6 +556,9 @@ void main() {
         // [Patch enchant] Enchantment Outlines glow texels have alpha 200
         if (abs(texture(gtexture, uv, lod_bias).a * 255.0 - 200.0) < 0.75) {
             glow_mask = MATERIAL_ENCHANT_GLOW;
+#if defined ENCHANT_LIGHTS_ACTIVE && defined PROGRAM_GBUFFERS_HAND_WATER
+            store_enchant_glow(texture(gtexture, uv, lod_bias).rgb, gl_FragCoord.x * view_pixel_size.x);
+#endif
             fragment_color.a *= clamp01(ENCHANT_GLOW_STRENGTH);
             if (fragment_color.a < 0.01) { discard; return; }
         }

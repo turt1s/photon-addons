@@ -100,6 +100,16 @@ void voxelize_trim_light() {
 
     vec3 view_pos = transform(gl_ModelViewMatrix, gl_Vertex.xyz);
     vec3 scene_pos = transform(shadowModelViewInverse, view_pos);
+
+    // [Patch refl] Armor vertices sit on box faces, often exactly on a block
+    // boundary (boots on the floor). Rounding then flips them between voxels
+    // from frame to frame, and next to another armor stand the two lights
+    // overwrite each other, so the light flickers. Step 0.2 blocks inward
+    // along the face normal so each vertex lands inside its own armor.
+    vec3 normal_view = normalize(gl_NormalMatrix * gl_Normal);
+    vec3 normal_scene = mat3(shadowModelViewInverse) * normal_view;
+    scene_pos -= 0.2 * normal_scene;
+
     vec3 voxel_pos = scene_to_voxel_space(scene_pos);
 
     if (is_inside_voxel_volume(voxel_pos)) {

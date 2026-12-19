@@ -58,3 +58,25 @@ shaders.properties, lang/en_US.lang. All changes are marked "[Patch]".
    include/misc/material_masks.glsl, include/surface/material.glsl,
    program/gbuffers_all_solid.fsh, program/gbuffers_all_translucent.fsh.
    All changes are marked "[Patch enchant]".
+
+6. Held enchant glow emits light (Options > Materials > Enchantment Glow, on by default)
+   While an item with an Enchantment Outlines glow is in your hand (first person),
+   the area around you is lit in the glow's colour. The hand shaders store the glow
+   colour in a tiny custom image (enchant_hand_img, one slot per hand); lighting
+   reads it this frame or the last. Options: Held Glow Emits Light, Held Glow Light
+   Strength. Works without Colored Lights or Handheld Lighting.
+   Files: include/lighting/enchant_light.glsl (new), include/lighting/diffuse_lighting.glsl,
+   program/gbuffers_all_solid.fsh, program/gbuffers_all_translucent.fsh,
+   world*/gbuffers_hand*.fsh (image extension), settings.glsl, shaders.properties,
+   lang/en_US.lang. All changes are marked "[Patch enchant light]".
+
+7. Stable reflections (Options > Reflections > Stable Reflections, on by default)
+   Photon's rough reflections fire a few random rays per pixel per frame, which shows
+   up as moving grain, worst when a bright glowing player is reflected. This uses one
+   steady ray instead, blurred by the surface's roughness, with no per-frame jitter.
+   Also: armor trim lights are written into the voxel inside the armor (0.2 blocks in
+   from each face) instead of on the face, so they no longer flip between voxels or
+   overwrite a neighbouring armor stand's light every frame.
+   Files: include/lighting/specular_lighting.glsl, program/shadow.vsh, settings.glsl,
+   shaders.properties, lang/en_US.lang. Changes are marked "[Patch refl]".
+   Script: patch_reflections_trimlights.py
