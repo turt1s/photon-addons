@@ -112,6 +112,12 @@ void voxelize_trim_light() {
 
     vec3 voxel_pos = scene_to_voxel_space(scene_pos);
 
+#ifndef SELF_LIGHTS
+    // [Patch enchant light] skip trims on your own body (close around your eyes)
+    vec3 from_eye = scene_pos + cameraPosition - eyePosition;
+    if (length(from_eye.xz) < 0.7 && from_eye.y > -2.1 && from_eye.y < 0.6) return;
+#endif
+
     if (is_inside_voxel_volume(voxel_pos)) {
         // +128 = transparent light source (does not block other light)
         imageStore(

@@ -6,7 +6,7 @@
 
 uniform int enchant_frame;
 
-#if defined ENCHANT_GLOW && defined ENCHANT_LIGHTS && defined IS_IRIS
+#if defined ENCHANT_GLOW && defined ENCHANT_LIGHTS && defined SELF_LIGHTS && defined IS_IRIS
 #define ENCHANT_LIGHTS_ACTIVE
 
 #if defined PROGRAM_GBUFFERS_HAND || defined PROGRAM_GBUFFERS_HAND_WATER

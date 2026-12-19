@@ -65,6 +65,9 @@ shaders.properties, lang/en_US.lang. All changes are marked "[Patch]".
    colour in a tiny custom image (enchant_hand_img, one slot per hand); lighting
    reads it this frame or the last. Options: Held Glow Emits Light, Held Glow Light
    Strength. Works without Colored Lights or Handheld Lighting.
+   Light From Yourself (also on the Glowing Armor Trims screen): off = no light from
+   your held item or the trims on your own armor (trims within ~0.7 blocks of your
+   eyes are skipped); trims on other players still light up. Also touches program/shadow.vsh.
    Files: include/lighting/enchant_light.glsl (new), include/lighting/diffuse_lighting.glsl,
    program/gbuffers_all_solid.fsh, program/gbuffers_all_translucent.fsh,
    world*/gbuffers_hand*.fsh (image extension), settings.glsl, shaders.properties,
