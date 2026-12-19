@@ -1,0 +1,18 @@
+{
+  "pack": {
+    "pack_format": 34,
+    "supported_formats": [
+      34,
+      84
+    ],
+    "min_format": [
+      34,
+      0
+    ],
+    "max_format": [
+      84,
+      0
+    ],
+    "description": "\u00a7bOres + outlines glow \u00a77(Highlighted Ores by FIRESTAR09_10)"
+  }
+}
