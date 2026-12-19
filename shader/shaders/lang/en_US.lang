@@ -807,3 +807,9 @@ option.DROPPED_GLOW_STRENGTH.comment = Glow on enchanted items that aren't in yo
 option.DROPPED_GLOW_LIGHTS = Dropped Glow Emits Light
 option.DROPPED_GLOW_LIGHTS.comment = Items lying on the ground give off light: enchanted items and light items (torches, glowstone, lanterns...) a dim light in their colour, trimmed armor its full trim light. Needs Lighting > Colored Lights on.
 option.DROPPED_GLOW_LIGHT_STRENGTH = Dropped Glow Light Strength
+
+# [Patch refl offscreen]
+option.OFFSCREEN_REFLECTIONS = Off-screen Reflections
+option.OFFSCREEN_REFLECTIONS.comment = Reflections normally only show what is on screen. This keeps a soft, coloured reflection of nearby lights (lava, glowstone, torches, glowing trims) when they leave the screen. Needs Colored Lights.
+option.OFFSCREEN_REFLECTION_STRENGTH = Off-screen Reflection Strength
+option.OFFSCREEN_REFLECTION_STRENGTH.comment = Brightness of the off-screen light reflections. Raise it if reflections still fade when you tilt your view, lower it if surfaces look too glowy.

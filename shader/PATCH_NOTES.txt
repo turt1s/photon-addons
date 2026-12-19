@@ -119,3 +119,10 @@ shaders.properties, lang/en_US.lang. All changes are marked "[Patch]".
    resource pack) glow at full trim strength held or dropped, light the area when held,
    and dropped they use the full trim light. Glow alpha tests use texture LOD 0, and
    dropped items are searched over each whole face. Light table widened to 72.
+
+8. Off-screen reflections (Reflections > Off-screen Reflections, on; needs Colored Lights)
+   Screen-space reflections can only reflect what is on screen. Where the screen has
+   nothing to reflect, the reflected ray is marched through the colored light volume
+   and the brightest light it passes is used, so lava, glowstone, torches and glowing
+   trims keep a soft coloured reflection when they leave the screen.
+   Off-screen Reflection Strength slider. Script: patch_offscreen_reflections.py

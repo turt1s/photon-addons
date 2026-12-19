@@ -417,6 +417,8 @@ const float wetnessHalflife         = 70.0;
   #define ENVIRONMENT_REFLECTIONS
   #define SKY_REFLECTIONS
   #define SSR_ROUGHNESS_SUPPORT
+  #define OFFSCREEN_REFLECTIONS // [Patch refl offscreen] Keep a soft reflection of lights that are off screen (needs Colored Lights)
+  #define OFFSCREEN_REFLECTION_STRENGTH 4.0 // [0.0 1.0 2.0 3.0 4.0 6.0 8.0 12.0 16.0]
   #define STABLE_REFLECTIONS // [Patch refl] One steady reflection ray, blurred by roughness, instead of noisy random rays
   #define SSR_RAY_COUNT 4 // [1 2 3 4 5 6 7 8]
   #define SSR_INTERSECTION_STEPS_SMOOTH 16 // [4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32]

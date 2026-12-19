@@ -196,6 +196,35 @@ vec3 get_sky_reflection(vec3 ray_dir, float skylight, vec3 hit_pos) {
 #endif
 }
 
+#if defined OFFSCREEN_REFLECTIONS && defined COLORED_LIGHTS && \
+    defined INCLUDE_LIGHTING_LPV_BLOCKLIGHT
+#define OFFSCREEN_REFLECTIONS_ACTIVE
+// [Patch refl offscreen] March the reflected ray through the colored light
+// volume and keep the brightest light it passes, minus the light that is
+// already at the surface (so evenly lit areas don't turn glowy).
+vec3 lpv_reflection_fallback(vec3 world_pos, vec3 ray_dir) {
+    vec3 scene_pos = world_pos - cameraPosition;
+    vec3 start = scene_to_voxel_space(scene_pos);
+    if (!is_inside_voxel_volume(start)) return vec3(0.0);
+
+    vec3 base = sqrt(read_lpv_linear(clamp01(start / vec3(voxel_volume_size))));
+    vec3 brightest = vec3(0.0);
+
+    for (int i = 1; i <= 16; ++i) {
+        vec3 voxel_pos =
+            scene_to_voxel_space(scene_pos + ray_dir * (0.75 * float(i)));
+        if (!is_inside_voxel_volume(voxel_pos)) break;
+        vec3 light =
+            sqrt(read_lpv_linear(clamp01(voxel_pos / vec3(voxel_volume_size))));
+        brightest = max(brightest, light);
+    }
+
+    float fade = 1.0 - lpv_distance_fade(scene_pos);
+    return max0(brightest - 0.7 * base) *
+        (1.25 * BLOCKLIGHT_I * OFFSCREEN_REFLECTION_STRENGTH) * fade;
+}
+#endif
+
 vec3 trace_specular_ray(
     vec3 screen_pos,
     vec3 view_pos,
@@ -228,7 +257,12 @@ vec3 trace_specular_ray(
 #ifdef SKY_REFLECTIONS
     vec3 sky_reflection = get_sky_reflection(ray_dir, skylight, hit_pos);
 #else
-    const vec3 sky_reflection = vec3(0.0);
+    vec3 sky_reflection = vec3(0.0);
+#endif
+
+#ifdef OFFSCREEN_REFLECTIONS_ACTIVE
+    // [Patch refl offscreen] used wherever the screen has nothing to reflect
+    sky_reflection += lpv_reflection_fallback(world_pos, ray_dir);
 #endif
 
     if (hit) {
