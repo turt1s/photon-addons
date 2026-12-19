@@ -766,3 +766,17 @@ option.TRIM_GLOW_STRENGTH = Trim Glow Strength
 option.TRIM_GLOW_STRENGTH.comment = How bright the trims glow.
 option.TRIM_LIGHTS = Trims Emit Light
 option.TRIM_LIGHTS.comment = Worn trims light up blocks around the wearer in the trim's colour. Needs Colored Lights (Lighting screen) and Shadows on.
+
+# [Patch ores] glowing ores
+screen.ores=Glowing Ores
+screen.ores.comment=Ores glow and light up caves. Glow pattern comes from a labPBR resource pack (e.g. Glowing Ores) or from the ore colours.
+option.ORE_GLOW=Ore Glow
+option.ORE_GLOW.comment=Make the ore pixels of ore blocks glow.
+option.ORE_GLOW_SOURCE=Glow Pattern
+option.ORE_GLOW_SOURCE.comment=Resource Pack: only pixels marked emissive in the pack's _s textures glow (Specular Mapping does not need to be on). Auto: coloured ore pixels glow, no pack needed.
+value.ORE_GLOW_SOURCE.0=Resource Pack
+value.ORE_GLOW_SOURCE.1=Auto
+option.ORE_GLOW_STRENGTH=Ore Glow Strength
+option.ORE_LIGHTS=Ores Emit Light
+option.ORE_LIGHTS.comment=Ores light up their surroundings in their own colour. Needs Lighting > Colored Lights on.
+option.ORE_LIGHT_STRENGTH=Ore Light Strength

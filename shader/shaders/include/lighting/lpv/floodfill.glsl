@@ -3,13 +3,23 @@
 
 #include "voxelization.glsl"
 
-bool is_emitter(uint block_id) { return 32u <= block_id && block_id < 64u; }
+// [Patch ores] Ore blocks (81-91) also emit light
+bool is_ore_emitter(uint block_id) {
+#ifdef ORE_LIGHTS
+    return 81u <= block_id && block_id < 92u;
+#else
+    return false;
+#endif
+}
+
+bool is_emitter(uint block_id) { return (32u <= block_id && block_id < 64u) || is_ore_emitter(block_id); }
 
 bool is_translucent(uint block_id) { return 64u <= block_id && block_id < 80u; }
 
 vec3 get_emitted_light(uint block_id) {
     if (is_emitter(block_id)) {
-        return texelFetch(light_data_sampler, ivec2(int(block_id) - 32, 0), 0)
+        int index = is_ore_emitter(block_id) ? int(block_id) - 81 + 32 : int(block_id) - 32; // [Patch ores]
+        return texelFetch(light_data_sampler, ivec2(index, 0), 0)
             .rgb;
     } else {
         return vec3(0.0);

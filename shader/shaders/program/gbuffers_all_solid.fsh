@@ -73,7 +73,7 @@ uniform sampler2D gtexture;
 uniform sampler2D normals;
 #endif
 
-#if defined SPECULAR_MAPPING
+#if defined SPECULAR_MAPPING || (defined ORE_GLOW && ORE_GLOW_SOURCE == 0 && defined PROGRAM_GBUFFERS_TERRAIN) // [Patch ores]
 uniform sampler2D specular;
 #endif
 
@@ -413,6 +413,29 @@ void main() {
 #if defined PROGRAM_GBUFFERS_ENTITIES || defined PROGRAM_GBUFFERS_HAND
     uint new_material_mask = fix_material_mask();
 #define material_mask new_material_mask
+#endif
+
+#if defined PROGRAM_GBUFFERS_TERRAIN
+    // [Patch ores] Ore blocks (81-91): keep the ore id only on pixels that
+    // should glow, everything else is shaded like plain stone.
+    uint ore_material_mask = material_mask;
+    if (81u <= ore_material_mask && ore_material_mask < 92u) {
+        bool ore_glows = false;
+#if defined ORE_GLOW && ORE_GLOW_SOURCE == 0
+        // labPBR: specular alpha 1-254 = emissive
+        float ore_emission = read_tex(specular).a;
+        ore_glows = ore_emission > 0.5 / 255.0 && ore_emission < 254.5 / 255.0;
+#elif defined ORE_GLOW
+        vec3 ore_color = read_tex(gtexture).rgb;
+        float ore_chroma = max_of(ore_color) - min_of(ore_color);
+        float ore_luma = dot(ore_color, vec3(0.299, 0.587, 0.114));
+        if (ore_material_mask == 81u) ore_glows = ore_luma < 0.22;      // coal: dark specks
+        else if (ore_material_mask == 89u) ore_glows = ore_luma > 0.70; // quartz: white specks
+        else ore_glows = ore_chroma > 0.16;
+#endif
+        if (!ore_glows) ore_material_mask = 0u;
+    }
+#define material_mask ore_material_mask
 #endif
 
     gbuffer_data_0.x = pack_unorm_2x8(base_color.rg);

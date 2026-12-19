@@ -1,7 +1,7 @@
 #if !defined INCLUDE_LIGHTING_LPV_LIGHT_COLORS
 #define INCLUDE_LIGHTING_LPV_LIGHT_COLORS
 
-const vec3[32] light_color = vec3[32](
+const vec3[48] light_color = vec3[48](
     vec3(1.00, 1.00, 1.00) * 12.0, // Strong white light
     vec3(1.00, 1.00, 1.00) * 6.0, // Medium white light
     vec3(1.00, 1.00, 1.00) * 1.0, // Weak white light
@@ -33,7 +33,20 @@ const vec3[32] light_color = vec3[32](
     vec3(0.85, 1.3, 1.0) * 3.9, // Copper torch and lanterns
     vec3(1.00, 0.57, 0.30) * 8.0, // Copper Bulbs
     vec3(0.60, 0.10, 1.00) * 12.0, // Nether portal
-    vec3(0.0) // End portal
+    vec3(0.0), // End portal
+    // [Patch ores] Ore lights (block ids 81-91 -> index 32-42)
+    vec3(0.70, 0.70, 0.80) * 1.0 * ORE_LIGHT_STRENGTH, // Coal ore
+    vec3(1.00, 0.78, 0.62) * 2.0 * ORE_LIGHT_STRENGTH, // Iron ore
+    vec3(1.00, 0.50, 0.25) * 2.0 * ORE_LIGHT_STRENGTH, // Copper ore
+    vec3(1.00, 0.78, 0.20) * 2.5 * ORE_LIGHT_STRENGTH, // Gold ore
+    vec3(1.00, 0.12, 0.06) * 2.5 * ORE_LIGHT_STRENGTH, // Redstone ore (unlit)
+    vec3(0.20, 0.35, 1.00) * 2.5 * ORE_LIGHT_STRENGTH, // Lapis ore
+    vec3(0.30, 0.95, 1.00) * 3.0 * ORE_LIGHT_STRENGTH, // Diamond ore
+    vec3(0.20, 1.00, 0.40) * 3.0 * ORE_LIGHT_STRENGTH, // Emerald ore
+    vec3(1.00, 0.95, 0.90) * 1.5 * ORE_LIGHT_STRENGTH, // Nether quartz ore
+    vec3(1.00, 0.75, 0.20) * 2.0 * ORE_LIGHT_STRENGTH, // Nether gold ore
+    vec3(0.90, 0.55, 0.40) * 2.0 * ORE_LIGHT_STRENGTH, // Ancient debris
+    vec3(0.0), vec3(0.0), vec3(0.0), vec3(0.0), vec3(0.0)
 );
 
 const vec3[16] tint_color = vec3[16](

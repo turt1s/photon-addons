@@ -33,3 +33,17 @@ shaders.properties, lang/en_US.lang. All changes are marked "[Patch]".
    Files: item.properties, include/vertex/utility.glsl, program/gbuffers_all_solid.vsh,
    include/surface/material.glsl, program/shadow.vsh, settings.glsl,
    shaders.properties, lang/en_US.lang. All changes are marked "[Patch trims]".
+
+4. Glowing ores (Options > Materials > Glowing Ores, on by default)
+   Ore blocks get their own block ids (block.properties 10081-10091: coal, iron,
+   copper, gold, unlit redstone, lapis, diamond, emerald, nether quartz, nether gold,
+   ancient debris). Only the ore pixels glow; the stone part is shaded as normal.
+   Glow Pattern: "Resource Pack" (default) glows the pixels the pack marks emissive
+   in its labPBR _s textures (Glowing Ores / Glowing Highlighted Ores packs), read
+   even with Specular Mapping off. "Auto" picks the coloured ore pixels, no pack.
+   "Ores Emit Light" adds ores to the colored light volume in their own colour
+   (needs Lighting > Colored Lights). Ore Glow Strength / Ore Light Strength.
+   Files: block.properties, settings.glsl, shaders.properties, lang/en_US.lang,
+   program/gbuffers_all_solid.fsh, include/surface/material.glsl,
+   include/lighting/lpv/light_colors.glsl, include/lighting/lpv/floodfill.glsl,
+   program/lpv/setup.csh. All changes are marked "[Patch ores]".

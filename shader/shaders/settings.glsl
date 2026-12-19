@@ -385,6 +385,13 @@ const float wetnessHalflife         = 70.0;
   #define HARDCODED_SSS
   #define RAIN_PUDDLES
 
+// [Patch ores] Glowing ores
+  #define ORE_GLOW
+  #define ORE_GLOW_SOURCE 0 // [0 1]
+  #define ORE_GLOW_STRENGTH 1.00 // [0.00 0.10 0.20 0.30 0.40 0.50 0.60 0.70 0.80 0.90 1.00 1.25 1.50 1.75 2.00 2.50 3.00 4.00 5.00]
+  #define ORE_LIGHTS
+  #define ORE_LIGHT_STRENGTH 1.00 // [0.00 0.10 0.20 0.30 0.40 0.50 0.60 0.70 0.80 0.90 1.00 1.25 1.50 1.75 2.00 2.50 3.00 4.00 5.00]
+
 // Resource Pack Settings
 
   #define TEXTURE_FORMAT TEXTURE_FORMAT_LAB // [TEXTURE_FORMAT_LAB TEXTURE_FORMAT_OLD]
@@ -626,3 +633,10 @@ const float wetnessHalflife         = 70.0;
 #endif
 
 #endif // SETTINGS_INCLUDED
+
+// [Patch ores]
+#ifdef ORE_GLOW
+#endif
+
+#ifdef ORE_LIGHTS
+#endif

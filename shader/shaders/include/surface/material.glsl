@@ -813,6 +813,30 @@ Material material_from(
         }
     }
 
+#ifdef ORE_GLOW
+    // [Patch ores] Glowing ore pixels (only glowing pixels keep ids 81-91)
+    if (81u <= material_mask && material_mask < 92u) {
+        const vec3[11] ore_glow_color = vec3[11](
+            vec3(0.70, 0.70, 0.80), // Coal
+            vec3(1.00, 0.78, 0.62), // Iron
+            vec3(1.00, 0.50, 0.25), // Copper
+            vec3(1.00, 0.78, 0.20), // Gold
+            vec3(1.00, 0.12, 0.06), // Redstone
+            vec3(0.20, 0.35, 1.00), // Lapis
+            vec3(0.30, 0.95, 1.00), // Diamond
+            vec3(0.20, 1.00, 0.40), // Emerald
+            vec3(1.00, 0.95, 0.90), // Nether quartz
+            vec3(1.00, 0.75, 0.20), // Nether gold
+            vec3(0.90, 0.55, 0.40)  // Ancient debris
+        );
+        vec3 glow = ore_glow_color[material_mask - 81u];
+        // Tint by the texture so the ore's own shading shows, but keep dark
+        // pixels (coal, outlines) bright enough to read.
+        material.emission = ORE_GLOW_STRENGTH * glow *
+            (0.35 + 0.65 * max(albedo_sqrt, vec3(0.6 * max_of(albedo_sqrt))));
+    }
+#endif
+
     if (64u <= material_mask && material_mask < 80u) {
 // Stained glass, honey and slime
 #ifdef HARDCODED_SPECULAR
