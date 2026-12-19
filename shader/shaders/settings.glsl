@@ -595,8 +595,11 @@ const float wetnessHalflife         = 70.0;
   #define ENCHANT_LIGHT_STRENGTH 1.00 // [0.10 0.25 0.50 0.75 1.00 1.25 1.50 2.00 2.50 3.00 4.00 5.00]
 #ifdef ENCHANT_LIGHTS
 #endif
-  #define SELF_LIGHTS
-#ifdef SELF_LIGHTS
+  #define SELF_LIGHTS 0 // [0 1 2 3]
+  #define DROPPED_GLOW_STRENGTH 0.50 // [0.00 0.10 0.20 0.30 0.40 0.50 0.60 0.70 0.80 0.90 1.00]
+  #define DROPPED_GLOW_LIGHTS
+  #define DROPPED_GLOW_LIGHT_STRENGTH 1.00 // [0.25 0.50 0.75 1.00 1.50 2.00 3.00]
+#ifdef DROPPED_GLOW_LIGHTS
 #endif
 
 // [Patch trims] Glowing armor trims

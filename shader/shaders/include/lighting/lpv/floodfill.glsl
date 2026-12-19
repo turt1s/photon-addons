@@ -12,13 +12,16 @@ bool is_ore_emitter(uint block_id) {
 #endif
 }
 
-bool is_emitter(uint block_id) { return (32u <= block_id && block_id < 64u) || is_ore_emitter(block_id); }
+// [Patch enchant dropped] dropped enchanted items (written from shadow_entities)
+bool is_dropped_glow_emitter(uint block_id) { return 92u <= block_id && block_id < 108u; }
+
+bool is_emitter(uint block_id) { return (32u <= block_id && block_id < 64u) || is_ore_emitter(block_id) || is_dropped_glow_emitter(block_id); }
 
 bool is_translucent(uint block_id) { return 64u <= block_id && block_id < 80u; }
 
 vec3 get_emitted_light(uint block_id) {
     if (is_emitter(block_id)) {
-        int index = is_ore_emitter(block_id) ? int(block_id) - 81 + 32 : int(block_id) - 32; // [Patch ores]
+        int index = is_dropped_glow_emitter(block_id) ? int(block_id) - 92 + 48 : is_ore_emitter(block_id) ? int(block_id) - 81 + 32 : int(block_id) - 32; // [Patch ores] [Patch enchant dropped]
         return texelFetch(light_data_sampler, ivec2(index, 0), 0)
             .rgb;
     } else {
@@ -111,6 +114,13 @@ void update_lpv(writeonly image3D light_img, sampler3D light_sampler) {
     );
 
     uint block_id = texelFetch(voxel_sampler, pos, 0).x;
+#if defined TRIM_GLOW && defined TRIM_LIGHTS && defined IS_IRIS
+    // [Patch refl fix2] Armor trim lights (own volume) in empty/see-through voxels
+    uint trim_light = texelFetch(trim_light_sampler, pos, 0).x;
+    if (trim_light != 0u && (block_id == 0u || block_id >= 128u)) {
+        block_id = trim_light + 128u;
+    }
+#endif
     bool transparent = block_id == 0u || block_id >= 128u;
     block_id = block_id & 127;
     vec3 light_avg = gather_light(light_sampler, previous_pos);

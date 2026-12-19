@@ -269,7 +269,7 @@ vec3 get_diffuse_lighting(
     lighting += mc_blocklight;
 #endif
 
-#ifdef HANDHELD_LIGHTING
+#if defined HANDHELD_LIGHTING && (SELF_LIGHTS == 0 || SELF_LIGHTS == 2)
     lighting += get_handheld_lighting(scene_pos, ao);
 #endif
 #ifdef ENCHANT_LIGHTS_ACTIVE

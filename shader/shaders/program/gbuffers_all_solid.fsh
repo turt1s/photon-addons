@@ -420,6 +420,10 @@ void main() {
     if (abs(read_tex(gtexture).a * 255.0 - 200.0) < 0.75) {
         if (ENCHANT_GLOW_STRENGTH < 0.005) { discard; return; }
         new_material_mask = MATERIAL_ENCHANT_GLOW;
+#ifdef PROGRAM_GBUFFERS_ENTITIES
+        // [Patch enchant dropped] not in your hands -> dimmer glow
+        new_material_mask = MATERIAL_ENCHANT_GLOW + 1u;
+#endif
 #if defined ENCHANT_LIGHTS_ACTIVE && defined PROGRAM_GBUFFERS_HAND
         store_enchant_glow(read_tex(gtexture).rgb, gl_FragCoord.x * view_pixel_size.x);
 #endif

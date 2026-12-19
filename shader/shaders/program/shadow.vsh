@@ -86,6 +86,7 @@ uniform int renderStage;
     defined TRIM_GLOW && defined TRIM_LIGHTS && defined IS_IRIS
 #define TRIM_LIGHTS_ACTIVE
 uniform int currentRenderedItemId;
+layout(r32ui) uniform uimage3D trim_light_img; // [Patch refl fix2]
 
 void voxelize_trim_light() {
     int trim = currentRenderedItemId - 10120;
@@ -118,19 +119,56 @@ void voxelize_trim_light() {
     // neighbour's light in a different order each frame.
     if (any(greaterThan(abs(fract(voxel_pos.xz) - 0.5), vec2(0.35)))) return;
 
-#ifndef SELF_LIGHTS
+#if SELF_LIGHTS >= 2
     // [Patch enchant light] skip trims on your own body (close around your eyes)
     vec3 from_eye = scene_pos + cameraPosition - eyePosition;
     if (length(from_eye.xz) < 0.7 && from_eye.y > -2.1 && from_eye.y < 0.6) return;
 #endif
 
     if (is_inside_voxel_volume(voxel_pos)) {
+        // [Patch refl fix2] Separate volume + atomic max: when two armor
+        // stands share a block, the same light wins every frame instead of
+        // whichever stand happened to draw last. The floodfill reads it.
+        imageAtomicMax(trim_light_img, ivec3(voxel_pos), trim_light_id[trim]);
+    }
+}
+#endif
+
+// [Patch enchant dropped] Dropped enchanted items light the colored light volume
+#if defined PROGRAM_SHADOW_ENTITIES && defined COLORED_LIGHTS && \
+    defined ENCHANT_GLOW && defined DROPPED_GLOW_LIGHTS && defined IS_IRIS
+#define DROPPED_GLOW_LIGHTS_ACTIVE
+uniform sampler2D gtexture;
+uniform int entityId;
+
+void voxelize_dropped_glow() {
+    if (entityId != 10100) return; // item entities only (entity.properties)
+
+    // Enchantment Outlines glow faces: texel at the face centre has alpha 200
+    vec4 texel = textureLod(gtexture, mc_midTexCoord, 0.0);
+    if (abs(texel.a * 255.0 - 200.0) > 0.75) return;
+
+    const vec3[16] glow_srgb = vec3[16](
+        vec3(255, 215, 255), vec3(80, 205, 255), vec3(255, 225, 60), vec3(255, 50, 50),
+        vec3(235, 245, 255), vec3(50, 255, 90), vec3(255, 130, 20), vec3(60, 225, 255),
+        vec3(200, 255, 245), vec3(40, 255, 190), vec3(160, 85, 255), vec3(140, 255, 60),
+        vec3(255, 60, 140), vec3(30, 140, 255), vec3(60, 255, 150), vec3(245, 255, 160)
+    );
+    vec3 c = texel.rgb * 255.0;
+    uint best = 0u; float best_d = 1e9;
+    for (uint i = 0u; i < 16u; ++i) {
+        vec3 d = c - glow_srgb[i];
+        float dd = dot(d, d);
+        if (dd < best_d) { best_d = dd; best = i; }
+    }
+
+    vec3 view_pos = transform(gl_ModelViewMatrix, gl_Vertex.xyz);
+    vec3 scene_pos = transform(shadowModelViewInverse, view_pos);
+    vec3 voxel_pos = scene_to_voxel_space(scene_pos);
+
+    if (is_inside_voxel_volume(voxel_pos)) {
         // +128 = transparent light source (does not block other light)
-        imageStore(
-            voxel_img,
-            ivec3(voxel_pos),
-            uvec4(trim_light_id[trim] + 128u, 0u, 0u, 0u)
-        );
+        imageStore(voxel_img, ivec3(voxel_pos), uvec4(92u + best + 128u, 0u, 0u, 0u));
     }
 }
 #endif
@@ -142,6 +180,15 @@ void main() {
 
 #if defined COLORED_LIGHTS && !defined PROGRAM_SHADOW_ENTITIES
     update_voxel_map(material_mask);
+#endif
+
+#ifdef DROPPED_GLOW_LIGHTS_ACTIVE
+    voxelize_dropped_glow();
+#if !defined ENTITY_SHADOWS && !defined TRIM_LIGHTS_ACTIVE
+    // [Patch enchant dropped] entities are only in the shadow pass for these lights
+    gl_Position = vec4(-1.0);
+    return;
+#endif
 #endif
 
 #ifdef TRIM_LIGHTS_ACTIVE

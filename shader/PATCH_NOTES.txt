@@ -93,3 +93,22 @@ shaders.properties, lang/en_US.lang. All changes are marked "[Patch]".
    blur, and uses an unblurred reflection in translucent passes. Trim lights: a vertex
    only lights its block when it is near the block's middle, so a stand's sleeves
    poking into the neighbouring block can't overwrite the other stand's light.
+
+8. Dropped enchanted items + Light From Yourself modes ("[Patch enchant dropped]")
+   Enchantment Outlines glow on items not in your hands (dropped, item frames, other
+   players) uses mask 141: Dropped Glow Brightness scales it (default 0.5). Dropped
+   items also give off a dim light in their glow colour (Dropped Glow Emits Light,
+   needs Colored Lights): shadow_entities finds glow faces on item entities by the
+   face-centre texel alpha (200) and writes voxel ids 92-107 -> light table 48-63
+   (table and light_data_img widened 48 -> 64).
+   Light From Yourself: On / Held Item Off (no held enchant light, no Photon handheld
+   lighting) / Armor Off (no light from your own trims) / Both Off.
+   Script: patch_enchant_dropped.py (apply last).
+
+7c. [Patch refl fix2] (patch_trimlights_iron_fix2.py)
+   Trim lights go into their own r32ui volume (trim_light_img) via imageAtomicMax and
+   the floodfill reads it, so two armor stands sharing a block give a steady light.
+   labPBR: texels with no _s data keep Photon's hardcoded material, so iron blocks,
+   anvils and other metals reflect again with Specular Mapping on.
+   Glowing trims on dropped/held armor items: use the "Glowing Trim Items" resource
+   pack (trim item overlays at alpha 200 -> enchant glow path).

@@ -32,6 +32,9 @@ uniform sampler3D light_sampler_a;
 uniform sampler3D light_sampler_b;
 
 uniform usampler3D voxel_sampler;
+#if defined TRIM_GLOW && defined TRIM_LIGHTS
+uniform usampler3D trim_light_sampler; // [Patch refl fix2]
+#endif
 uniform sampler2D light_data_sampler;
 
 uniform mat4 gbufferModelViewInverse;

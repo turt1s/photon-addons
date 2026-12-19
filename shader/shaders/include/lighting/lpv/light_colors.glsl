@@ -1,7 +1,7 @@
 #if !defined INCLUDE_LIGHTING_LPV_LIGHT_COLORS
 #define INCLUDE_LIGHTING_LPV_LIGHT_COLORS
 
-const vec3[48] light_color = vec3[48](
+const vec3[64] light_color = vec3[64](
     vec3(1.00, 1.00, 1.00) * 12.0, // Strong white light
     vec3(1.00, 1.00, 1.00) * 6.0, // Medium white light
     vec3(1.00, 1.00, 1.00) * 1.0, // Weak white light
@@ -46,7 +46,24 @@ const vec3[48] light_color = vec3[48](
     vec3(1.00, 0.95, 0.90) * 1.5 * ORE_LIGHT_STRENGTH, // Nether quartz ore
     vec3(1.00, 0.75, 0.20) * 2.0 * ORE_LIGHT_STRENGTH, // Nether gold ore
     vec3(0.90, 0.55, 0.40) * 2.0 * ORE_LIGHT_STRENGTH, // Ancient debris
-    vec3(0.0), vec3(0.0), vec3(0.0), vec3(0.0), vec3(0.0)
+    vec3(0.0), vec3(0.0), vec3(0.0), vec3(0.0), vec3(0.0),
+    // [Patch enchant dropped] dim light from dropped enchanted items (voxel ids 92-107)
+    vec3(1.00, 0.75, 1.00) * 1.5 * DROPPED_GLOW_LIGHT_STRENGTH, // default pink
+    vec3(0.10, 0.60, 1.00) * 1.5 * DROPPED_GLOW_LIGHT_STRENGTH, // sharpness light blue
+    vec3(1.00, 0.68, 0.02) * 1.5 * DROPPED_GLOW_LIGHT_STRENGTH, // smite / channeling / quick charge yellow
+    vec3(1.00, 0.03, 0.03) * 1.5 * DROPPED_GLOW_LIGHT_STRENGTH, // bane red
+    vec3(0.83, 0.91, 1.00) * 1.5 * DROPPED_GLOW_LIGHT_STRENGTH, // silk touch white
+    vec3(0.04, 1.00, 0.10) * 1.5 * DROPPED_GLOW_LIGHT_STRENGTH, // fortune green
+    vec3(1.00, 0.23, 0.01) * 1.5 * DROPPED_GLOW_LIGHT_STRENGTH, // breach orange
+    vec3(0.05, 0.75, 1.00) * 1.5 * DROPPED_GLOW_LIGHT_STRENGTH, // density aqua
+    vec3(0.60, 1.00, 0.92) * 1.5 * DROPPED_GLOW_LIGHT_STRENGTH, // wind burst mint
+    vec3(0.02, 1.00, 0.55) * 1.5 * DROPPED_GLOW_LIGHT_STRENGTH, // lunge teal
+    vec3(0.40, 0.10, 1.00) * 1.5 * DROPPED_GLOW_LIGHT_STRENGTH, // infinity / multishot purple
+    vec3(0.30, 1.00, 0.04) * 1.5 * DROPPED_GLOW_LIGHT_STRENGTH, // mending lime
+    vec3(1.00, 0.05, 0.30) * 1.5 * DROPPED_GLOW_LIGHT_STRENGTH, // piercing pink-red
+    vec3(0.01, 0.30, 1.00) * 1.5 * DROPPED_GLOW_LIGHT_STRENGTH, // riptide blue
+    vec3(0.05, 1.00, 0.35) * 1.5 * DROPPED_GLOW_LIGHT_STRENGTH, // loyalty green
+    vec3(1.00, 1.00, 0.55) * 1.5 * DROPPED_GLOW_LIGHT_STRENGTH  // xp bottle / totem yellow
 );
 
 const vec3[16] tint_color = vec3[16](

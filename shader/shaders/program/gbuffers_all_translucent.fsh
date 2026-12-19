@@ -557,6 +557,12 @@ void main() {
         // [Patch enchant] Enchantment Outlines glow texels have alpha 200
         if (abs(texture(gtexture, uv, lod_bias).a * 255.0 - 200.0) < 0.75) {
             glow_mask = MATERIAL_ENCHANT_GLOW;
+#ifdef PROGRAM_GBUFFERS_ENTITIES_TRANSLUCENT
+            // [Patch enchant dropped] not in your hands -> dimmer glow
+            glow_mask = MATERIAL_ENCHANT_GLOW + 1u;
+            fragment_color.a *= mix(1.0, clamp01(DROPPED_GLOW_STRENGTH * 2.0), step(DROPPED_GLOW_STRENGTH, 0.499));
+            if (fragment_color.a < 0.01) { discard; return; }
+#endif
 #if defined ENCHANT_LIGHTS_ACTIVE && defined PROGRAM_GBUFFERS_HAND_WATER
             store_enchant_glow(texture(gtexture, uv, lod_bias).rgb, gl_FragCoord.x * view_pixel_size.x);
 #endif

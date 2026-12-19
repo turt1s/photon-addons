@@ -37,6 +37,10 @@ const Material water_material = Material(
 
 #if TEXTURE_FORMAT == TEXTURE_FORMAT_LAB
 void decode_specular_map(vec4 specular_map, inout Material material) {
+    // [Patch refl fix2] no _s data for this block (all zero): keep Photon's
+    // hardcoded material (metal iron blocks, anvils, ...) instead of making
+    // it fully rough and non-reflective
+    if (max_of(specular_map) < 0.5 / 255.0) return;
     // f0 and f82 values for hardcoded metals from Jessie LC
     // (https://github.com/Jessie-LC)
     const vec3[] metal_f0 = vec3[](
@@ -100,6 +104,10 @@ void decode_specular_map(vec4 specular_map, inout Material material) {
 }
 #elif TEXTURE_FORMAT == TEXTURE_FORMAT_OLD
 void decode_specular_map(vec4 specular_map, inout Material material) {
+    // [Patch refl fix2] no _s data for this block (all zero): keep Photon's
+    // hardcoded material (metal iron blocks, anvils, ...) instead of making
+    // it fully rough and non-reflective
+    if (max_of(specular_map) < 0.5 / 255.0) return;
     material.roughness = sqr(1.0 - specular_map.r);
     material.is_metal = specular_map.g > 0.5;
     material.f0 = material.is_metal ? material.albedo : material.f0;
@@ -852,8 +860,10 @@ Material material_from(
 
 #ifdef ENCHANT_GLOW
     // [Patch enchant] Enchantment Outlines glow (texture alpha 200)
-    if (material_mask == 140u) {
+    // [Patch enchant dropped] 141 = glow on items not in your hands
+    if (material_mask == 140u || material_mask == 141u) {
         material.emission = ENCHANT_GLOW_STRENGTH * mix(material.albedo, albedo_sqrt, 0.5);
+        if (material_mask == 141u) material.emission *= DROPPED_GLOW_STRENGTH;
         material.albedo *= clamp01(ENCHANT_GLOW_STRENGTH);
         material.sss_amount = 0.0;
         material.f0 = vec3(0.0);
