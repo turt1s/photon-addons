@@ -112,3 +112,10 @@ shaders.properties, lang/en_US.lang. All changes are marked "[Patch]".
    anvils and other metals reflect again with Specular Mapping on.
    Glowing trims on dropped/held armor items: use the "Glowing Trim Items" resource
    pack (trim item overlays at alpha 200 -> enchant glow path).
+
+9. Dropped lights ("[Patch dropped lights]", patch_dropped_lights.py, apply after #8)
+   Dropped light-emitting items (item.properties 10032-10063) give off a dim light in
+   their colour. Trim pixels on armor items (alpha 201 from the Glowing Trim Items
+   resource pack) glow at full trim strength held or dropped, light the area when held,
+   and dropped they use the full trim light. Glow alpha tests use texture LOD 0, and
+   dropped items are searched over each whole face. Light table widened to 72.

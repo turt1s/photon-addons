@@ -555,7 +555,8 @@ void main() {
         uint glow_mask = material_mask;
 #if defined ENCHANT_GLOW && (defined PROGRAM_GBUFFERS_HAND_WATER || defined PROGRAM_GBUFFERS_ENTITIES_TRANSLUCENT)
         // [Patch enchant] Enchantment Outlines glow texels have alpha 200
-        if (abs(texture(gtexture, uv, lod_bias).a * 255.0 - 200.0) < 0.75) {
+        float glow_tex_alpha = textureLod(gtexture, uv, 0.0).a * 255.0; // [Patch dropped lights] LOD 0
+        if (abs(glow_tex_alpha - 200.0) < 0.5) {
             glow_mask = MATERIAL_ENCHANT_GLOW;
 #ifdef PROGRAM_GBUFFERS_ENTITIES_TRANSLUCENT
             // [Patch enchant dropped] not in your hands -> dimmer glow
@@ -569,6 +570,16 @@ void main() {
             fragment_color.a *= clamp01(ENCHANT_GLOW_STRENGTH);
             if (fragment_color.a < 0.01) { discard; return; }
         }
+#if defined TRIM_GLOW && (defined PROGRAM_GBUFFERS_HAND_WATER || defined PROGRAM_GBUFFERS_ENTITIES_TRANSLUCENT)
+        // [Patch dropped lights] trim pixels on armor items (alpha 201) -> full trim glow
+        if (abs(glow_tex_alpha - 201.0) < 0.5) {
+            glow_mask = 120u;
+            fragment_color.a = 1.0;
+#if defined ENCHANT_LIGHTS_ACTIVE && defined PROGRAM_GBUFFERS_HAND_WATER
+            store_enchant_glow(textureLod(gtexture, uv, 0.0).rgb, gl_FragCoord.x * view_pixel_size.x);
+#endif
+        }
+#endif
 #endif
         material = material_from(
             fragment_color.rgb,

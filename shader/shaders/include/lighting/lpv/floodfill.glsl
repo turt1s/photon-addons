@@ -13,7 +13,7 @@ bool is_ore_emitter(uint block_id) {
 }
 
 // [Patch enchant dropped] dropped enchanted items (written from shadow_entities)
-bool is_dropped_glow_emitter(uint block_id) { return 92u <= block_id && block_id < 108u; }
+bool is_dropped_glow_emitter(uint block_id) { return 92u <= block_id && block_id < 109u; } // [Patch dropped lights] +108
 
 bool is_emitter(uint block_id) { return (32u <= block_id && block_id < 64u) || is_ore_emitter(block_id) || is_dropped_glow_emitter(block_id); }
 

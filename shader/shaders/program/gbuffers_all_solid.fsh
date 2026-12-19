@@ -417,7 +417,8 @@ void main() {
     uint new_material_mask = fix_material_mask();
 #ifdef ENCHANT_GLOW
     // [Patch enchant] Enchantment Outlines glow texels have alpha 200
-    if (abs(read_tex(gtexture).a * 255.0 - 200.0) < 0.75) {
+    float glow_tex_alpha = textureLod(gtexture, uv, 0.0).a * 255.0; // [Patch dropped lights] LOD 0
+    if (abs(glow_tex_alpha - 200.0) < 0.5) {
         if (ENCHANT_GLOW_STRENGTH < 0.005) { discard; return; }
         new_material_mask = MATERIAL_ENCHANT_GLOW;
 #ifdef PROGRAM_GBUFFERS_ENTITIES
@@ -428,6 +429,15 @@ void main() {
         store_enchant_glow(read_tex(gtexture).rgb, gl_FragCoord.x * view_pixel_size.x);
 #endif
     }
+#ifdef TRIM_GLOW
+    // [Patch dropped lights] trim pixels on armor items (alpha 201) -> full trim glow
+    if (abs(glow_tex_alpha - 201.0) < 0.5) {
+        new_material_mask = 120u;
+#if defined ENCHANT_LIGHTS_ACTIVE && defined PROGRAM_GBUFFERS_HAND
+        store_enchant_glow(textureLod(gtexture, uv, 0.0).rgb, gl_FragCoord.x * view_pixel_size.x);
+#endif
+    }
+#endif
 #endif
 #define material_mask new_material_mask
 #endif

@@ -1,7 +1,7 @@
 #if !defined INCLUDE_LIGHTING_LPV_LIGHT_COLORS
 #define INCLUDE_LIGHTING_LPV_LIGHT_COLORS
 
-const vec3[64] light_color = vec3[64](
+const vec3[72] light_color = vec3[72](
     vec3(1.00, 1.00, 1.00) * 12.0, // Strong white light
     vec3(1.00, 1.00, 1.00) * 6.0, // Medium white light
     vec3(1.00, 1.00, 1.00) * 1.0, // Weak white light
@@ -63,7 +63,10 @@ const vec3[64] light_color = vec3[64](
     vec3(1.00, 0.05, 0.30) * 1.5 * DROPPED_GLOW_LIGHT_STRENGTH, // piercing pink-red
     vec3(0.01, 0.30, 1.00) * 1.5 * DROPPED_GLOW_LIGHT_STRENGTH, // riptide blue
     vec3(0.05, 1.00, 0.35) * 1.5 * DROPPED_GLOW_LIGHT_STRENGTH, // loyalty green
-    vec3(1.00, 1.00, 0.55) * 1.5 * DROPPED_GLOW_LIGHT_STRENGTH  // xp bottle / totem yellow
+    vec3(1.00, 1.00, 0.55) * 1.5 * DROPPED_GLOW_LIGHT_STRENGTH, // xp bottle / totem yellow
+    // [Patch dropped lights] voxel id 108 -> index 64
+    vec3(1.00, 0.57, 0.30) * 2.0 * DROPPED_GLOW_LIGHT_STRENGTH, // warm golden (dropped torches, glowstone...)
+    vec3(0.0), vec3(0.0), vec3(0.0), vec3(0.0), vec3(0.0), vec3(0.0), vec3(0.0)
 );
 
 const vec3[16] tint_color = vec3[16](

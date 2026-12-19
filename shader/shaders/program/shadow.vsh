@@ -140,26 +140,77 @@ void voxelize_trim_light() {
 #define DROPPED_GLOW_LIGHTS_ACTIVE
 uniform sampler2D gtexture;
 uniform int entityId;
+#ifndef TRIM_LIGHTS_ACTIVE
+uniform int currentRenderedItemId;
+#endif
+#include "/include/lighting/lpv/light_colors.glsl"
 
 void voxelize_dropped_glow() {
     if (entityId != 10100) return; // item entities only (entity.properties)
 
-    // Enchantment Outlines glow faces: texel at the face centre has alpha 200
-    vec4 texel = textureLod(gtexture, mc_midTexCoord, 0.0);
-    if (abs(texel.a * 255.0 - 200.0) > 0.75) return;
-
-    const vec3[16] glow_srgb = vec3[16](
+    // [Patch dropped lights] candidate dim colours (sRGB), index i -> voxel id 92 + i
+    const vec3[17] glow_srgb = vec3[17](
         vec3(255, 215, 255), vec3(80, 205, 255), vec3(255, 225, 60), vec3(255, 50, 50),
         vec3(235, 245, 255), vec3(50, 255, 90), vec3(255, 130, 20), vec3(60, 225, 255),
         vec3(200, 255, 245), vec3(40, 255, 190), vec3(160, 85, 255), vec3(140, 255, 60),
-        vec3(255, 60, 140), vec3(30, 140, 255), vec3(60, 255, 150), vec3(245, 255, 160)
+        vec3(255, 60, 140), vec3(30, 140, 255), vec3(60, 255, 150), vec3(245, 255, 160),
+        vec3(255, 196, 150)
     );
-    vec3 c = texel.rgb * 255.0;
-    uint best = 0u; float best_d = 1e9;
-    for (uint i = 0u; i < 16u; ++i) {
-        vec3 d = c - glow_srgb[i];
-        float dd = dot(d, d);
-        if (dd < best_d) { best_d = dd; best = i; }
+    // trim materials (sRGB) -> existing full-strength trim lights (voxel ids)
+    const vec3[11] trim_srgb = vec3[11](
+        vec3(227, 212, 198), vec3(225, 225, 225), vec3(90, 80, 80), vec3(189, 32, 8),
+        vec3(180, 104, 77), vec3(222, 177, 45), vec3(17, 160, 54), vec3(110, 236, 210),
+        vec3(65, 110, 171), vec3(154, 92, 198), vec3(230, 120, 25)
+    );
+    const uint[11] trim_light = uint[11](33u, 33u, 34u, 38u, 49u, 36u, 52u, 43u, 43u, 55u, 40u);
+
+    uint light_id = 0u;
+
+    // Light-emitting items (torches, glowstone, lanterns...): dim light in their colour
+    if (10032 <= currentRenderedItemId && currentRenderedItemId < 10064) {
+        vec3 lc = light_color[currentRenderedItemId - 10032];
+        float m = max(lc.r, max(lc.g, lc.b));
+        if (m > 0.0) {
+            vec3 c = sqrt(clamp(lc / m, 0.0, 1.0)) * 255.0;
+            float best_d = 1e9;
+            for (uint i = 0u; i < 17u; ++i) {
+                vec3 d = c - glow_srgb[i]; float dd = dot(d, d);
+                if (dd < best_d) { best_d = dd; light_id = 92u + i; }
+            }
+        }
+    }
+
+    if (light_id == 0u) {
+        // Glow pixels: alpha 200 = Enchantment Outlines (dim), 201 = trim (full trim light).
+        // Search the whole face (corner = this vertex, centre = mc_midTexCoord).
+        vec2 half_size = uv - mc_midTexCoord;
+        vec4 found = vec4(0.0); float found_a = 0.0;
+        for (int y = 0; y < 6 && found_a == 0.0; ++y) {
+            for (int x = 0; x < 6; ++x) {
+                vec2 f = (vec2(x, y) + 0.5) / 6.0 * 2.0 - 1.0;
+                vec4 t = textureLod(gtexture, mc_midTexCoord + f * half_size, 0.0);
+                float a = t.a * 255.0;
+                if (abs(a - 201.0) < 0.5) { found = t; found_a = 201.0; break; }
+                if (abs(a - 200.0) < 0.5 && found_a == 0.0) { found = t; found_a = 200.0; }
+            }
+        }
+        if (found_a == 0.0) return;
+        vec3 c = found.rgb * 255.0;
+        float best_d = 1e9;
+        if (found_a == 201.0) {
+#ifndef TRIM_GLOW
+            return;
+#endif
+            for (uint i = 0u; i < 11u; ++i) {
+                vec3 d = c - trim_srgb[i]; float dd = dot(d, d);
+                if (dd < best_d) { best_d = dd; light_id = trim_light[i]; }
+            }
+        } else {
+            for (uint i = 0u; i < 16u; ++i) {
+                vec3 d = c - glow_srgb[i]; float dd = dot(d, d);
+                if (dd < best_d) { best_d = dd; light_id = 92u + i; }
+            }
+        }
     }
 
     vec3 view_pos = transform(gl_ModelViewMatrix, gl_Vertex.xyz);
@@ -168,7 +219,7 @@ void voxelize_dropped_glow() {
 
     if (is_inside_voxel_volume(voxel_pos)) {
         // +128 = transparent light source (does not block other light)
-        imageStore(voxel_img, ivec3(voxel_pos), uvec4(92u + best + 128u, 0u, 0u, 0u));
+        imageStore(voxel_img, ivec3(voxel_pos), uvec4(light_id + 128u, 0u, 0u, 0u));
     }
 }
 #endif

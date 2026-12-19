@@ -805,5 +805,5 @@ value.SELF_LIGHTS.3 = Both Off
 option.DROPPED_GLOW_STRENGTH = Dropped Glow Brightness
 option.DROPPED_GLOW_STRENGTH.comment = Glow on enchanted items that aren't in your hands (dropped, in item frames, held by others), relative to Enchant Glow Brightness.
 option.DROPPED_GLOW_LIGHTS = Dropped Glow Emits Light
-option.DROPPED_GLOW_LIGHTS.comment = Enchanted items lying on the ground give off a dim light in their glow colour. Needs Lighting > Colored Lights on.
+option.DROPPED_GLOW_LIGHTS.comment = Items lying on the ground give off light: enchanted items and light items (torches, glowstone, lanterns...) a dim light in their colour, trimmed armor its full trim light. Needs Lighting > Colored Lights on.
 option.DROPPED_GLOW_LIGHT_STRENGTH = Dropped Glow Light Strength
