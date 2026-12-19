@@ -196,33 +196,85 @@ vec3 get_sky_reflection(vec3 ray_dir, float skylight, vec3 hit_pos) {
 #endif
 }
 
-#if defined OFFSCREEN_REFLECTIONS && defined COLORED_LIGHTS && \
+#if defined VOXEL_REFLECTIONS && defined COLORED_LIGHTS && defined IS_IRIS && \
     defined INCLUDE_LIGHTING_LPV_BLOCKLIGHT
-#define OFFSCREEN_REFLECTIONS_ACTIVE
-// [Patch refl offscreen] March the reflected ray through the colored light
-// volume and keep the brightest light it passes, minus the light that is
-// already at the surface (so evenly lit areas don't turn glowy).
-vec3 lpv_reflection_fallback(vec3 world_pos, vec3 ray_dir) {
-    vec3 scene_pos = world_pos - cameraPosition;
-    vec3 start = scene_to_voxel_space(scene_pos);
-    if (!is_inside_voxel_volume(start)) return vec3(0.0);
+#define VOXEL_REFLECTIONS_ACTIVE
+// [Patch refl voxel] Block grid written by the shadow pass (Colored Lights)
+uniform usampler3D voxel_sampler;
+uniform sampler2D light_data_sampler;
 
-    vec3 base = sqrt(read_lpv_linear(clamp01(start / vec3(voxel_volume_size))));
-    vec3 brightest = vec3(0.0);
-
-    for (int i = 1; i <= 16; ++i) {
-        vec3 voxel_pos =
-            scene_to_voxel_space(scene_pos + ray_dir * (0.75 * float(i)));
-        if (!is_inside_voxel_volume(voxel_pos)) break;
-        vec3 light =
-            sqrt(read_lpv_linear(clamp01(voxel_pos / vec3(voxel_volume_size))));
-        brightest = max(brightest, light);
-    }
-
-    float fade = 1.0 - lpv_distance_fade(scene_pos);
-    return max0(brightest - 0.7 * base) *
-        (1.25 * BLOCKLIGHT_I * OFFSCREEN_REFLECTION_STRENGTH) * fade;
+bool voxel_refl_is_emitter(uint id) {
+#ifdef ORE_LIGHTS
+    if (81u <= id && id < 92u) return true;
+#endif
+    return 32u <= id && id < 64u;
 }
+
+vec3 voxel_refl_emitter_color(uint id) {
+    int index = (81u <= id && id < 92u) ? int(id) - 81 + 32 : int(id) - 32;
+    vec3 c = texelFetch(light_data_sampler, ivec2(index, 0), 0).rgb;
+    c /= max(max_of(c), 1e-3); // light table holds intensity; keep the colour
+    return c * c;
+}
+
+// Amanatides-Woo walk through the voxel grid. Returns radiance in .rgb and
+// 1.0 in .a on a hit, 0.0 when the ray leaves the grid or runs out of steps.
+vec4 trace_voxel_reflection(vec3 world_pos, vec3 ray_dir) {
+    vec3 pos = scene_to_voxel_space(world_pos - cameraPosition + ray_dir * 0.05);
+    if (!is_inside_voxel_volume(pos)) return vec4(0.0);
+
+    ivec3 cell = ivec3(floor(pos));
+    ivec3 cell_step = ivec3(sign(ray_dir));
+    vec3 t_delta = 1.0 / max(abs(ray_dir), vec3(1e-5));
+    vec3 t_max = mix(pos - floor(pos), floor(pos) + 1.0 - pos, step(0.0, ray_dir)) * t_delta;
+
+    for (int i = 0; i < VOXEL_REFLECTION_STEPS; ++i) {
+        ivec3 prev = cell;
+        vec3 hit_normal;
+        if (t_max.x < t_max.y && t_max.x < t_max.z) {
+            cell.x += cell_step.x; t_max.x += t_delta.x; hit_normal = vec3(-cell_step.x, 0, 0);
+        } else if (t_max.y < t_max.z) {
+            cell.y += cell_step.y; t_max.y += t_delta.y; hit_normal = vec3(0, -cell_step.y, 0);
+        } else {
+            cell.z += cell_step.z; t_max.z += t_delta.z; hit_normal = vec3(0, 0, -cell_step.z);
+        }
+
+        if (any(lessThan(cell, ivec3(0))) || any(greaterThanEqual(cell, voxel_volume_size))) {
+            return vec4(0.0);
+        }
+
+        uint id = texelFetch(voxel_sampler, cell, 0).x;
+        // empty, entity lights (>= 128) and stained glass (64-79) let the ray through
+        if (id == 0u || id >= 128u || (64u <= id && id < 80u)) continue;
+
+        if (voxel_refl_is_emitter(id)) {
+            return vec4(
+                voxel_refl_emitter_color(id) *
+                    (0.75 * emission_scale * VOXEL_REFLECTION_BRIGHTNESS),
+                1.0
+            );
+        }
+
+        // Plain block: dim grey lit by the light volume in the air cell in
+        // front of the face, plus sky/sun light when you are outdoors
+        vec3 lpv = sqrt(read_lpv_linear(
+            clamp01((vec3(prev) + 0.5) / vec3(voxel_volume_size))
+        )) * (1.25 * BLOCKLIGHT_I);
+        vec3 outdoor = (ambient_color + 0.3 * light_color * max0(hit_normal.y + 0.5)) * eye_skylight;
+        const float albedo = 0.3;
+        return vec4(albedo * (lpv + outdoor) * VOXEL_REFLECTION_BRIGHTNESS, 1.0);
+    }
+    return vec4(0.0);
+}
+#endif
+
+#ifdef VOXEL_REFLECTIONS_ACTIVE
+vec3 reflection_fallback(vec3 sky_reflection, vec3 world_pos, vec3 ray_dir) {
+    vec4 voxel_reflection = trace_voxel_reflection(world_pos, ray_dir);
+    return mix(sky_reflection, voxel_reflection.rgb, voxel_reflection.a);
+}
+#else
+#define reflection_fallback(sky, world_pos, ray_dir) (sky)
 #endif
 
 vec3 trace_specular_ray(
@@ -260,11 +312,6 @@ vec3 trace_specular_ray(
     vec3 sky_reflection = vec3(0.0);
 #endif
 
-#ifdef OFFSCREEN_REFLECTIONS_ACTIVE
-    // [Patch refl offscreen] used wherever the screen has nothing to reflect
-    sky_reflection += lpv_reflection_fallback(world_pos, ray_dir);
-#endif
-
     if (hit) {
         float border_attenuation_factor =
             mix(0.01, eps, pow4(clamp01(1.0 - gbufferModelViewInverse[2].y)));
@@ -284,7 +331,7 @@ vec3 trace_specular_ray(
         vec2 hit_uv_prev =
             reproject_scene_space(hit_pos_scene, false, false).xy;
         if (clamp01(hit_uv_prev) != hit_uv_prev) {
-            return sky_reflection;
+            return reflection_fallback(sky_reflection, world_pos, ray_dir); // [Patch refl voxel]
         }
 
         vec3 reflection = textureLod(colortex5, hit_uv_prev, mip_level).rgb;
@@ -315,9 +362,11 @@ vec3 trace_specular_ray(
         reflection = reflection * analytic_fog[1] + analytic_fog[0];
 #endif
 
-        return mix(sky_reflection, reflection, border_attenuation);
+        // [Patch refl voxel] blend into the voxel trace at the screen edges
+        if (border_attenuation > 0.999) return reflection;
+        return mix(reflection_fallback(sky_reflection, world_pos, ray_dir), reflection, border_attenuation);
     } else {
-        return sky_reflection;
+        return reflection_fallback(sky_reflection, world_pos, ray_dir); // [Patch refl voxel]
     }
 }
 

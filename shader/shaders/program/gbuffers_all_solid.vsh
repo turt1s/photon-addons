@@ -172,5 +172,14 @@ void main() {
     clip_pos.xy += taa_offset * clip_pos.w * 0.66;
 #endif
 
+#if defined TRIM_GLOW && defined IS_IRIS && \
+    (defined PROGRAM_GBUFFERS_ENTITIES || defined PROGRAM_GBUFFERS_HAND)
+    // [Patch trims depth] trim layer sits exactly on the armor; pull it a hair
+    // toward the camera so draw order can't make it flicker
+    if (10120 <= currentRenderedItemId && currentRenderedItemId <= 10130) {
+        clip_pos.z -= 2e-5 * clip_pos.w;
+    }
+#endif
+
     gl_Position = clip_pos;
 }

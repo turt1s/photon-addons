@@ -120,9 +120,17 @@ shaders.properties, lang/en_US.lang. All changes are marked "[Patch]".
    and dropped they use the full trim light. Glow alpha tests use texture LOD 0, and
    dropped items are searched over each whole face. Light table widened to 72.
 
-8. Off-screen reflections (Reflections > Off-screen Reflections, on; needs Colored Lights)
-   Screen-space reflections can only reflect what is on screen. Where the screen has
-   nothing to reflect, the reflected ray is marched through the colored light volume
-   and the brightest light it passes is used, so lava, glowstone, torches and glowing
-   trims keep a soft coloured reflection when they leave the screen.
-   Off-screen Reflection Strength slider. Script: patch_offscreen_reflections.py
+10. Voxel reflections (Options > Materials > Reflections > Voxel Reflections, OFF by default)
+   Needs Options > Lighting > Colored Lights ON. Where screen-space reflections miss
+   (the object is off screen or hidden), the reflected ray is traced through Photon's
+   block voxel grid instead of falling back to sky: light sources show in their own
+   colour, other blocks show as their lit shade. Blends smoothly at the screen edge.
+   Voxel Reflection Quality (16-64 steps, 32 default) and Voxel Reflection Brightness.
+   Replaces the old off-screen glow fallback. Script: patch_voxel_reflections.py
+
+11. Armor trim flicker fix (always on, part of Glowing Armor Trims)
+   The trim layer sits exactly on top of the armor layer, so the GPU could not decide
+   which to show (z-fighting), worst with some colour pairs like netherite + diamond.
+   Trim vertices on worn/held armor are now pushed a tiny bit toward the camera so the
+   trim always wins. Covers every armor material and trim material.
+   Script: patch_trim_depth.py

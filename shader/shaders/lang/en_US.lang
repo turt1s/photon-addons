@@ -808,8 +808,11 @@ option.DROPPED_GLOW_LIGHTS = Dropped Glow Emits Light
 option.DROPPED_GLOW_LIGHTS.comment = Items lying on the ground give off light: enchanted items and light items (torches, glowstone, lanterns...) a dim light in their colour, trimmed armor its full trim light. Needs Lighting > Colored Lights on.
 option.DROPPED_GLOW_LIGHT_STRENGTH = Dropped Glow Light Strength
 
-# [Patch refl offscreen]
-option.OFFSCREEN_REFLECTIONS = Off-screen Reflections
-option.OFFSCREEN_REFLECTIONS.comment = Reflections normally only show what is on screen. This keeps a soft, coloured reflection of nearby lights (lava, glowstone, torches, glowing trims) when they leave the screen. Needs Colored Lights.
-option.OFFSCREEN_REFLECTION_STRENGTH = Off-screen Reflection Strength
-option.OFFSCREEN_REFLECTION_STRENGTH.comment = Brightness of the off-screen light reflections. Raise it if reflections still fade when you tilt your view, lower it if surfaces look too glowy.
+
+# [Patch refl voxel]
+option.VOXEL_REFLECTIONS = Voxel Reflections
+option.VOXEL_REFLECTIONS.comment = Off by default. Where normal reflections have nothing on screen to show, traces the reflection through the block grid used by Colored Lights, so blocks and lights that are off screen still appear (blocky, averaged colours, no mobs or players). Needs Colored Lights. Costs some FPS.
+option.VOXEL_REFLECTION_STEPS = Voxel Reflection Quality
+option.VOXEL_REFLECTION_STEPS.comment = How many blocks a voxel reflection ray can travel. Higher reaches further but costs more FPS.
+option.VOXEL_REFLECTION_BRIGHTNESS = Voxel Reflection Brightness
+option.VOXEL_REFLECTION_BRIGHTNESS.comment = Brightness of voxel-traced reflections, to match them to normal reflections.
