@@ -19,7 +19,8 @@
 #ifdef HANDHELD_LIGHTING
 #include "/include/lighting/handheld_lighting.glsl"
 #endif
-#include "/include/lighting/enchant_light.glsl" // [Patch enchant light]
+// [Patch enchant light]
+#include "/include/lighting/enchant_light.glsl"
 
 #if !defined WORLD_OVERWORLD
 #undef CLOUD_SHADOWS

@@ -116,7 +116,8 @@ uniform vec4 entityColor;
 #include "/include/misc/material_fix.glsl"
 #include "/include/misc/material_masks.glsl"
 #include "/include/lighting/colors/blocklight_color.glsl"
-#include "/include/lighting/enchant_light.glsl" // [Patch enchant light]
+// [Patch enchant light]
+#include "/include/lighting/enchant_light.glsl"
 #include "/include/utility/dithering.glsl"
 #include "/include/utility/encoding.glsl"
 #include "/include/utility/fast_math.glsl"

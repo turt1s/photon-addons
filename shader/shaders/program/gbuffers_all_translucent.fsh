@@ -180,7 +180,8 @@ vec3 light_color, ambient_color;
 #include "/include/misc/lod_mod_support.glsl"
 #include "/include/misc/material_masks.glsl"
 #include "/include/lighting/colors/blocklight_color.glsl"
-#include "/include/lighting/enchant_light.glsl" // [Patch enchant light]
+// [Patch enchant light]
+#include "/include/lighting/enchant_light.glsl"
 #include "/include/misc/purkinje_shift.glsl"
 #include "/include/surface/material.glsl"
 #include "/include/surface/water_normal.glsl"
