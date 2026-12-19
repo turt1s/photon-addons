@@ -121,6 +121,12 @@ void main() {
     if (light_levels.x > 0.99) {
         material_mask = 40;
     }
+#if defined TRIM_GLOW && defined IS_IRIS
+    // [Patch trims] trims keep their own glow
+    if (10120 <= currentRenderedItemId && currentRenderedItemId <= 10130) {
+        material_mask = uint(currentRenderedItemId - 10000);
+    }
+#endif
 #endif
 
 #if defined PROGRAM_GBUFFERS_PARTICLES

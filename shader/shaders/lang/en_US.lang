@@ -756,3 +756,13 @@ option.NAMETAG_FIX = Nametag Fix
 option.NAMETAG_FIX.comment = Stops sky fog and bloom from washing out nametag backgrounds, so names stay readable against the sky.
 option.NAMETAG_BG_MIN_OPACITY = Min. Nametag Background
 option.NAMETAG_BG_MIN_OPACITY.comment = Makes nametag backgrounds at least this opaque. 0 uses Minecraft's Text Background Opacity setting.
+
+# [Patch trims]
+screen.trims = Glowing Armor Trims
+screen.trims.comment = Makes only the trim pattern on worn armor glow, not the rest of the armor.
+option.TRIM_GLOW = Glowing Trims
+option.TRIM_GLOW.comment = Armor trims glow and bloom in their own trim colour. The armor itself is unchanged.
+option.TRIM_GLOW_STRENGTH = Trim Glow Strength
+option.TRIM_GLOW_STRENGTH.comment = How bright the trims glow.
+option.TRIM_LIGHTS = Trims Emit Light
+option.TRIM_LIGHTS.comment = Worn trims light up blocks around the wearer in the trim's colour. Needs Colored Lights (Lighting screen) and Shadows on.

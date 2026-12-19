@@ -12,6 +12,10 @@ uint get_material_mask() {
 #ifdef IS_IRIS
     uint item_id = uint(max(currentRenderedItemId - 10000, 0));
     id = id == 100 ? item_id : id;
+#ifdef TRIM_GLOW
+    // [Patch trims] armor trim layer on any entity
+    id = (120u <= item_id && item_id <= 130u) ? item_id : id;
+#endif
 #endif
     return id;
 #elif defined PROGRAM_GBUFFERS_BLOCK || \

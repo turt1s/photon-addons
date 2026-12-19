@@ -20,3 +20,16 @@ Photon v1.3 (v1.3-maintenance branch, commit 90451cc) with two patches.
 
 Shared: include/buffers.glsl (colortex17, colortex18), settings.glsl,
 shaders.properties, lang/en_US.lang. All changes are marked "[Patch]".
+
+3. Glowing armor trims (Options > Materials > Glowing Armor Trims, on by default)
+   Only the trim pattern on worn armor glows, in the trim's own colour, with bloom.
+   Iris tells the shader which trim material it is drawing (item.properties ids
+   10120-10130 = trim_quartz ... trim_resin), so the armor itself is untouched.
+   Options: Glowing Trims, Trim Glow Strength, Trims Emit Light.
+   "Trims Emit Light" puts each worn trim into Photon's colored light volume, so it
+   lights up the blocks around the wearer in the trim's colour. It needs Colored
+   Lights (Lighting screen) and Shadows on. If Entity Shadows is off, entities are
+   added to the shadow pass only for these lights and cast no shadows.
+   Files: item.properties, include/vertex/utility.glsl, program/gbuffers_all_solid.vsh,
+   include/surface/material.glsl, program/shadow.vsh, settings.glsl,
+   shaders.properties, lang/en_US.lang. All changes are marked "[Patch trims]".

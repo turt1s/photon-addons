@@ -81,6 +81,38 @@ uniform int renderStage;
 #include "/include/lighting/lpv/voxelization.glsl"
 #endif
 
+// [Patch trims] Worn armor trims emit light into Photon's colored light volume
+#if defined PROGRAM_SHADOW_ENTITIES && defined COLORED_LIGHTS && \
+    defined TRIM_GLOW && defined TRIM_LIGHTS && defined IS_IRIS
+#define TRIM_LIGHTS_ACTIVE
+uniform int currentRenderedItemId;
+
+void voxelize_trim_light() {
+    int trim = currentRenderedItemId - 10120;
+    if (trim < 0 || trim > 10) return;
+
+    // Existing light colours (light_colors.glsl index + 32), per trim material:
+    // quartz, iron, netherite, redstone, copper, gold, emerald, diamond, lapis,
+    // amethyst, resin
+    const uint[11] trim_light_id = uint[11](
+        33u, 33u, 34u, 38u, 49u, 36u, 52u, 43u, 43u, 55u, 40u
+    );
+
+    vec3 view_pos = transform(gl_ModelViewMatrix, gl_Vertex.xyz);
+    vec3 scene_pos = transform(shadowModelViewInverse, view_pos);
+    vec3 voxel_pos = scene_to_voxel_space(scene_pos);
+
+    if (is_inside_voxel_volume(voxel_pos)) {
+        // +128 = transparent light source (does not block other light)
+        imageStore(
+            voxel_img,
+            ivec3(voxel_pos),
+            uvec4(trim_light_id[trim] + 128u, 0u, 0u, 0u)
+        );
+    }
+}
+#endif
+
 void main() {
     uv = gl_MultiTexCoord0.xy;
     material_mask = uint(mc_Entity.x - 10000.0);
@@ -88,6 +120,15 @@ void main() {
 
 #if defined COLORED_LIGHTS && !defined PROGRAM_SHADOW_ENTITIES
     update_voxel_map(material_mask);
+#endif
+
+#ifdef TRIM_LIGHTS_ACTIVE
+    voxelize_trim_light();
+#ifndef ENTITY_SHADOWS
+    // [Patch trims] entities are only in the shadow pass for trim lights
+    gl_Position = vec4(-1.0);
+    return;
+#endif
 #endif
 
 #if defined WORLD_NETHER

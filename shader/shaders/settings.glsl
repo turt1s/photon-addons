@@ -578,6 +578,16 @@ const float wetnessHalflife         = 70.0;
 #ifdef ENTITY_SHADOWS
 #endif
 
+// [Patch trims] Glowing armor trims
+  #define TRIM_GLOW
+  #define TRIM_GLOW_STRENGTH 1.0 // [0.25 0.5 0.75 1.0 1.25 1.5 2.0 2.5 3.0 4.0]
+  #define TRIM_LIGHTS
+
+#ifdef TRIM_GLOW
+#endif
+#ifdef TRIM_LIGHTS
+#endif
+
 #ifdef BLOCK_ENTITY_SHADOWS
 #endif
 

@@ -826,6 +826,17 @@ Material material_from(
 #endif
     }
 
+#ifdef TRIM_GLOW
+    // [Patch trims] Glowing armor trims (masks 120-130, see item.properties)
+    if (120u <= material_mask && material_mask <= 130u) {
+        // Brighter for dark trim colours (netherite) so every trim reads as lit
+        float lum = max(hsl.z, 0.35);
+        material.emission = TRIM_GLOW_STRENGTH *
+            mix(material.albedo, albedo_sqrt, 0.6) * (0.6 + 0.6 * lum);
+        material.sss_amount = 0.0;
+    }
+#endif
+
     return material;
 }
 
