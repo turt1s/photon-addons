@@ -47,3 +47,14 @@ shaders.properties, lang/en_US.lang. All changes are marked "[Patch]".
    program/gbuffers_all_solid.fsh, include/surface/material.glsl,
    include/lighting/lpv/light_colors.glsl, include/lighting/lpv/floodfill.glsl,
    program/lpv/setup.csh. All changes are marked "[Patch ores]".
+
+5. Enchantment glow brightness (Options > Materials > Enchantment Glow, on by default)
+   Enchantment Outlines glow pixels (texture alpha exactly 200/255) on held and
+   dropped items get mask 140 and emit light + bloom in their own colour.
+   Enchant Glow Brightness: 0 hides the glow, below 1 fades it, 1 = normal glow,
+   above 1 = brighter. Use with "Enchantment Outlines + Small Shield & Totem + Enchant
+   Colors" (that pack sets every glow pixel to alpha 200).
+   Files: settings.glsl, shaders.properties, lang/en_US.lang,
+   include/misc/material_masks.glsl, include/surface/material.glsl,
+   program/gbuffers_all_solid.fsh, program/gbuffers_all_translucent.fsh.
+   All changes are marked "[Patch enchant]".

@@ -549,9 +549,18 @@ void main() {
             return;
         }
 
+        uint glow_mask = material_mask;
+#if defined ENCHANT_GLOW && (defined PROGRAM_GBUFFERS_HAND_WATER || defined PROGRAM_GBUFFERS_ENTITIES_TRANSLUCENT)
+        // [Patch enchant] Enchantment Outlines glow texels have alpha 200
+        if (abs(texture(gtexture, uv, lod_bias).a * 255.0 - 200.0) < 0.75) {
+            glow_mask = MATERIAL_ENCHANT_GLOW;
+            fragment_color.a *= clamp01(ENCHANT_GLOW_STRENGTH);
+            if (fragment_color.a < 0.01) { discard; return; }
+        }
+#endif
         material = material_from(
             fragment_color.rgb,
-            material_mask,
+            glow_mask,
             world_pos,
             tbn[2],
             adjusted_light_levels

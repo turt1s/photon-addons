@@ -412,6 +412,13 @@ void main() {
 
 #if defined PROGRAM_GBUFFERS_ENTITIES || defined PROGRAM_GBUFFERS_HAND
     uint new_material_mask = fix_material_mask();
+#ifdef ENCHANT_GLOW
+    // [Patch enchant] Enchantment Outlines glow texels have alpha 200
+    if (abs(read_tex(gtexture).a * 255.0 - 200.0) < 0.75) {
+        if (ENCHANT_GLOW_STRENGTH < 0.005) { discard; return; }
+        new_material_mask = MATERIAL_ENCHANT_GLOW;
+    }
+#endif
 #define material_mask new_material_mask
 #endif
 

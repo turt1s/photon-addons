@@ -780,3 +780,11 @@ option.ORE_GLOW_STRENGTH=Ore Glow Strength
 option.ORE_LIGHTS=Ores Emit Light
 option.ORE_LIGHTS.comment=Ores light up their surroundings in their own colour. Needs Lighting > Colored Lights on.
 option.ORE_LIGHT_STRENGTH=Ore Light Strength
+
+# [Patch enchant]
+screen.enchant_glow = Enchantment Glow
+screen.enchant_glow.comment = Brightness of the Enchantment Outlines glow on held and dropped items.
+option.ENCHANT_GLOW = Enchant Glow
+option.ENCHANT_GLOW.comment = Enchantment Outlines glows emit light and bloom in their own colour. Off = Photon's normal look.
+option.ENCHANT_GLOW_STRENGTH = Enchant Glow Brightness
+option.ENCHANT_GLOW_STRENGTH.comment = 0 hides the glow, below 1 fades it, 1 is a normal glow, above 1 is brighter with more bloom.
