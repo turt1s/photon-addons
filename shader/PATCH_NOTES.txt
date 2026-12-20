@@ -149,3 +149,14 @@ shaders.properties, lang/en_US.lang. All changes are marked "[Patch]".
    coarse steps neighbouring pixels hit on the same step and objects show up as a
    stack of repeated slices in reflections. Stable mode now marches 64 smaller steps
    (32-128 slider) with at least 8 refinement steps. Script: patch_stable_ssr_steps.py
+
+14. Fix pack (patch_refl_fix3.py)
+   - Voxel Reflections no longer fails to compile on NVIDIA (light_data_sampler was
+     declared twice in deferred4).
+   - Stable Reflections: a reflection hit now needs the ray to be just behind the
+     surface in real distance (0.3 blocks, more for long steps), so objects no longer
+     smear or repeat along the reflection.
+   - Dropped armor trim light comes from the item's centre (one block), not from each
+     corner, so the spinning/bobbing item stops moving its light between blocks.
+   - Trim Glow Brightness slider (Materials > Trims): 0 to 5, covers worn, held and
+     dropped trims. 0 turns the glow off.

@@ -204,7 +204,10 @@ vec3 get_sky_reflection(vec3 ray_dir, float skylight, vec3 hit_pos) {
 #define VOXEL_REFLECTIONS_ACTIVE
 // [Patch refl voxel] Block grid written by the shadow pass (Colored Lights)
 uniform usampler3D voxel_sampler;
+#ifndef LIGHT_DATA_SAMPLER_DECLARED
+#define LIGHT_DATA_SAMPLER_DECLARED
 uniform sampler2D light_data_sampler;
+#endif
 
 bool voxel_refl_is_emitter(uint id) {
 #ifdef ORE_LIGHTS
@@ -295,7 +298,11 @@ vec3 trace_specular_ray(
 
 #ifdef ENVIRONMENT_REFLECTIONS
     vec3 hit_pos;
+#ifdef STABLE_REFLECTIONS
+    bool hit = raymarch_depth_buffer_thin(
+#else
     bool hit = raymarch_depth_buffer(
+#endif
         screen_pos,
         view_pos,
         view_dir,

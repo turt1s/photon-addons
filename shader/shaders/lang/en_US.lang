@@ -762,8 +762,8 @@ screen.trims = Glowing Armor Trims
 screen.trims.comment = Makes only the trim pattern on worn armor glow, not the rest of the armor.
 option.TRIM_GLOW = Glowing Trims
 option.TRIM_GLOW.comment = Armor trims glow and bloom in their own trim colour. The armor itself is unchanged.
-option.TRIM_GLOW_STRENGTH = Trim Glow Strength
-option.TRIM_GLOW_STRENGTH.comment = How bright the trims glow.
+option.TRIM_GLOW_STRENGTH = Trim Glow Brightness
+option.TRIM_GLOW_STRENGTH.comment = How bright armor trims glow: worn, held and dropped. 0 turns the glow off (trim lights stay, see Trim Lights).
 option.TRIM_LIGHTS = Trims Emit Light
 option.TRIM_LIGHTS.comment = Worn trims light up blocks around the wearer in the trim's colour. Needs Colored Lights (Lighting screen) and Shadows on.
 

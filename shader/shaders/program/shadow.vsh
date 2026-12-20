@@ -140,6 +140,7 @@ void voxelize_trim_light() {
 #define DROPPED_GLOW_LIGHTS_ACTIVE
 uniform sampler2D gtexture;
 uniform int entityId;
+uniform ivec2 atlasSize; // [Patch refl fix3]
 #ifndef TRIM_LIGHTS_ACTIVE
 uniform int currentRenderedItemId;
 #endif
@@ -217,6 +218,23 @@ void voxelize_dropped_glow() {
 
     vec3 view_pos = transform(gl_ModelViewMatrix, gl_Vertex.xyz);
     vec3 scene_pos = transform(shadowModelViewInverse, view_pos);
+
+    if (found_trim) {
+        // [Patch refl fix3] Armor items are flat sprite models. Only the big front/back
+        // quads (full sprite) are used: from the corner this vertex is, step back to
+        // the sprite centre (ground items are 0.5 blocks wide). The thin 1-pixel edge
+        // quads are skipped. Every vertex then lights the same voxel however the
+        // item spins or bobs.
+        vec2 du_px = abs(uv - mc_midTexCoord) * vec2(atlasSize);
+        if (min(du_px.x, du_px.y) < 3.0 || abs(du_px.x - du_px.y) > 0.5) return;
+        vec3 n_scene = normalize(mat3(shadowModelViewInverse) * (gl_NormalMatrix * gl_Normal));
+        vec3 t_scene = normalize(mat3(shadowModelViewInverse) * (gl_NormalMatrix * at_tangent.xyz));
+        // Dropped items stand upright, so texture v runs straight down the world.
+        vec2 corner = sign(uv - mc_midTexCoord);
+        scene_pos -= 0.25 * corner.x * t_scene;
+        scene_pos.y += 0.25 * corner.y;
+    }
+
     vec3 voxel_pos = scene_to_voxel_space(scene_pos);
 
     if (is_inside_voxel_volume(voxel_pos)) {
