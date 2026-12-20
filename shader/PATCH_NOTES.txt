@@ -204,3 +204,7 @@ shaders.properties, lang/en_US.lang. All changes are marked "[Patch]".
    - Held/dropped armor items: quads with glow texels are pulled a hair forward so the
      trim layer stops z-fighting with the armor layer.
    - F5 held glow light: no longer needs the held-item id to match.
+
+22. Build r24 (patch_r24.py)
+   - Trim Glow Brightness now also scales the light trims give (worn and dropped), and
+     0 turns off held trim light too. Before, the trim's own light kept it looking lit.

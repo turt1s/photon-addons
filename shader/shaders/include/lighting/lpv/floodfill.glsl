@@ -114,17 +114,22 @@ void update_lpv(writeonly image3D light_img, sampler3D light_sampler) {
     );
 
     uint block_id = texelFetch(voxel_sampler, pos, 0).x;
+    bool from_trim = false; // [Patch r24]
 #if defined TRIM_GLOW && defined TRIM_LIGHTS && defined IS_IRIS
     // [Patch refl fix2] Armor trim lights (own volume) in empty/see-through voxels
     uint trim_light = texelFetch(trim_light_sampler, pos, 0).x;
     if (trim_light != 0u && (block_id == 0u || block_id >= 128u)) {
         block_id = trim_light + 128u;
+        from_trim = true;
     }
 #endif
     bool transparent = block_id == 0u || block_id >= 128u;
     block_id = block_id & 127;
     vec3 light_avg = gather_light(light_sampler, previous_pos);
     vec3 emitted_light = sqr(get_emitted_light(block_id));
+#ifdef TRIM_GLOW
+    if (from_trim) emitted_light *= TRIM_GLOW_STRENGTH; // [Patch r24] Trim Glow Brightness
+#endif
     vec3 tint = sqr(get_tint(block_id, transparent));
 
     vec3 light = emitted_light + light_avg * tint;

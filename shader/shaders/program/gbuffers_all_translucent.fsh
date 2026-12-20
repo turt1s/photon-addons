@@ -580,7 +580,7 @@ void main() {
             // [Patch trim item colour] the trim pixel's own colour, not the mip blend
             fragment_color.rgb = textureLod(gtexture, uv, 0.0).rgb * tint.rgb;
 #if defined ENCHANT_LIGHTS_ACTIVE && defined PROGRAM_GBUFFERS_HAND_WATER && defined TRIM_LIGHTS
-            store_enchant_glow(DEBUG_GLOW(trim_canonical_srgb(textureLod(gtexture, uv, 0.0).rgb), vec3(1.0, 0.0, 0.0)), gl_FragCoord.x * view_pixel_size.x);
+            if (TRIM_GLOW_STRENGTH > 0.005) store_enchant_glow(DEBUG_GLOW(trim_canonical_srgb(textureLod(gtexture, uv, 0.0).rgb), vec3(1.0, 0.0, 0.0)), gl_FragCoord.x * view_pixel_size.x);
 #endif
         }
 #endif
