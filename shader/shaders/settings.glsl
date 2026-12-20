@@ -612,7 +612,7 @@ const float wetnessHalflife         = 70.0;
 // [Patch r25 particles] Glowing particles (needs the Glowing Particles resource pack)
   #define PARTICLE_GLOW
   #define PARTICLE_GLOW_STRENGTH 0.60 // [0.10 0.20 0.30 0.40 0.50 0.60 0.70 0.80 0.90 1.00 1.25 1.50 2.00 2.50 3.00]
-  //#define PARTICLE_LIGHTS
+  #define PARTICLE_LIGHTS
   #define PARTICLE_LIGHT_STRENGTH 1.00 // [0.25 0.50 0.75 1.00 1.25 1.50 2.00 2.50 3.00 4.00]
 #ifdef PARTICLE_GLOW
 #endif
