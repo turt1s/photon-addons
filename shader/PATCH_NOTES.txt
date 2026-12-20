@@ -187,3 +187,7 @@ shaders.properties, lang/en_US.lang. All changes are marked "[Patch]".
 18. Build r20 (patch_r20.py)
    - Held enchant/trim glow lights your surroundings in third person (F5) too, and the
      light is centred on you instead of the camera. Light From Yourself still applies.
+
+19. Build r21 (patch_r21.py)
+   - Glowing Armor Trims OFF now really means plain trims: old-pack trim pixels no
+     longer fall into the enchant-glow path (which flickered).

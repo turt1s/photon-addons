@@ -418,10 +418,8 @@ void main() {
 #ifdef ENCHANT_GLOW
     // [Patch enchant] Enchantment Outlines glow texels have alpha 200
     float glow_tex_alpha = textureLod(gtexture, uv, 0.0).a * 255.0; // [Patch dropped lights] LOD 0
-#ifdef TRIM_GLOW
-    // [Patch r19] old Glowing Trim Items pack (alpha 200): exact trim colour -> trim
+    // [Patch r19/r21, any setting] old Glowing Trim Items pack (alpha 200): exact trim colour -> trim
     if (abs(glow_tex_alpha - 200.0) < 0.5 && trim_palette_distance(textureLod(gtexture, uv, 0.0).rgb) < 1.5) glow_tex_alpha = 201.0;
-#endif
     if (abs(glow_tex_alpha - 200.0) < 0.5) {
         if (ENCHANT_GLOW_STRENGTH < 0.005) { discard; return; }
         new_material_mask = MATERIAL_ENCHANT_GLOW;
