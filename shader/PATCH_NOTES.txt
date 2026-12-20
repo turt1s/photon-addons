@@ -178,3 +178,8 @@ shaders.properties, lang/en_US.lang. All changes are marked "[Patch]".
      a colour that already contains a reflection (chain of copies by glass).
    r17: fixed NVIDIA compile error in composite1 (memory qualifier order for GLSL 4.00).
    r18: composite1 enables GL_ARB_shader_image_load_store (needed for image2D at GLSL 4.00 on NVIDIA).
+
+17. Build r19 (patch_r19.py)
+   - Works with either Glowing Trim Items pack version: old-pack trim pixels (alpha
+     200) with an exact vanilla trim colour are handled as trims, not enchant glow.
+   - Trims Emit Light off now also turns off light from trims on held/dropped armor.

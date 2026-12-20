@@ -8,8 +8,8 @@
 // Material order: quartz, iron, netherite, redstone, copper, gold, emerald, diamond,
 // lapis, amethyst, resin
 
-uint trim_material_from_srgb(vec3 color_srgb) {
-    const vec3[128] palette = vec3[128](
+#define TRIM_PALETTE_SIZE 128
+const vec3[128] trim_palette_colors = vec3[128](
         vec3(242,239,237),
         vec3(246,234,223),
         vec3(227,219,196),
@@ -138,17 +138,30 @@ uint trim_material_from_srgb(vec3 color_srgb) {
         vec3(199,73,10),
         vec3(165,59,17),
         vec3(128,42,26)
-    );
+);
+
+uint trim_material_from_srgb(vec3 color_srgb) {
     const uint[128] palette_material = uint[128](0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 1u, 1u, 1u, 1u, 1u, 1u, 1u, 1u, 1u, 1u, 1u, 1u, 1u, 1u, 1u, 1u, 2u, 2u, 2u, 2u, 2u, 2u, 2u, 2u, 2u, 2u, 2u, 2u, 2u, 2u, 2u, 2u, 3u, 3u, 3u, 3u, 3u, 3u, 3u, 3u, 4u, 4u, 4u, 4u, 4u, 4u, 4u, 4u, 4u, 4u, 4u, 4u, 4u, 4u, 4u, 4u, 5u, 5u, 5u, 5u, 5u, 5u, 5u, 5u, 5u, 5u, 5u, 5u, 5u, 5u, 5u, 5u, 6u, 6u, 6u, 6u, 6u, 6u, 6u, 6u, 7u, 7u, 7u, 7u, 7u, 7u, 7u, 7u, 7u, 7u, 7u, 7u, 7u, 7u, 7u, 7u, 8u, 8u, 8u, 8u, 8u, 8u, 8u, 8u, 9u, 9u, 9u, 9u, 9u, 9u, 9u, 9u, 10u, 10u, 10u, 10u, 10u, 10u, 10u, 10u);
     vec3 c = color_srgb * 255.0;
     float best_d = 1e9;
     uint best = 0u;
     for (int i = 0; i < 128; ++i) {
-        vec3 d = c - palette[i];
+        vec3 d = c - trim_palette_colors[i];
         float dd = dot(d, d);
         if (dd < best_d) { best_d = dd; best = palette_material[i]; }
     }
     return best;
+}
+
+// [Patch r19] distance (0-255 units) to the nearest vanilla trim palette colour
+float trim_palette_distance(vec3 color_srgb) {
+    vec3 c = color_srgb * 255.0;
+    float best_d = 1e9;
+    for (int i = 0; i < TRIM_PALETTE_SIZE; ++i) {
+        vec3 d = c - trim_palette_colors[i];
+        best_d = min(best_d, dot(d, d));
+    }
+    return sqrt(best_d);
 }
 
 vec3 trim_material_srgb(uint material) {

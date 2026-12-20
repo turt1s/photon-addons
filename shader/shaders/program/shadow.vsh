@@ -194,6 +194,10 @@ void voxelize_dropped_glow() {
                 vec2 f = (vec2(x, y) + 0.5) / 6.0 * 2.0 - 1.0;
                 vec4 t = textureLod(gtexture, mc_midTexCoord + f * half_size, 0.0);
                 float a = t.a * 255.0;
+#ifdef TRIM_GLOW
+                // [Patch r19] old trim pack: alpha 200 with an exact trim colour
+                if (abs(a - 200.0) < 0.5 && trim_palette_distance(t.rgb) < 1.5) a = 201.0;
+#endif
                 if (abs(a - 201.0) < 0.5) { found = t; found_a = 201.0; break; }
                 if (abs(a - 200.0) < 0.5 && found_a == 0.0) { found = t; found_a = 200.0; }
             }
@@ -206,6 +210,9 @@ void voxelize_dropped_glow() {
             return;
 #endif
             found_trim = true;
+#ifndef TRIM_LIGHTS
+            return; // [Patch r19] Trims Emit Light off
+#endif
             // [Patch trim palette] every shade of a trim maps to the same light
             light_id = trim_light[trim_material_from_srgb(found.rgb)];
         } else {
