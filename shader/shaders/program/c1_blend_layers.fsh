@@ -20,6 +20,11 @@
 layout(location = 0) out vec3 fragment_color;
 
 /* RENDERTARGETS: 0 */
+#ifdef STABLE_REFLECTIONS
+// [Patch r16] where translucent surfaces are, for the next frame's reflections
+layout(r8) uniform writeonly image2D refl_mask_img;
+#define REFL_MASK_WRITE
+#endif
 
 #ifdef BLOOMY_FOG
 layout(location = 1) out float bloomy_fog;
@@ -208,6 +213,8 @@ vec4 smooth_filter(sampler2D sampler, vec2 coord) {
 
 void main() {
     ivec2 texel = ivec2(gl_FragCoord.xy);
+#if PATCH_BUILD > 0
+#endif
 
     // Sample textures
 
@@ -270,6 +277,9 @@ void main() {
 #endif
 
     bool is_translucent = front_depth != back_depth;
+#ifdef REFL_MASK_WRITE
+    imageStore(refl_mask_img, texel, vec4(is_translucent ? 1.0 : 0.0));
+#endif
     bool is_sky = back_depth == 1.0 && back_depth_lod == 1.0;
 
     // Space conversions

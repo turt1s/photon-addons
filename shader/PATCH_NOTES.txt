@@ -169,3 +169,10 @@ shaders.properties, lang/en_US.lang. All changes are marked "[Patch]".
    - Stable Reflections refinement steps back when it overshoots behind a surface
      (before, it stepped further away, leaving repeated slices), and the final hit
      must still be within the surface thickness.
+
+16. Build r16 (patch_r16.py)
+   - "Patched Build: r16" shows on the main shader settings screen, so you can check
+     which build Iris loaded.
+   - Stable Reflections: no more reflections of reflections. A reflection that lands
+     where glass/water was last frame fades to the normal fallback instead of copying
+     a colour that already contains a reflection (chain of copies by glass).

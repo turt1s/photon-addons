@@ -820,3 +820,8 @@ option.VOXEL_REFLECTION_BRIGHTNESS.comment = Brightness of voxel-traced reflecti
 # [Patch refl steps]
 option.STABLE_REFLECTION_STEPS = Stable Reflection Quality
 option.STABLE_REFLECTION_STEPS.comment = Steps per reflection ray with Stable Reflections on. Low values show stacked copies of objects in reflections. Higher is cleaner but costs some FPS.
+
+# [Patch r16]
+option.PATCH_BUILD = Patched Build
+option.PATCH_BUILD.comment = Which patched build is loaded. Nothing to change here.
+value.PATCH_BUILD.16 = r16

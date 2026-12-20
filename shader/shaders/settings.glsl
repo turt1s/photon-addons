@@ -12,6 +12,8 @@
 #if !defined SETTINGS_INCLUDED
 #define SETTINGS_INCLUDED
 
+#define PATCH_BUILD 16 // [16]
+
 const int noiseTextureResolution = 512;
 
 const bool shadowHardwareFiltering1 = true;

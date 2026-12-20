@@ -283,6 +283,10 @@ vec3 reflection_fallback(vec3 sky_reflection, vec3 world_pos, vec3 ray_dir) {
 #define reflection_fallback(sky, world_pos, ray_dir) (sky)
 #endif
 
+#ifdef STABLE_REFLECTIONS
+uniform sampler2D refl_mask_sampler; // [Patch r16]
+#endif
+
 vec3 trace_specular_ray(
     vec3 screen_pos,
     vec3 view_pos,
@@ -345,6 +349,12 @@ vec3 trace_specular_ray(
         }
 
         vec3 reflection = textureLod(colortex5, hit_uv_prev, mip_level).rgb;
+#ifdef STABLE_REFLECTIONS
+        // [Patch r16] landed on glass/water last frame -> that colour already holds
+        // a reflection; copying it again makes a chain of copies
+        float refl_feedback = texture(refl_mask_sampler, hit_uv_prev).r;
+        reflection = mix(reflection, reflection_fallback(sky_reflection, world_pos, ray_dir), refl_feedback);
+#endif
 
         vec3 fog_scattering_previous = texture(colortex7, hit_uv_prev).rgb;
 
