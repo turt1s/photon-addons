@@ -824,4 +824,10 @@ option.STABLE_REFLECTION_STEPS.comment = Steps per reflection ray with Stable Re
 # [Patch r16]
 option.PATCH_BUILD = Patched Build
 option.PATCH_BUILD.comment = Which patched build is loaded. Nothing to change here.
-value.PATCH_BUILD.21 = r21
+value.PATCH_BUILD.22 = r22
+
+# [Patch r22]
+option.DEBUG_GLOW_LIGHTS = Glow Light Debug
+option.DEBUG_GLOW_LIGHTS.comment = Colours held/dropped item light by where it comes from. Red: trim light. Green: enchant glow light. Blue: light-emitting item. Magenta: normal handheld light.
+value.DEBUG_GLOW_LIGHTS.0 = Off
+value.DEBUG_GLOW_LIGHTS.1 = On

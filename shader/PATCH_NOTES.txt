@@ -191,3 +191,8 @@ shaders.properties, lang/en_US.lang. All changes are marked "[Patch]".
 19. Build r21 (patch_r21.py)
    - Glowing Armor Trims OFF now really means plain trims: old-pack trim pixels no
      longer fall into the enchant-glow path (which flickered).
+
+20. Build r22 (patch_r22.py)
+   - Materials > Trims > Glow Light Debug: tints held/dropped item light by source.
+     Red = trim light, green = enchant glow light, blue = light-emitting item,
+     magenta = Photon's normal handheld light. Off by default.

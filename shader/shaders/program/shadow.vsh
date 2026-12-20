@@ -169,6 +169,7 @@ void voxelize_dropped_glow() {
 
     uint light_id = 0u;
     bool found_trim = false; // [Patch trim palette]
+    float found_a_dbg = 0.0; // [Patch r22]
 
     // Light-emitting items (torches, glowstone, lanterns...): dim light in their colour
     if (10032 <= currentRenderedItemId && currentRenderedItemId < 10064) {
@@ -201,6 +202,7 @@ void voxelize_dropped_glow() {
             }
         }
         if (found_a == 0.0) return;
+        found_a_dbg = found_a;
         vec3 c = found.rgb * 255.0;
         float best_d = 1e9;
         if (found_a == 201.0) {
@@ -240,6 +242,10 @@ void voxelize_dropped_glow() {
         scene_pos.y += 0.25 * corner.y;
     }
 
+#if DEBUG_GLOW_LIGHTS == 1
+    // [Patch r22] debug: red = trim, green = enchant glow (alpha 200), blue = emitter item
+    light_id = found_trim ? 38u : (found_a_dbg == 200.0 ? 52u : 43u);
+#endif
     vec3 voxel_pos = scene_to_voxel_space(scene_pos);
 
     if (is_inside_voxel_volume(voxel_pos)) {
