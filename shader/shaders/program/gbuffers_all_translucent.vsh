@@ -19,6 +19,9 @@ out vec3 position_scene;
 out vec4 tint;
 
 flat out uint material_mask;
+#if defined PROGRAM_GBUFFERS_TEXTURED && defined PARTICLE_GLOW
+flat out uint is_particle; // [Patch r25 particles]
+#endif
 flat out mat3 tbn;
 
 #if defined PROGRAM_GBUFFERS_WATER
@@ -128,6 +131,9 @@ void main() {
     light_levels = clamp01(gl_MultiTexCoord1.xy * rcp(240.0));
     tint = gl_Color;
     material_mask = get_material_mask();
+#if defined PROGRAM_GBUFFERS_TEXTURED && defined PARTICLE_GLOW
+    is_particle = renderStage == MC_RENDER_STAGE_PARTICLES ? 1u : 0u; // [Patch r25 particles]
+#endif
     tbn = get_tbn_matrix();
 
     bool is_top_vertex = uv.y < mc_midTexCoord.y;

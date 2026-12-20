@@ -42,6 +42,9 @@ in vec3 position_scene;
 in vec4 tint;
 
 flat in uint material_mask;
+#if defined PROGRAM_GBUFFERS_TEXTURED && defined PARTICLE_GLOW
+flat in uint is_particle; // [Patch r25 particles]
+#endif
 flat in mat3 tbn;
 
 #if defined PROGRAM_GBUFFERS_WATER
@@ -183,6 +186,27 @@ vec3 light_color, ambient_color;
 // [Patch enchant light]
 #include "/include/lighting/enchant_light.glsl"
 #include "/include/misc/purkinje_shift.glsl"
+
+// [Patch r25 particles] glowing particles light the colored light volume
+#if defined PARTICLE_LIGHTS_ACTIVE && defined PROGRAM_GBUFFERS_TEXTURED
+#include "/include/lighting/lpv/voxelization.glsl"
+layout(r32ui) uniform uimage3D particle_light_img;
+
+void store_particle_light(vec3 color_srgb, float alpha, vec3 scene_pos) {
+    float peak = max(color_srgb.r, max(color_srgb.g, color_srgb.b));
+    if (peak < 0.05 || alpha < 0.3) return;
+    vec3 voxel_pos = scene_to_voxel_space(scene_pos);
+    if (!is_inside_voxel_volume(voxel_pos)) return;
+    uvec3 c = uvec3(clamp(color_srgb / peak, 0.0, 1.0) * 255.0 + 0.5);
+    uint level = uint(clamp(peak * alpha, 0.0, 1.0) * 255.0 + 0.5);
+    // brightness in the top byte: the brightest particle in a voxel wins
+    uint packed_light = (level << 24u) | (c.r << 16u) | (c.g << 8u) | c.b;
+    ivec3 p = ivec3(voxel_pos);
+    // cheap read first, so crowded voxels skip the atomic
+    if (imageLoad(particle_light_img, p).x >= packed_light) return;
+    imageAtomicMax(particle_light_img, p, packed_light);
+}
+#endif
 #include "/include/surface/material.glsl"
 #include "/include/surface/water_normal.glsl"
 #include "/include/utility/color.glsl"
@@ -584,6 +608,33 @@ void main() {
 #endif
         }
 #endif
+#endif
+#if defined PARTICLE_GLOW && defined PROGRAM_GBUFFERS_TEXTURED
+        // [Patch r25 particles] Glowing Particles pack tags: alpha % 8 == 6 always
+        // glows, == 2 glows only when tinted a real colour (dust yes, smoke no,
+        // lava/obsidian tear drips yes, water drips no). Untagged stays as is.
+        if (is_particle != 0u) {
+            float tag_alpha = floor(textureLod(gtexture, uv, 0.0).a * 255.0 + 0.5);
+            int tag = (tag_alpha > 0.5 && tag_alpha < 254.5) ? (int(tag_alpha) & 7) : 0;
+            bool particle_glows = tag == 6;
+            if (tag == 2) {
+                vec3 c = fragment_color.rgb;
+                float hi = max(c.r, max(c.g, c.b));
+                float lo = min(c.r, min(c.g, c.b));
+                bool coloured = hi > 0.03 && (hi - lo) > 0.3 * hi;
+                bool water_blue = tint.b > 0.75 && tint.r < 0.3 && tint.g < 0.5;
+                particle_glows = coloured && !water_blue;
+            }
+            if (particle_glows) {
+                glow_mask = MATERIAL_PARTICLE_GLOW;
+#ifdef PARTICLE_LIGHTS_ACTIVE
+                // one pixel in four (2x2 grid) writes the light
+                if (((int(gl_FragCoord.x) | int(gl_FragCoord.y)) & 1) == 0) {
+                    store_particle_light(fragment_color.rgb, fragment_color.a, position_scene);
+                }
+#endif
+            }
+        }
 #endif
         material = material_from(
             fragment_color.rgb,

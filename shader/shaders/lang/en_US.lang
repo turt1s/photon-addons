@@ -825,9 +825,22 @@ option.STABLE_REFLECTION_STEPS.comment = Steps per reflection ray with Stable Re
 option.PATCH_BUILD = Patched Build
 option.PATCH_BUILD.comment = Which patched build is loaded. Nothing to change here.
 value.PATCH_BUILD.24 = r24
+value.PATCH_BUILD.25 = r25
 
 # [Patch r22]
 option.DEBUG_GLOW_LIGHTS = Glow Light Debug
 option.DEBUG_GLOW_LIGHTS.comment = Colours held/dropped item light by where it comes from. Red: trim light. Green: enchant glow light. Blue: light-emitting item. Magenta: normal handheld light.
 value.DEBUG_GLOW_LIGHTS.0 = Off
 value.DEBUG_GLOW_LIGHTS.1 = On
+
+# [Patch r25 particles]
+screen.particle_glow = Glowing Particles
+screen.particle_glow.comment = Particles glow in the dark. Needs the Glowing Particles resource pack, which picks the particles (crits, sweeps, flames, potion swirls, MasEffects and more; not smoke, bubbles, leaves or block bits).
+option.PARTICLE_GLOW = Glowing Particles
+option.PARTICLE_GLOW.comment = Particles tagged by the Glowing Particles resource pack glow in the dark, with bloom.
+option.PARTICLE_GLOW_STRENGTH = Particle Glow Brightness
+option.PARTICLE_GLOW_STRENGTH.comment = How bright glowing particles are.
+option.PARTICLE_LIGHTS = Particles Emit Light
+option.PARTICLE_LIGHTS.comment = Glowing particles also light up the blocks around them in their colour. Needs Lighting > Colored Lights. Costs a little FPS when lots of particles are on screen.
+option.PARTICLE_LIGHT_STRENGTH = Particle Light Strength
+option.PARTICLE_LIGHT_STRENGTH.comment = How much light each glowing particle gives.

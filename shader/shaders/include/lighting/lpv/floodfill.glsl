@@ -130,6 +130,16 @@ void update_lpv(writeonly image3D light_img, sampler3D light_sampler) {
 #ifdef TRIM_GLOW
     if (from_trim) emitted_light *= TRIM_GLOW_STRENGTH; // [Patch r24] Trim Glow Brightness
 #endif
+#ifdef PARTICLE_LIGHTS_ACTIVE
+    // [Patch r25 particles] light written by glowing particles last frame;
+    // read and clear in one go
+    uint particle_light = imageAtomicExchange(particle_light_img, pos, 0u);
+    if (particle_light != 0u && transparent) {
+        vec3 c = vec3(uvec3(particle_light >> 16u, particle_light >> 8u, particle_light) & 255u) * rcp(255.0);
+        float level = float(particle_light >> 24u) * rcp(255.0);
+        emitted_light += sqr(c * c * (2.0 * PARTICLE_LIGHT_STRENGTH * level));
+    }
+#endif
     vec3 tint = sqr(get_tint(block_id, transparent));
 
     vec3 light = emitted_light + light_avg * tint;

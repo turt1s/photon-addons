@@ -14,6 +14,7 @@
 #define MATERIAL_END_PORTAL 63
 #define MATERIAL_ITEM 100
 #define MATERIAL_ENCHANT_GLOW 140 // [Patch enchant]
+#define MATERIAL_PARTICLE_GLOW 150 // [Patch r25 particles]
 #define MATERIAL_BOAT 101
 #define MATERIAL_LIGHTNING_BOLT 102
 

@@ -208,3 +208,19 @@ shaders.properties, lang/en_US.lang. All changes are marked "[Patch]".
 22. Build r24 (patch_r24.py)
    - Trim Glow Brightness now also scales the light trims give (worn and dropped), and
      0 turns off held trim light too. Before, the trim's own light kept it looking lit.
+
+
+r25. Glowing particles (Options > Materials > Glowing Particles)
+   Needs the "Glowing Particles" resource pack, which tags which particles glow
+   (texture alpha nudged by at most 4/255, invisible). Glows: crits, sweeps,
+   enchanted hits, flames, lava, sparks, fireworks, totem glitter, enchanting
+   glyphs, hearts, notes, potion swirls, redstone dust, portal, sculk, sonic boom,
+   MasEffects and Particle Effects particles... Not: smoke, clouds, poof, snow,
+   ash, bubbles, splashes, rain, water drips, leaves, wind charge puffs, block and
+   item break bits.
+   Particle Glow Brightness. Particles Emit Light (needs Colored Lights): glowing
+   particles light up nearby blocks in their colour; one pixel in four writes into
+   a light volume read by the floodfill, so the cost stays small.
+   Files: settings.glsl, shaders.properties, lang/en_US.lang, material_masks.glsl,
+   material.glsl, gbuffers_all_translucent.vsh/.fsh, world*/gbuffers_textured.fsh,
+   lpv/floodfill.csh, lpv/floodfill.glsl. Marked "[Patch r25 particles]".
