@@ -434,7 +434,7 @@ void main() {
     if (abs(glow_tex_alpha - 201.0) < 0.5) {
         new_material_mask = 120u;
 #if defined ENCHANT_LIGHTS_ACTIVE && defined PROGRAM_GBUFFERS_HAND
-        store_enchant_glow(textureLod(gtexture, uv, 0.0).rgb, gl_FragCoord.x * view_pixel_size.x);
+        store_enchant_glow(trim_canonical_srgb(textureLod(gtexture, uv, 0.0).rgb), gl_FragCoord.x * view_pixel_size.x);
 #endif
     }
 #endif

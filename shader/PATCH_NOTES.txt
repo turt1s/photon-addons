@@ -134,3 +134,12 @@ shaders.properties, lang/en_US.lang. All changes are marked "[Patch]".
    Trim vertices on worn/held armor are now pushed a tiny bit toward the camera so the
    trim always wins. Covers every armor material and trim material.
    Script: patch_trim_depth.py
+
+12. Trim light colour flicker fix (held + dropped armor items)
+   A trim is drawn in 8 shades of its material (diamond goes from near-white to dark
+   teal-blue). The held-item light and the dropped-item light took their colour from
+   whichever trim pixel the GPU drew last, which changed every frame, so the light
+   jumped between light and dark blue. Every trim pixel is now matched to its trim
+   material (exact vanilla 1.21.11 palettes) and one fixed colour per material is used.
+   Dropped trim lights also go into the trim light volume with an atomic max, so the
+   same light wins every frame. Script: patch_trim_palette.py (+ trim_palette.glsl)

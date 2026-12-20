@@ -576,7 +576,7 @@ void main() {
             glow_mask = 120u;
             fragment_color.a = 1.0;
 #if defined ENCHANT_LIGHTS_ACTIVE && defined PROGRAM_GBUFFERS_HAND_WATER
-            store_enchant_glow(textureLod(gtexture, uv, 0.0).rgb, gl_FragCoord.x * view_pixel_size.x);
+            store_enchant_glow(trim_canonical_srgb(textureLod(gtexture, uv, 0.0).rgb), gl_FragCoord.x * view_pixel_size.x);
 #endif
         }
 #endif

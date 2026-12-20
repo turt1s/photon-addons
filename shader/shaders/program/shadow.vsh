@@ -144,6 +144,8 @@ uniform int entityId;
 uniform int currentRenderedItemId;
 #endif
 #include "/include/lighting/lpv/light_colors.glsl"
+// [Patch trim palette]
+#include "/include/misc/trim_palette.glsl"
 
 void voxelize_dropped_glow() {
     if (entityId != 10100) return; // item entities only (entity.properties)
@@ -165,6 +167,7 @@ void voxelize_dropped_glow() {
     const uint[11] trim_light = uint[11](33u, 33u, 34u, 38u, 49u, 36u, 52u, 43u, 43u, 55u, 40u);
 
     uint light_id = 0u;
+    bool found_trim = false; // [Patch trim palette]
 
     // Light-emitting items (torches, glowstone, lanterns...): dim light in their colour
     if (10032 <= currentRenderedItemId && currentRenderedItemId < 10064) {
@@ -201,10 +204,9 @@ void voxelize_dropped_glow() {
 #ifndef TRIM_GLOW
             return;
 #endif
-            for (uint i = 0u; i < 11u; ++i) {
-                vec3 d = c - trim_srgb[i]; float dd = dot(d, d);
-                if (dd < best_d) { best_d = dd; light_id = trim_light[i]; }
-            }
+            found_trim = true;
+            // [Patch trim palette] every shade of a trim maps to the same light
+            light_id = trim_light[trim_material_from_srgb(found.rgb)];
         } else {
             for (uint i = 0u; i < 16u; ++i) {
                 vec3 d = c - glow_srgb[i]; float dd = dot(d, d);
@@ -219,6 +221,14 @@ void voxelize_dropped_glow() {
 
     if (is_inside_voxel_volume(voxel_pos)) {
         // +128 = transparent light source (does not block other light)
+#ifdef TRIM_LIGHTS_ACTIVE
+        // [Patch trim palette] trim lights: atomic max in the trim volume, so the
+        // same light wins every frame whatever order the vertices run in
+        if (found_trim) {
+            imageAtomicMax(trim_light_img, ivec3(voxel_pos), light_id);
+            return;
+        }
+#endif
         imageStore(voxel_img, ivec3(voxel_pos), uvec4(light_id + 128u, 0u, 0u, 0u));
     }
 }

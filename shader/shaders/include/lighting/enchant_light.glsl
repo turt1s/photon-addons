@@ -1,5 +1,8 @@
 #ifndef INCLUDE_LIGHTING_ENCHANT_LIGHT
 #define INCLUDE_LIGHTING_ENCHANT_LIGHT
+
+// [Patch trim palette]
+#include "/include/misc/trim_palette.glsl"
 // [Patch enchant light] The hand programs store the colour of the Enchantment
 // Outlines glow they draw (one slot per screen half = per hand). Lighting reads
 // it this frame or the last one, so draw order doesn't matter.

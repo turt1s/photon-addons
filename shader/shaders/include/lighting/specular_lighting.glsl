@@ -196,7 +196,10 @@ vec3 get_sky_reflection(vec3 ray_dir, float skylight, vec3 hit_pos) {
 #endif
 }
 
-#if defined VOXEL_REFLECTIONS && defined COLORED_LIGHTS && defined IS_IRIS && \
+#ifdef VOXEL_REFLECTIONS
+#define VOXEL_REFLECTIONS_ON
+#endif
+#if defined VOXEL_REFLECTIONS_ON && defined COLORED_LIGHTS && defined IS_IRIS && \
     defined INCLUDE_LIGHTING_LPV_BLOCKLIGHT
 #define VOXEL_REFLECTIONS_ACTIVE
 // [Patch refl voxel] Block grid written by the shadow pass (Colored Lights)
