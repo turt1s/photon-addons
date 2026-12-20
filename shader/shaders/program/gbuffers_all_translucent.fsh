@@ -575,6 +575,8 @@ void main() {
         if (abs(glow_tex_alpha - 201.0) < 0.5) {
             glow_mask = 120u;
             fragment_color.a = 1.0;
+            // [Patch trim item colour] the trim pixel's own colour, not the mip blend
+            fragment_color.rgb = textureLod(gtexture, uv, 0.0).rgb * tint.rgb;
 #if defined ENCHANT_LIGHTS_ACTIVE && defined PROGRAM_GBUFFERS_HAND_WATER
             store_enchant_glow(trim_canonical_srgb(textureLod(gtexture, uv, 0.0).rgb), gl_FragCoord.x * view_pixel_size.x);
 #endif

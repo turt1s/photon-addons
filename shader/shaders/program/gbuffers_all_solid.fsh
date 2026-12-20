@@ -433,6 +433,8 @@ void main() {
     // [Patch dropped lights] trim pixels on armor items (alpha 201) -> full trim glow
     if (abs(glow_tex_alpha - 201.0) < 0.5) {
         new_material_mask = 120u;
+        // [Patch trim item colour] the trim pixel's own colour, not the mip blend
+        base_color.rgb = textureLod(gtexture, uv, 0.0).rgb * tint.rgb;
 #if defined ENCHANT_LIGHTS_ACTIVE && defined PROGRAM_GBUFFERS_HAND
         store_enchant_glow(trim_canonical_srgb(textureLod(gtexture, uv, 0.0).rgb), gl_FragCoord.x * view_pixel_size.x);
 #endif

@@ -194,7 +194,7 @@ bool raymarch_depth_buffer_thin(
             0
         ).x;
 
-        if (ssrt_thin_hit(ray_pos, full_step, depth)) {
+        if (depth < ray_pos.z) {
             ray_pos -= ray_step;
         } else {
             ray_pos += ray_step;
@@ -203,12 +203,13 @@ bool raymarch_depth_buffer_thin(
         final_depth = depth;
     }
 
-    if (refinement_step_count == 0u) {
+    if (true) { // [Patch refl fix4] re-read at the refined point and validate
         final_depth = texelFetch(
             SSRT_DEPTH_SAMPLER,
             ivec2(ray_pos.xy * view_res * taau_render_scale),
             0
         ).x;
+        if (abs(ssrt_view_z(ray_pos.xy, final_depth) - ssrt_view_z(ray_pos.xy, ray_pos.z)) > max(0.3, 1.5 * abs(ssrt_view_z(ray_pos.xy, ray_pos.z) - ssrt_view_z(ray_pos.xy - full_step.xy, ray_pos.z - full_step.z)))) return false;
     }
 
     return hand_depth < final_depth && final_depth < 1.0;

@@ -160,3 +160,12 @@ shaders.properties, lang/en_US.lang. All changes are marked "[Patch]".
      corner, so the spinning/bobbing item stops moving its light between blocks.
    - Trim Glow Brightness slider (Materials > Trims): 0 to 5, covers worn, held and
      dropped trims. 0 turns the glow off.
+
+15. Trim item colour + reflection refinement (patch_trim_item_color.py)
+   - Held/dropped armor items: glowing trim pixels now use the trim pixel's own colour.
+     Before, they used the blurred (mipmapped) texture where the trim is mixed with the
+     helmet underneath, which gave off colours (gold red, diamond dark blue, copper
+     pink, netherite red) that flickered with TAA jitter.
+   - Stable Reflections refinement steps back when it overshoots behind a surface
+     (before, it stepped further away, leaving repeated slices), and the final hit
+     must still be within the surface thickness.
