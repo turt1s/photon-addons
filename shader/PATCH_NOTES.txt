@@ -143,3 +143,9 @@ shaders.properties, lang/en_US.lang. All changes are marked "[Patch]".
    material (exact vanilla 1.21.11 palettes) and one fixed colour per material is used.
    Dropped trim lights also go into the trim light volume with an atomic max, so the
    same light wins every frame. Script: patch_trim_palette.py (+ trim_palette.glsl)
+
+13. Stable Reflection Quality (Options > Materials > Reflections, default 64)
+   Stable Reflections uses the same ray offset for every pixel, so with Photon's 16
+   coarse steps neighbouring pixels hit on the same step and objects show up as a
+   stack of repeated slices in reflections. Stable mode now marches 64 smaller steps
+   (32-128 slider) with at least 8 refinement steps. Script: patch_stable_ssr_steps.py

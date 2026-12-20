@@ -514,8 +514,13 @@ vec3 get_specular_reflections(
         ray_dir,
         dither,
         skylight,
+#ifdef STABLE_REFLECTIONS
+        STABLE_REFLECTION_STEPS,
+        max(SSR_REFINEMENT_STEPS, 8),
+#else
         SSR_INTERSECTION_STEPS_SMOOTH,
         SSR_REFINEMENT_STEPS,
+#endif
         stable_mip
     );
     reflection *= albedo_tint * fresnel;

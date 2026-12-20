@@ -816,3 +816,7 @@ option.VOXEL_REFLECTION_STEPS = Voxel Reflection Quality
 option.VOXEL_REFLECTION_STEPS.comment = How many blocks a voxel reflection ray can travel. Higher reaches further but costs more FPS.
 option.VOXEL_REFLECTION_BRIGHTNESS = Voxel Reflection Brightness
 option.VOXEL_REFLECTION_BRIGHTNESS.comment = Brightness of voxel-traced reflections, to match them to normal reflections.
+
+# [Patch refl steps]
+option.STABLE_REFLECTION_STEPS = Stable Reflection Quality
+option.STABLE_REFLECTION_STEPS.comment = Steps per reflection ray with Stable Reflections on. Low values show stacked copies of objects in reflections. Higher is cleaner but costs some FPS.
