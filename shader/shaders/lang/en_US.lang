@@ -824,4 +824,4 @@ option.STABLE_REFLECTION_STEPS.comment = Steps per reflection ray with Stable Re
 # [Patch r16]
 option.PATCH_BUILD = Patched Build
 option.PATCH_BUILD.comment = Which patched build is loaded. Nothing to change here.
-value.PATCH_BUILD.19 = r19
+value.PATCH_BUILD.20 = r20

@@ -183,3 +183,7 @@ shaders.properties, lang/en_US.lang. All changes are marked "[Patch]".
    - Works with either Glowing Trim Items pack version: old-pack trim pixels (alpha
      200) with an exact vanilla trim colour are handled as trims, not enchant glow.
    - Trims Emit Light off now also turns off light from trims on held/dropped armor.
+
+18. Build r20 (patch_r20.py)
+   - Held enchant/trim glow lights your surroundings in third person (F5) too, and the
+     light is centred on you instead of the camera. Light From Yourself still applies.

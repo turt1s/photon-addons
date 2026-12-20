@@ -432,6 +432,9 @@ void main() {
 #if defined ENCHANT_LIGHTS_ACTIVE && defined PROGRAM_GBUFFERS_HAND
         store_enchant_glow(read_tex(gtexture).rgb, gl_FragCoord.x * view_pixel_size.x);
 #endif
+#if defined ENCHANT_LIGHTS_ACTIVE && defined PROGRAM_GBUFFERS_ENTITIES
+        store_enchant_glow_third_person(textureLod(gtexture, uv, 0.0).rgb, scene_pos); // [Patch r20]
+#endif
     }
 #ifdef TRIM_GLOW
     // [Patch dropped lights] trim pixels on armor items (alpha 201) -> full trim glow
@@ -441,6 +444,9 @@ void main() {
         base_color.rgb = textureLod(gtexture, uv, 0.0).rgb * tint.rgb;
 #if defined ENCHANT_LIGHTS_ACTIVE && defined PROGRAM_GBUFFERS_HAND && defined TRIM_LIGHTS
         store_enchant_glow(trim_canonical_srgb(textureLod(gtexture, uv, 0.0).rgb), gl_FragCoord.x * view_pixel_size.x);
+#endif
+#if defined ENCHANT_LIGHTS_ACTIVE && defined PROGRAM_GBUFFERS_ENTITIES && defined TRIM_LIGHTS
+        store_enchant_glow_third_person(trim_canonical_srgb(textureLod(gtexture, uv, 0.0).rgb), scene_pos); // [Patch r20]
 #endif
     }
 #endif

@@ -8,11 +8,12 @@
 // it this frame or the last one, so draw order doesn't matter.
 
 uniform int enchant_frame;
+uniform vec3 eyePosition; // [Patch r20]
 
 #if defined ENCHANT_GLOW && defined ENCHANT_LIGHTS && (SELF_LIGHTS == 0 || SELF_LIGHTS == 2) && defined IS_IRIS
 #define ENCHANT_LIGHTS_ACTIVE
 
-#if defined PROGRAM_GBUFFERS_HAND || defined PROGRAM_GBUFFERS_HAND_WATER
+#if defined PROGRAM_GBUFFERS_HAND || defined PROGRAM_GBUFFERS_HAND_WATER || defined PROGRAM_GBUFFERS_ENTITIES
 writeonly uniform uimage2D enchant_hand_img;
 
 void store_enchant_glow(vec3 color_srgb, float screen_x) {
@@ -21,6 +22,20 @@ void store_enchant_glow(vec3 color_srgb, float screen_x) {
     // x = frame + 1 (0 = never written), y = colour
     imageStore(enchant_hand_img, ivec2(screen_x < 0.5 ? 0 : 1, 0), uvec4(uint(enchant_frame) + 1u, packed_color, 0u, 0u));
 }
+
+#ifdef PROGRAM_GBUFFERS_ENTITIES
+// [Patch r20] third person: only glow pixels of the item in your own hand
+uniform int heldItemId;
+uniform int heldItemId2;
+uniform int currentRenderedItemId;
+
+void store_enchant_glow_third_person(vec3 color_srgb, vec3 frag_scene_pos) {
+    vec3 from_eye = frag_scene_pos + cameraPosition - eyePosition;
+    if (length(from_eye.xz) > 1.2 || from_eye.y < -1.8 || from_eye.y > 0.6) return;
+    if (currentRenderedItemId != heldItemId && currentRenderedItemId != heldItemId2) return;
+    store_enchant_glow(color_srgb, 0.0);
+}
+#endif
 #endif
 
 uniform usampler2D enchant_hand_sampler;
@@ -38,7 +53,8 @@ vec3 read_enchant_glow(int slot) {
 
 vec3 get_enchant_hand_lighting(vec3 scene_pos, float ao) {
     vec3 color = max(read_enchant_glow(0), read_enchant_glow(1));
-    float r2 = dot(scene_pos, scene_pos) / max(ENCHANT_LIGHT_STRENGTH, 0.1);
+    vec3 from_player = scene_pos + cameraPosition - eyePosition; // [Patch r20]
+    float r2 = dot(from_player, from_player) / max(ENCHANT_LIGHT_STRENGTH, 0.1);
     float falloff = pow(1.0 / (r2 + 1.0), 1.2);
     falloff *= mix(ao, 1.0, falloff * falloff);
     return color * (0.35 * blocklight_scale * ENCHANT_LIGHT_STRENGTH) * falloff;
