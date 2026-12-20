@@ -1,6 +1,6 @@
 {
   "pack": {
-    "description": "\u00a76Glowing Trim Items\n\u00a77Trims glow on dropped/held armor (patched Photon)",
+    "description": "\u00a76Glowing Trim Items v2\n\u00a77For patched Photon r18+ (trim pixels alpha 201)",
     "pack_format": 15,
     "supported_formats": [
       15,
