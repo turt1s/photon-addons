@@ -177,3 +177,4 @@ shaders.properties, lang/en_US.lang. All changes are marked "[Patch]".
      where glass/water was last frame fades to the normal fallback instead of copying
      a colour that already contains a reflection (chain of copies by glass).
    r17: fixed NVIDIA compile error in composite1 (memory qualifier order for GLSL 4.00).
+   r18: composite1 enables GL_ARB_shader_image_load_store (needed for image2D at GLSL 4.00 on NVIDIA).
