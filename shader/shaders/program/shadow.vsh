@@ -88,7 +88,11 @@ uniform int renderStage;
 uniform int currentRenderedItemId;
 layout(r32ui) uniform uimage3D trim_light_img; // [Patch refl fix2]
 
+uniform int entityId; // [Patch r23]
+#define SHADOW_ENTITY_ID_DECLARED
+
 void voxelize_trim_light() {
+    if (entityId == 10100) return; // [Patch r23] item entities: dropped-item path only
     int trim = currentRenderedItemId - 10120;
     if (trim < 0 || trim > 10) return;
 
@@ -139,7 +143,9 @@ void voxelize_trim_light() {
     defined ENCHANT_GLOW && defined DROPPED_GLOW_LIGHTS && defined IS_IRIS
 #define DROPPED_GLOW_LIGHTS_ACTIVE
 uniform sampler2D gtexture;
+#ifndef SHADOW_ENTITY_ID_DECLARED
 uniform int entityId;
+#endif
 uniform ivec2 atlasSize; // [Patch refl fix3]
 #ifndef TRIM_LIGHTS_ACTIVE
 uniform int currentRenderedItemId;
@@ -190,13 +196,14 @@ void voxelize_dropped_glow() {
         // Search the whole face (corner = this vertex, centre = mc_midTexCoord).
         vec2 half_size = uv - mc_midTexCoord;
         vec4 found = vec4(0.0); float found_a = 0.0;
-        for (int y = 0; y < 6 && found_a == 0.0; ++y) {
+        for (int y = 0; y < 6 && found_a != 201.0; ++y) { // [Patch r23] whole face
             for (int x = 0; x < 6; ++x) {
                 vec2 f = (vec2(x, y) + 0.5) / 6.0 * 2.0 - 1.0;
                 vec4 t = textureLod(gtexture, mc_midTexCoord + f * half_size, 0.0);
                 float a = t.a * 255.0;
                 // [Patch r19/r21, any setting] old trim pack: alpha 200 with an exact trim colour
                 if (abs(a - 200.0) < 0.5 && trim_palette_distance(t.rgb) < 1.5) a = 201.0;
+                if (abs(a - 200.0) < 0.5 && currentRenderedItemId == 10199) a = 201.0; // [Patch r23] armor item
                 if (abs(a - 201.0) < 0.5) { found = t; found_a = 201.0; break; }
                 if (abs(a - 200.0) < 0.5 && found_a == 0.0) { found = t; found_a = 200.0; }
             }

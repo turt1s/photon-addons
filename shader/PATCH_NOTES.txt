@@ -196,3 +196,11 @@ shaders.properties, lang/en_US.lang. All changes are marked "[Patch]".
    - Materials > Trims > Glow Light Debug: tints held/dropped item light by source.
      Red = trim light, green = enchant glow light, blue = light-emitting item,
      magenta = Photon's normal handheld light. Off by default.
+
+21. Build r23 (patch_r23.py)
+   - Dropped trim items: the trim texel search covers the whole face (trims win over
+     enchant-glow texels), armor items never use the enchant-glow light, and the worn
+     trim light skips item entities (fixes iron/quartz ground light flicker).
+   - Held/dropped armor items: quads with glow texels are pulled a hair forward so the
+     trim layer stops z-fighting with the armor layer.
+   - F5 held glow light: no longer needs the held-item id to match.

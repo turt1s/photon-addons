@@ -30,14 +30,13 @@ void store_enchant_glow(vec3 color_srgb, float screen_x) {
 
 #ifdef PROGRAM_GBUFFERS_ENTITIES
 // [Patch r20] third person: only glow pixels of the item in your own hand
-uniform int heldItemId;
-uniform int heldItemId2;
 uniform int currentRenderedItemId;
 
 void store_enchant_glow_third_person(vec3 color_srgb, vec3 frag_scene_pos) {
     vec3 from_eye = frag_scene_pos + cameraPosition - eyePosition;
     if (length(from_eye.xz) > 1.2 || from_eye.y < -1.8 || from_eye.y > 0.6) return;
-    if (currentRenderedItemId != heldItemId && currentRenderedItemId != heldItemId2) return;
+    // [Patch r23] not worn armor (10199) and not a worn trim layer (10120-10130)
+    if (currentRenderedItemId == 10199 || (10120 <= currentRenderedItemId && currentRenderedItemId <= 10130)) return;
     store_enchant_glow(color_srgb, 0.0);
 }
 #endif

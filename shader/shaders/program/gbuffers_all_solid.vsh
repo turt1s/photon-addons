@@ -41,6 +41,9 @@ out vec2 uv_local;
 attribute vec4 at_tangent;
 attribute vec3 mc_Entity;
 attribute vec2 mc_midTexCoord;
+#if defined IS_IRIS && (defined PROGRAM_GBUFFERS_ENTITIES || defined PROGRAM_GBUFFERS_HAND)
+uniform sampler2D gtexture; // [Patch r23]
+#endif
 
 // ------------
 //   Uniforms
@@ -178,6 +181,23 @@ void main() {
     // toward the camera so draw order can't make it flicker
     if (10120 <= currentRenderedItemId && currentRenderedItemId <= 10130) {
         clip_pos.z -= 2e-5 * clip_pos.w;
+    }
+#endif
+
+#if defined IS_IRIS && (defined PROGRAM_GBUFFERS_ENTITIES || defined PROGRAM_GBUFFERS_HAND)
+    // [Patch r23] held/dropped armor items: the trim layer is a copy of the armor
+    // layer's flat model; pull quads with glow texels (alpha 200/201) forward a hair
+    {
+        vec2 half_size = uv - mc_midTexCoord;
+        bool has_glow = false;
+        for (int y = 0; y < 4 && !has_glow; ++y) {
+            for (int x = 0; x < 4; ++x) {
+                vec2 f = (vec2(x, y) + 0.5) / 4.0 * 2.0 - 1.0;
+                float a = textureLod(gtexture, mc_midTexCoord + f * half_size, 0.0).a * 255.0;
+                if (abs(a - 200.0) < 0.5 || abs(a - 201.0) < 0.5) { has_glow = true; break; }
+            }
+        }
+        if (has_glow) clip_pos.z -= 2e-5 * clip_pos.w;
     }
 #endif
 
