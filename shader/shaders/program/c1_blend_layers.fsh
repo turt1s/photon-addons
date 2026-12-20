@@ -22,7 +22,7 @@ layout(location = 0) out vec3 fragment_color;
 /* RENDERTARGETS: 0 */
 #ifdef STABLE_REFLECTIONS
 // [Patch r16] where translucent surfaces are, for the next frame's reflections
-layout(r8) uniform writeonly image2D refl_mask_img;
+layout(r8) writeonly uniform image2D refl_mask_img;
 #define REFL_MASK_WRITE
 #endif
 

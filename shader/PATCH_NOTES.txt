@@ -176,3 +176,4 @@ shaders.properties, lang/en_US.lang. All changes are marked "[Patch]".
    - Stable Reflections: no more reflections of reflections. A reflection that lands
      where glass/water was last frame fades to the normal fallback instead of copying
      a colour that already contains a reflection (chain of copies by glass).
+   r17: fixed NVIDIA compile error in composite1 (memory qualifier order for GLSL 4.00).
