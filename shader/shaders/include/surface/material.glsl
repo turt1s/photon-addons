@@ -870,6 +870,15 @@ Material material_from(
     }
 #endif
 
+#ifdef XP_GLOW
+    // [Patch r26] experience orbs
+    if (material_mask == 151u) {
+        material.emission = XP_GLOW_STRENGTH * mix(material.albedo, albedo_sqrt, 0.5);
+        material.sss_amount = 0.0;
+        material.f0 = vec3(0.0);
+    }
+#endif
+
 #ifdef PARTICLE_GLOW
     // [Patch r25 particles] particles tagged by the Glowing Particles pack
     if (material_mask == 150u) {

@@ -826,6 +826,7 @@ option.PATCH_BUILD = Patched Build
 option.PATCH_BUILD.comment = Which patched build is loaded. Nothing to change here.
 value.PATCH_BUILD.24 = r24
 value.PATCH_BUILD.25 = r25
+value.PATCH_BUILD.26 = r26
 
 # [Patch r22]
 option.DEBUG_GLOW_LIGHTS = Glow Light Debug
@@ -844,3 +845,12 @@ option.PARTICLE_LIGHTS = Particles Emit Light
 option.PARTICLE_LIGHTS.comment = Glowing particles also light up the blocks around them in their colour. Needs Lighting > Colored Lights. Costs a little FPS when lots of particles are on screen.
 option.PARTICLE_LIGHT_STRENGTH = Particle Light Strength
 option.PARTICLE_LIGHT_STRENGTH.comment = How much light each glowing particle gives.
+
+# [Patch r26]
+option.XP_GLOW = Glowing XP Orbs
+option.XP_GLOW.comment = Experience orbs glow in the dark. With Particles Emit Light on they also light up the area around them.
+option.XP_GLOW_STRENGTH = XP Glow Brightness
+option.GLINT_GLOW = Glowing Enchant Glint
+option.GLINT_GLOW.comment = The purple enchantment shimmer glows (shows in the dark, with bloom) on top of the normal glint.
+option.GLINT_GLOW_STRENGTH = Glint Glow Strength
+option.GLINT_GLOW_STRENGTH.comment = How strongly the enchantment shimmer glows. Works together with Misc > Enchantment Glint Brightness.

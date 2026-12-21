@@ -224,3 +224,16 @@ r25. Glowing particles (Options > Materials > Glowing Particles)
    Files: settings.glsl, shaders.properties, lang/en_US.lang, material_masks.glsl,
    material.glsl, gbuffers_all_translucent.vsh/.fsh, world*/gbuffers_textured.fsh,
    lpv/floodfill.csh, lpv/floodfill.glsl. Marked "[Patch r25 particles]".
+
+
+r26. Glow tweaks
+   - Panda sneeze no longer glows. Particles that fade out now stay visible until
+     almost fully faded (Photon cut them at 10% opacity).
+   - Glowing XP Orbs (Materials > Glowing Particles): orbs glow; with Particles
+     Emit Light they also light up the area. XP Glow Brightness.
+   - Glowing Enchant Glint (Materials > Enchantment Glow): the enchantment shimmer
+     glows in the dark with bloom. Glint Glow Strength.
+   Files: settings.glsl, shaders.properties, lang, entity.properties,
+   material_masks.glsl, material.glsl, gbuffers_all_translucent.fsh,
+   gbuffers_all_solid.fsh, d4_deferred_shading.fsh, include/lighting/particle_light.glsl (new).
+   Marked "[Patch r26]".

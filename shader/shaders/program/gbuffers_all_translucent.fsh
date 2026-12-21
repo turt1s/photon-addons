@@ -187,26 +187,8 @@ vec3 light_color, ambient_color;
 #include "/include/lighting/enchant_light.glsl"
 #include "/include/misc/purkinje_shift.glsl"
 
-// [Patch r25 particles] glowing particles light the colored light volume
-#if defined PARTICLE_LIGHTS_ACTIVE && defined PROGRAM_GBUFFERS_TEXTURED
-#include "/include/lighting/lpv/voxelization.glsl"
-layout(r32ui) uniform uimage3D particle_light_img;
-
-void store_particle_light(vec3 color_srgb, float alpha, vec3 scene_pos) {
-    float peak = max(color_srgb.r, max(color_srgb.g, color_srgb.b));
-    if (peak < 0.05 || alpha < 0.3) return;
-    vec3 voxel_pos = scene_to_voxel_space(scene_pos);
-    if (!is_inside_voxel_volume(voxel_pos)) return;
-    uvec3 c = uvec3(clamp(color_srgb / peak, 0.0, 1.0) * 255.0 + 0.5);
-    uint level = uint(clamp(peak * alpha, 0.0, 1.0) * 255.0 + 0.5);
-    // brightness in the top byte: the brightest particle in a voxel wins
-    uint packed_light = (level << 24u) | (c.r << 16u) | (c.g << 8u) | c.b;
-    ivec3 p = ivec3(voxel_pos);
-    // cheap read first, so crowded voxels skip the atomic
-    if (imageLoad(particle_light_img, p).x >= packed_light) return;
-    imageAtomicMax(particle_light_img, p, packed_light);
-}
-#endif
+// [Patch r25 particles] [Patch r26] moved to include/lighting/particle_light.glsl
+#include "/include/lighting/particle_light.glsl"
 #include "/include/surface/material.glsl"
 #include "/include/surface/water_normal.glsl"
 #include "/include/utility/color.glsl"
@@ -571,7 +553,12 @@ void main() {
         }
 #endif
 
+#if defined PROGRAM_GBUFFERS_TEXTURED && defined PARTICLE_GLOW
+        // [Patch r26] fading particles stay visible until almost fully faded
+        if (fragment_color.a < (is_particle != 0u ? 0.01 : 0.1)) {
+#else
         if (fragment_color.a < 0.1) {
+#endif
             discard;
             return;
         }
@@ -623,7 +610,9 @@ void main() {
                 float lo = min(c.r, min(c.g, c.b));
                 bool coloured = hi > 0.03 && (hi - lo) > 0.3 * hi;
                 bool water_blue = tint.b > 0.75 && tint.r < 0.3 && tint.g < 0.5;
-                particle_glows = coloured && !water_blue;
+                // [Patch r26] panda sneeze (fixed green tint) stays plain
+                bool sneeze = all(lessThan(abs(tint.rgb - vec3(0.22, 1.0, 0.53)), vec3(0.03)));
+                particle_glows = coloured && !water_blue && !sneeze;
             }
             if (particle_glows) {
                 glow_mask = MATERIAL_PARTICLE_GLOW;

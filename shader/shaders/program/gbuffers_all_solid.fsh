@@ -118,6 +118,8 @@ uniform vec4 entityColor;
 #include "/include/lighting/colors/blocklight_color.glsl"
 // [Patch enchant light]
 #include "/include/lighting/enchant_light.glsl"
+// [Patch r26] XP orb light
+#include "/include/lighting/particle_light.glsl"
 #include "/include/utility/dithering.glsl"
 #include "/include/utility/encoding.glsl"
 #include "/include/utility/fast_math.glsl"
@@ -448,6 +450,12 @@ void main() {
 #endif
     }
 #endif
+#endif
+#if defined PARTICLE_LIGHT_STORE && defined PROGRAM_GBUFFERS_ENTITIES && defined XP_GLOW
+    // [Patch r26] XP orbs light the area (one pixel in four writes)
+    if (new_material_mask == 151u && ((int(gl_FragCoord.x) | int(gl_FragCoord.y)) & 1) == 0) {
+        store_particle_light(base_color.rgb, 1.0, scene_pos);
+    }
 #endif
 #define material_mask new_material_mask
 #endif

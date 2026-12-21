@@ -12,7 +12,7 @@
 #if !defined SETTINGS_INCLUDED
 #define SETTINGS_INCLUDED
 
-#define PATCH_BUILD 25 // [25]
+#define PATCH_BUILD 26 // [26]
 
 const int noiseTextureResolution = 512;
 
@@ -612,7 +612,7 @@ const float wetnessHalflife         = 70.0;
 // [Patch r25 particles] Glowing particles (needs the Glowing Particles resource pack)
   #define PARTICLE_GLOW
   #define PARTICLE_GLOW_STRENGTH 0.60 // [0.10 0.20 0.30 0.40 0.50 0.60 0.70 0.80 0.90 1.00 1.25 1.50 2.00 2.50 3.00]
-  #define PARTICLE_LIGHTS
+  //#define PARTICLE_LIGHTS
   #define PARTICLE_LIGHT_STRENGTH 1.00 // [0.25 0.50 0.75 1.00 1.25 1.50 2.00 2.50 3.00 4.00]
 #ifdef PARTICLE_GLOW
 #endif
@@ -620,6 +620,16 @@ const float wetnessHalflife         = 70.0;
 #endif
 #if defined COLORED_LIGHTS && defined PARTICLE_GLOW && defined PARTICLE_LIGHTS && defined IS_IRIS
 #define PARTICLE_LIGHTS_ACTIVE
+#endif
+
+// [Patch r26] XP orb glow, enchantment glint glow
+  #define XP_GLOW
+  #define XP_GLOW_STRENGTH 1.00 // [0.25 0.50 0.75 1.00 1.25 1.50 2.00 2.50 3.00]
+  #define GLINT_GLOW
+  #define GLINT_GLOW_STRENGTH 1.50 // [0.25 0.50 0.75 1.00 1.25 1.50 2.00 2.50 3.00 4.00 5.00]
+#ifdef XP_GLOW
+#endif
+#ifdef GLINT_GLOW
 #endif
 
 // [Patch trims] Glowing armor trims

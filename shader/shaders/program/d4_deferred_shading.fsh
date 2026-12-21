@@ -365,6 +365,11 @@ void main() {
             light_levels
         );
 
+#if defined GLINT_GLOW && !defined USE_SEPARATE_ENTITY_DRAWS
+        // [Patch r26] enchantment glint glows
+        if (overlay_id == 0u) material.emission += overlays.rgb * GLINT_GLOW_STRENGTH;
+#endif
+
         vec3 normal = flat_normal;
         bool parallax_shadow = false;
 
