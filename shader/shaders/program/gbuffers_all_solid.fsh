@@ -562,6 +562,11 @@ void main() {
         float breath = 0.5 + 0.5 * sin(frameTimeCounter * (6.2831853 / 7.0));
         egg_material_mask = 208u + uint(round(breath * breath * 15.0));
     }
+    if (material_mask == 176u) {
+        // [Patch r37] redstone wire: vanilla red = power/15 * 0.6 + 0.4 (0.3 when off)
+        float power = tint.r < 0.35 ? 0.0 : clamp((tint.r - 0.4) / 0.6, 0.0, 1.0);
+        egg_material_mask = power < 0.01 ? 0u : 152u + uint(round(power * 7.0));
+    }
 #endif
 
 #if defined PROGRAM_GBUFFERS_TERRAIN

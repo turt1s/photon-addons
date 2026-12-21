@@ -82,6 +82,7 @@ bool is_corner(vec3 pos, float tolerance) {
 }
 
 void update_voxel_map(uint block_id) {
+    if (block_id == 176u || block_id >= 192u) block_id = 80u; // [Patch r37] glow-only ids
     // [Patch r33] more glowing things: masks 160-175 -> voxel ids 109-124 when
     // they emit light, else a plain solid (0) / see-through (80) block
     if (160u <= block_id && block_id < 176u) {

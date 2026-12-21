@@ -297,3 +297,7 @@ r35 ("[Patch r35]"): glow list tuning. Respawn anchor light grows with each char
 r36 ("[Patch r36]"): portal particles glow without light; dragon egg light breathes;
    redstone dust and wire plain; held/dropped item glow no longer flickers while moving;
    wind charges' dark swirl pixels dropped.
+
+
+r37 ("[Patch r37]"): redstone item glows again (no light); redstone dust particles no
+   light; placed redstone wire glows with its power (none when off), no light.

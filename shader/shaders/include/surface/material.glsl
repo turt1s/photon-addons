@@ -878,6 +878,12 @@ Material material_from(
 #endif
 
 #ifdef EXTRA_GLOW
+    // [Patch r37] powered redstone wire (152-159 = power 1..15 in 8 steps)
+    if (152u <= material_mask && material_mask < 160u) {
+        float power = float(material_mask - 151u) / 8.0;
+        material.emission = EXTRA_GLOW_STRENGTH * (0.15 + 0.85 * power) * mix(material.albedo, albedo_sqrt, 0.5);
+        material.sss_amount = 0.0;
+    }
     // [Patch r35] more glowing blocks, items and projectiles (masks 160-175, 192-207;
     // 208-223 = dragon egg with its slow "breath" level)
     bool egg_breath = 208u <= material_mask && material_mask < 224u;
