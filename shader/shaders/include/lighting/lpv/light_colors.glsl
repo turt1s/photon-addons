@@ -80,7 +80,7 @@ const vec3[104] light_color = vec3[104](
     vec3(0.60, 0.15, 1.00) * 1.00 * EXTRA_LIGHT_SCALE, // 9 dragon egg
     vec3(0.00, 0.00, 0.00) * 0.00 * EXTRA_LIGHT_SCALE, // 10 glow only
     vec3(0.00, 0.00, 0.00) * 0.00 * EXTRA_LIGHT_SCALE, // 11 glow only, see-through
-    vec3(0.00, 0.00, 0.00) * 0.00 * EXTRA_LIGHT_SCALE, // 12 ender chest (no light)
+    vec3(0.20, 1.00, 0.80) * 4.00 * EXTRA_LIGHT_SCALE, // 12 [Patch r38]
     vec3(0.20, 1.00, 0.80) * 4.00 * EXTRA_LIGHT_SCALE, // 13 glow ink sac
     vec3(0.35, 0.85, 1.00) * 10.00 * EXTRA_LIGHT_SCALE, // 14 heart of the sea
     vec3(0.70, 1.00, 0.30) * 3.00 * EXTRA_LIGHT_SCALE, // 15 XP bottle
