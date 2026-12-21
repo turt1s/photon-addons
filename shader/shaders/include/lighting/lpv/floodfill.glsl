@@ -6,7 +6,7 @@
 // [Patch ores] Ore blocks (81-91) also emit light
 bool is_ore_emitter(uint block_id) {
 #ifdef ORE_LIGHTS
-    return 81u <= block_id && block_id < 92u;
+    return 82u <= block_id && block_id < 92u; // [Patch r33] coal (81) never lights
 #else
     return false;
 #endif
@@ -15,13 +15,14 @@ bool is_ore_emitter(uint block_id) {
 // [Patch enchant dropped] dropped enchanted items (written from shadow_entities)
 bool is_dropped_glow_emitter(uint block_id) { return 92u <= block_id && block_id < 109u; } // [Patch dropped lights] +108
 
-bool is_emitter(uint block_id) { return (32u <= block_id && block_id < 64u) || is_ore_emitter(block_id) || is_dropped_glow_emitter(block_id); }
+bool is_extra_emitter(uint block_id) { return 109u <= block_id && block_id < 125u; } // [Patch r33]
+bool is_emitter(uint block_id) { return (32u <= block_id && block_id < 64u) || is_ore_emitter(block_id) || is_dropped_glow_emitter(block_id) || is_extra_emitter(block_id); }
 
 bool is_translucent(uint block_id) { return 64u <= block_id && block_id < 80u; }
 
 vec3 get_emitted_light(uint block_id) {
     if (is_emitter(block_id)) {
-        int index = is_dropped_glow_emitter(block_id) ? int(block_id) - 92 + 48 : is_ore_emitter(block_id) ? int(block_id) - 81 + 32 : int(block_id) - 32; // [Patch ores] [Patch enchant dropped]
+        int index = is_extra_emitter(block_id) ? int(block_id) - 109 + 72 : is_dropped_glow_emitter(block_id) ? int(block_id) - 92 + 48 : is_ore_emitter(block_id) ? int(block_id) - 81 + 32 : int(block_id) - 32; // [Patch ores] [Patch enchant dropped]
         return texelFetch(light_data_sampler, ivec2(index, 0), 0)
             .rgb;
     } else {

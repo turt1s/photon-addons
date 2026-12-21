@@ -564,7 +564,7 @@ void main() {
         }
 
         uint glow_mask = material_mask;
-#if defined ENCHANT_GLOW && (defined PROGRAM_GBUFFERS_HAND_WATER || defined PROGRAM_GBUFFERS_ENTITIES_TRANSLUCENT)
+#if (defined PROGRAM_GBUFFERS_HAND_WATER || defined PROGRAM_GBUFFERS_ENTITIES_TRANSLUCENT) // [Patch r33] outline always
         // [Patch enchant] Enchantment Outlines glow texels have alpha 200
         float glow_tex_alpha = textureLod(gtexture, uv, 0.0).a * 255.0; // [Patch dropped lights] LOD 0
         // [Patch r19/r21, any setting] old Glowing Trim Items pack (alpha 200): exact trim colour -> trim
@@ -580,8 +580,10 @@ void main() {
 #if defined ENCHANT_LIGHTS_ACTIVE && defined PROGRAM_GBUFFERS_HAND_WATER
             store_enchant_glow(DEBUG_GLOW(texture(gtexture, uv, lod_bias).rgb, vec3(0.0, 1.0, 0.0)), gl_FragCoord.x * view_pixel_size.x);
 #endif
+#ifdef ENCHANT_GLOW
             fragment_color.a *= clamp01(ENCHANT_GLOW_STRENGTH);
             if (fragment_color.a < 0.01) { discard; return; }
+#endif
         }
 #if defined TRIM_GLOW && (defined PROGRAM_GBUFFERS_HAND_WATER || defined PROGRAM_GBUFFERS_ENTITIES_TRANSLUCENT)
         // [Patch dropped lights] trim pixels on armor items (alpha 201) -> full trim glow
@@ -603,7 +605,12 @@ void main() {
         if (is_particle != 0u) {
             float tag_alpha = floor(textureLod(gtexture, uv, 0.0).a * 255.0 + 0.5);
             int tag = (tag_alpha > 0.5 && tag_alpha < 254.5) ? (int(tag_alpha) & 7) : 0;
-            bool particle_glows = tag == 6;
+            bool particle_glows = tag == 6 || tag == 4;
+            // [Patch r33] tag 4 (damage hearts, water pack) glows but casts no light;
+            // so do spore blossom bits and underwater specks (ocean floor flicker)
+            bool particle_no_light = tag == 4
+                || all(lessThan(abs(tint.rgb - vec3(0.32, 0.50, 0.22)), vec3(0.03)))
+                || all(lessThan(abs(tint.rgb - vec3(0.40, 0.40, 0.70)), vec3(0.03)));
             if (tag == 2) {
                 vec3 c = fragment_color.rgb;
                 float hi = max(c.r, max(c.g, c.b));
@@ -618,7 +625,7 @@ void main() {
                 glow_mask = MATERIAL_PARTICLE_GLOW;
 #if defined PARTICLE_LIGHTS_ACTIVE && defined PARTICLE_LIGHTS
                 // one pixel in four (2x2 grid) writes the light
-                if (((int(gl_FragCoord.x) | int(gl_FragCoord.y)) & 1) == 0) {
+                if (!particle_no_light && ((int(gl_FragCoord.x) | int(gl_FragCoord.y)) & 1) == 0) {
                     store_particle_light(fragment_color.rgb, fragment_color.a, position_scene);
                 }
 #endif

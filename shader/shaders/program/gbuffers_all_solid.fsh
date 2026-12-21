@@ -120,6 +120,8 @@ uniform vec4 entityColor;
 #include "/include/lighting/enchant_light.glsl"
 // [Patch r26] XP orb light
 #include "/include/lighting/particle_light.glsl"
+#include "/include/misc/extra_glow.glsl"
+#include "/include/utility/color.glsl"
 #include "/include/utility/dithering.glsl"
 #include "/include/utility/encoding.glsl"
 #include "/include/utility/fast_math.glsl"
@@ -417,13 +419,16 @@ void main() {
 
 #if defined PROGRAM_GBUFFERS_ENTITIES || defined PROGRAM_GBUFFERS_HAND
     uint new_material_mask = fix_material_mask();
-#ifdef ENCHANT_GLOW
+#if 1
+    // [Patch r33] outline texels are always detected; Enchant Glow only adds glow + light
     // [Patch enchant] Enchantment Outlines glow texels have alpha 200
     float glow_tex_alpha = textureLod(gtexture, uv, 0.0).a * 255.0; // [Patch dropped lights] LOD 0
     // [Patch r19/r21, any setting] old Glowing Trim Items pack (alpha 200): exact trim colour -> trim
     if (abs(glow_tex_alpha - 200.0) < 0.5 && trim_palette_distance(textureLod(gtexture, uv, 0.0).rgb) < 1.5) glow_tex_alpha = 201.0;
     if (abs(glow_tex_alpha - 200.0) < 0.5) {
+#ifdef ENCHANT_GLOW
         if (ENCHANT_GLOW_STRENGTH < 0.005) { discard; return; }
+#endif
         new_material_mask = MATERIAL_ENCHANT_GLOW;
 #ifdef PROGRAM_GBUFFERS_ENTITIES
         // [Patch enchant dropped] not in your hands -> dimmer glow
@@ -451,23 +456,52 @@ void main() {
     }
 #endif
 #endif
-#if defined PROGRAM_GBUFFERS_ENTITIES && defined XP_GLOW
+#if defined PROGRAM_GBUFFERS_ENTITIES
     // [Patch r27] XP orbs: vanilla flashes the tint green/yellow several times a
     // second. Use the texture's brightness with a slow green <-> yellow loop.
     // [Patch r31] glow amount from PvP Tweaks (blue 128..255), else full
-    bool is_xp_orb = new_material_mask == 151u;
+    // [Patch r33] decoded whatever the glow toggles say; an orb is also known by
+    // the PvP Tweaks marker on vanilla's alpha 128
+    bool xp_marked = tint.b > 0.5 && abs(tint.a * 255.0 - 128.0) < 1.5 && entityId != 10100;
+    bool is_xp_orb = new_material_mask == 151u || xp_marked;
+    if (xp_marked) new_material_mask = 151u;
     float xp_glow = (is_xp_orb && tint.b > 0.5) ? clamp((tint.b * 255.0 - 128.0) / 127.0, 0.0, 1.0) : 1.0;
     if (is_xp_orb && tint.b > 0.5) base_color.b = read_tex(gtexture).b * 0.1; // marker is not a colour
-    if (new_material_mask == 151u && XP_COLOR_CYCLE > 0.05) {
+    if (is_xp_orb && (XP_COLOR_CYCLE > 0.05 || tint.b > 0.5)) {
         float xp_luma = dot(textureLod(gtexture, uv, 0.0).rgb, vec3(0.299, 0.587, 0.114));
         // [Patch r32] own phase + speed per orb when PvP Tweaks sends them
         float xp_phase = tint.b > 0.5 ? tint.r * 6.2831853 : 0.0;
         float xp_period = max(XP_COLOR_CYCLE, 0.1) * (tint.b > 0.5 ? mix(0.75, 1.25, tint.g) : 1.0);
-        float xp_wave = 0.5 + 0.5 * sin(frameTimeCounter * (6.2831853 / xp_period) + xp_phase);
+        float xp_wave = XP_COLOR_CYCLE > 0.05 ? 0.5 + 0.5 * sin(frameTimeCounter * (6.2831853 / xp_period) + xp_phase) : 0.5;
         base_color.rgb = clamp(1.25 * xp_luma * mix(vec3(0.50, 1.00, 0.12), vec3(1.00, 0.92, 0.15), xp_wave), 0.0, 1.0);
     }
+#ifdef XP_GLOW
     if (is_xp_orb && xp_glow < 0.97) {
         new_material_mask = xp_glow < 0.03 ? 0u : 176u + uint(clamp(round(xp_glow * 15.0), 1.0, 14.0));
+    }
+#else
+    if (is_xp_orb) new_material_mask = 0u; // [Patch r33] plain orb
+#endif
+#endif
+#if defined PROGRAM_GBUFFERS_ENTITIES && defined TRIM_GLOW
+    // [Patch r33] PvP Tweaks 1.0.7 marks each worn trim layer with its armor
+    // slot: vertex colour (255, 255, 250 + slot). Off per piece = no glow.
+    {
+        float trim_b = tint.b * 255.0;
+        if (tint.r > 0.996 && tint.g > 0.996 && trim_b > 249.5 && trim_b < 253.5) {
+            const int[4] trim_piece_mode = int[4](TRIM_HELMET, TRIM_CHESTPLATE, TRIM_LEGGINGS, TRIM_BOOTS);
+            base_color.b = min(base_color.b / tint.b, 1.0);
+            if (120u <= new_material_mask && new_material_mask <= 130u && trim_piece_mode[int(trim_b - 249.5)] == 0) new_material_mask = 0u;
+        }
+    }
+#endif
+#if defined PARTICLE_LIGHT_STORE && defined PROGRAM_GBUFFERS_ENTITIES && defined EXTRA_GLOW && defined EXTRA_LIGHTS
+    // [Patch r33] glowing projectiles in flight light the area while on screen
+    if (10160 <= entityId && entityId < 10176 && ((int(gl_FragCoord.x) | int(gl_FragCoord.y)) & 1) == 0) {
+        int s = entityId - 10160;
+        if (extra_glow_has_light[s] && max_of(base_color.rgb) > extra_glow_threshold[s]) {
+            store_particle_light(extra_glow_light_srgb[s], 1.0, scene_pos);
+        }
     }
 #endif
 #if defined PARTICLE_LIGHT_STORE && defined PROGRAM_GBUFFERS_ENTITIES && defined XP_GLOW && defined XP_LIGHTS
@@ -479,6 +513,18 @@ void main() {
     }
 #endif
 #define material_mask new_material_mask
+#endif
+
+#if defined PARTICLE_LIGHT_STORE && defined PROGRAM_GBUFFERS_BLOCK && defined EXTRA_GLOW && defined EXTRA_LIGHTS
+    // [Patch r33] ender chests / conduits are block entities (not in the voxel
+    // grid), so their glowing pixels write the particle light volume instead
+    if (is_extra_glow(material_mask) && ((int(gl_FragCoord.x) | int(gl_FragCoord.y)) & 1) == 0) {
+        int s = int(material_mask) - 160;
+        vec3 c = base_color.rgb;
+        vec3 c_hsl = rgb_to_hsl(c);
+        bool lit = s == 1 ? (isolate_hue(c_hsl, 170.0, 50.0) > 0.5 && c_hsl.y > 0.3 && c_hsl.z > 0.2) : max_of(c) > extra_glow_threshold[s];
+        if (extra_glow_has_light[s] && lit) store_particle_light(extra_glow_light_srgb[s], 1.0, scene_pos + 0.3 * flat_normal);
+    }
 #endif
 
 #if defined PROGRAM_GBUFFERS_TERRAIN
@@ -499,7 +545,14 @@ void main() {
         else if (ore_material_mask == 89u) ore_glows = ore_luma > 0.70; // quartz: white specks
         else ore_glows = ore_chroma > 0.16;
 #endif
-        if (!ore_glows) ore_material_mask = 0u;
+        if (ore_material_mask == 81u) ore_glows = false; // [Patch r33] coal never glows
+        if (!ore_glows) {
+            ore_material_mask = 0u;
+#ifdef SPECULAR_MAPPING
+            // [Patch r33] and the resource pack's own labPBR glow is switched off too
+            specular_map.a = 0.0;
+#endif
+        }
     }
 #define material_mask ore_material_mask
 #endif

@@ -18,6 +18,10 @@ uniform int heldBlockLightValue2;
 vec3 get_handheld_light_color(int held_item_id, int held_item_light_value) {
 #ifdef COLORED_LIGHTS
     bool is_emitter = 10032 <= held_item_id && held_item_id < 10064;
+    // [Patch r33] more glowing items (light table 72-87)
+    if (10160 <= held_item_id && held_item_id < 10176) {
+        return texelFetch(light_data_sampler, ivec2(held_item_id - 10160 + 72, 0), 0).rgb;
+    }
 
     if (is_emitter) {
         return texelFetch(

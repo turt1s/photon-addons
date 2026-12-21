@@ -12,7 +12,7 @@
 #if !defined SETTINGS_INCLUDED
 #define SETTINGS_INCLUDED
 
-#define PATCH_BUILD 32 // [32]
+#define PATCH_BUILD 33 // [33]
 
 const int noiseTextureResolution = 512;
 
@@ -631,11 +631,31 @@ const float wetnessHalflife         = 70.0;
 #ifdef XP_LIGHTS
 #endif
 // [Patch r28] particle light volume is needed by glowing particles and/or XP orbs
-#if defined COLORED_LIGHTS && defined IS_IRIS && ((defined PARTICLE_GLOW && defined PARTICLE_LIGHTS) || (defined XP_GLOW && defined XP_LIGHTS))
+#if defined COLORED_LIGHTS && defined IS_IRIS && ((defined PARTICLE_GLOW && defined PARTICLE_LIGHTS) || (defined XP_GLOW && defined XP_LIGHTS) || (defined EXTRA_GLOW && defined EXTRA_LIGHTS))
 #define PARTICLE_LIGHTS_ACTIVE
 #endif
 #ifdef GLINT_GLOW
 #endif
+
+// [Patch r33] More glowing blocks, items and projectiles
+  #define EXTRA_GLOW
+  #define EXTRA_GLOW_STRENGTH 1.00 // [0.25 0.50 0.75 1.00 1.25 1.50 2.00 2.50 3.00]
+  #define EXTRA_LIGHTS
+  #define EXTRA_LIGHT_STRENGTH 1.00 // [0.25 0.50 0.75 1.00 1.25 1.50 2.00 3.00]
+#ifdef EXTRA_GLOW
+#endif
+#ifdef EXTRA_LIGHTS
+#endif
+#if defined EXTRA_GLOW && defined EXTRA_LIGHTS
+#define EXTRA_LIGHT_SCALE EXTRA_LIGHT_STRENGTH
+#else
+#define EXTRA_LIGHT_SCALE 0.0
+#endif
+// [Patch r33] armor trims per piece: 0 off, 1 glow, 2 glow + light
+  #define TRIM_HELMET 2 // [0 1 2]
+  #define TRIM_CHESTPLATE 2 // [0 1 2]
+  #define TRIM_LEGGINGS 2 // [0 1 2]
+  #define TRIM_BOOTS 2 // [0 1 2]
 
 // [Patch trims] Glowing armor trims
   #define TRIM_GLOW

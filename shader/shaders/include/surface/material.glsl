@@ -868,6 +868,27 @@ Material material_from(
         material.sss_amount = 0.0;
         material.f0 = vec3(0.0);
     }
+#else
+    // [Patch r33] glow off: the outline stays, softly self-lit like vanilla, no bloom
+    if (material_mask == 140u || material_mask == 141u) {
+        material.emission = 0.12 * material.albedo;
+        material.sss_amount = 0.0;
+        material.f0 = vec3(0.0);
+    }
+#endif
+
+#ifdef EXTRA_GLOW
+    // [Patch r33] more glowing blocks, items and projectiles (masks 160-175)
+    if (160u <= material_mask && material_mask < 176u) {
+        uint s = material_mask - 160u;
+        const float[16] lo = float[16](0.45, 0.0, 0.35, 0.45, 0.45, 0.55, 0.25, 0.40, 0.35, 0.50, 0.50, 0.50, 0.5, 0.5, 0.5, 0.5);
+        float e = s == 1u
+            ? isolate_hue(hsl, 170.0, 50.0) * linear_step(0.2, 0.5, hsl.y) * step(0.2, hsl.z) // ender chest eye, glow ink
+            : linear_step(lo[s], lo[s] + 0.25, max_of(albedo_srgb));
+        float k = s >= 10u ? 0.6 : 1.0;
+        material.emission = EXTRA_GLOW_STRENGTH * k * e * mix(material.albedo, albedo_sqrt, 0.5);
+        material.sss_amount = 0.0;
+    }
 #endif
 
 #ifdef XP_GLOW

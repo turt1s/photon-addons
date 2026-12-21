@@ -211,7 +211,7 @@ uniform sampler2D light_data_sampler;
 
 bool voxel_refl_is_emitter(uint id) {
 #ifdef ORE_LIGHTS
-    if (81u <= id && id < 92u) return true;
+    if (82u <= id && id < 92u) return true; // [Patch r33] not coal
 #endif
     return 32u <= id && id < 64u;
 }

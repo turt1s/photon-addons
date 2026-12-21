@@ -35,6 +35,8 @@ uniform int currentRenderedItemId;
 void store_enchant_glow_third_person(vec3 color_srgb, vec3 frag_scene_pos) {
     vec3 from_eye = frag_scene_pos + cameraPosition - eyePosition;
     if (length(from_eye.xz) > 1.2 || from_eye.y < -1.8 || from_eye.y > 0.6) return;
+    // [Patch r33] dropped items (and glow item frames) near you are not in your hand
+    if (entityId == 10100 || entityId == 10034) return;
     // [Patch r23] not worn armor (10199) and not a worn trim layer (10120-10130)
     if (currentRenderedItemId == 10199 || (10120 <= currentRenderedItemId && currentRenderedItemId <= 10130)) return;
     store_enchant_glow(color_srgb, 0.0);

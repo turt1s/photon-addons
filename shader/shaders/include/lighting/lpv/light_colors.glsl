@@ -1,7 +1,7 @@
 #if !defined INCLUDE_LIGHTING_LPV_LIGHT_COLORS
 #define INCLUDE_LIGHTING_LPV_LIGHT_COLORS
 
-const vec3[72] light_color = vec3[72](
+const vec3[88] light_color = vec3[88](
     vec3(1.00, 1.00, 1.00) * 12.0, // Strong white light
     vec3(1.00, 1.00, 1.00) * 6.0, // Medium white light
     vec3(1.00, 1.00, 1.00) * 1.0, // Weak white light
@@ -66,7 +66,19 @@ const vec3[72] light_color = vec3[72](
     vec3(1.00, 1.00, 0.55) * 1.5 * DROPPED_GLOW_LIGHT_STRENGTH, // xp bottle / totem yellow
     // [Patch dropped lights] voxel id 108 -> index 64
     vec3(1.00, 0.57, 0.30) * 2.0 * DROPPED_GLOW_LIGHT_STRENGTH, // warm golden (dropped torches, glowstone...)
-    vec3(0.0), vec3(0.0), vec3(0.0), vec3(0.0), vec3(0.0), vec3(0.0), vec3(0.0)
+    vec3(0.0), vec3(0.0), vec3(0.0), vec3(0.0), vec3(0.0), vec3(0.0), vec3(0.0),
+    // [Patch r33] more glowing things (voxel ids 109-124 -> index 72-87)
+    vec3(0.60, 0.20, 1.00) * 10.0 * EXTRA_LIGHT_SCALE, // respawn anchor
+    vec3(0.20, 1.00, 0.80) * 4.0 * EXTRA_LIGHT_SCALE, // ender chest, glow ink
+    vec3(0.35, 0.85, 1.00) * 10.0 * EXTRA_LIGHT_SCALE, // conduit, heart of the sea
+    vec3(1.00, 0.50, 0.15) * 6.0 * EXTRA_LIGHT_SCALE, // vault, blaze, magma cream
+    vec3(0.30, 0.60, 1.00) * 5.0 * EXTRA_LIGHT_SCALE, // ominous vault
+    vec3(1.00, 0.85, 0.35) * 2.5 * EXTRA_LIGHT_SCALE, // firefly bush, glowstone dust
+    vec3(0.60, 0.15, 1.00) * 1.0 * EXTRA_LIGHT_SCALE, // dragon egg
+    vec3(0.70, 1.00, 0.30) * 3.0 * EXTRA_LIGHT_SCALE, // XP bottle
+    vec3(1.00, 0.20, 0.90) * 6.0 * EXTRA_LIGHT_SCALE, // dragon's breath
+    vec3(1.00, 0.95, 0.85) * 4.0 * EXTRA_LIGHT_SCALE, // shulker bullet
+    vec3(0.0), vec3(0.0), vec3(0.0), vec3(0.0), vec3(0.0), vec3(0.0)
 );
 
 const vec3[16] tint_color = vec3[16](

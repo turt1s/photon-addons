@@ -62,7 +62,7 @@ bool is_voxelized(uint block_id, bool vertex_at_grid_corner) {
         block_id == 30u || // Transparent wood objects
         block_id == 80u; // Miscellaneous transparent
 
-    bool is_light_emitting_block = 32u <= block_id && block_id < 64u;
+    bool is_light_emitting_block = (32u <= block_id && block_id < 64u) || (109u <= block_id && block_id < 125u); // [Patch r33]
 
     return (vertex_at_grid_corner || is_light_emitting_block) && is_terrain &&
         !is_transparent_block;
@@ -82,6 +82,13 @@ bool is_corner(vec3 pos, float tolerance) {
 }
 
 void update_voxel_map(uint block_id) {
+    // [Patch r33] more glowing things: masks 160-175 -> voxel ids 109-124 when
+    // they emit light, else a plain solid (0) / see-through (80) block
+    if (160u <= block_id && block_id < 176u) {
+        uint s = block_id - 160u;
+        const bool[16] has_light = bool[16](true, true, true, true, true, true, true, true, true, true, false, false, false, false, false, false);
+        block_id = (has_light[s] && EXTRA_LIGHT_SCALE > 0.0) ? 109u + s : (s == 11u || s == 5u ? 80u : 0u);
+    }
     vec3 model_pos = gl_Vertex.xyz + at_midBlock * rcp(64.0);
     vec3 view_pos = transform(gl_ModelViewMatrix, model_pos);
     vec3 scene_pos = transform(shadowModelViewInverse, view_pos);

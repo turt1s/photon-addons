@@ -265,3 +265,16 @@ r31. With PvP Tweaks 1.0.5, XP orbs spawn without glow, wait 1.5 s, then fade
 
 r32. With PvP Tweaks 1.0.6 every XP orb has its own colour loop timing and speed.
    "[Patch r32]".
+
+
+r33. Combined fix build ("[Patch r33]"):
+   - XP orbs keep their colour with Glowing XP Orbs off; old orbs fixed too.
+   - Enchant outline never disappears; Enchant Glow off only removes glow + light.
+   - Dropped items near you no longer make light come from you.
+   - Ore toggles off = no glow at all (resource pack glow off too). Coal ore never glows.
+   - Damage hearts, lush cave spores, underwater specks and water particles glow
+     without casting light (fixes the ocean floor flicker).
+   - Armor trim glow/light per piece (needs PvP Tweaks 1.0.7).
+   - Materials > More Glowing Things: respawn anchor, ender chest, conduit, vault,
+     firefly bush, dragon egg, amethyst, chorus flower, resin, glowing items and
+     projectiles.

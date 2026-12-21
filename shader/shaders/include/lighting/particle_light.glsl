@@ -3,7 +3,7 @@
 
 // [Patch r25 particles] glowing particles (and [Patch r26] XP orbs) write their
 // colour into particle_light_img; the floodfill reads and clears it next frame.
-#if defined PARTICLE_LIGHTS_ACTIVE && (defined PROGRAM_GBUFFERS_TEXTURED || defined PROGRAM_GBUFFERS_ENTITIES)
+#if defined PARTICLE_LIGHTS_ACTIVE && (defined PROGRAM_GBUFFERS_TEXTURED || defined PROGRAM_GBUFFERS_ENTITIES || defined PROGRAM_GBUFFERS_BLOCK)
 #define PARTICLE_LIGHT_STORE
 #include "/include/lighting/lpv/voxelization.glsl"
 layout(r32ui) uniform uimage3D particle_light_img;

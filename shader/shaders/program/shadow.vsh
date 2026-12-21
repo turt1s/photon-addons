@@ -95,6 +95,12 @@ void voxelize_trim_light() {
     if (entityId == 10100) return; // [Patch r23] item entities: dropped-item path only
     int trim = currentRenderedItemId - 10120;
     if (trim < 0 || trim > 10) return;
+    // [Patch r33] per armor piece (PvP Tweaks 1.0.7 marks the slot in blue)
+    float trim_b = gl_Color.b * 255.0;
+    if (gl_Color.r > 0.996 && gl_Color.g > 0.996 && trim_b > 249.5 && trim_b < 253.5) {
+        const int[4] trim_piece_mode = int[4](TRIM_HELMET, TRIM_CHESTPLATE, TRIM_LEGGINGS, TRIM_BOOTS);
+        if (trim_piece_mode[int(trim_b - 249.5)] < 2) return;
+    }
 
     // Existing light colours (light_colors.glsl index + 32), per trim material:
     // quartz, iron, netherite, redstone, copper, gold, emerald, diamond, lapis,
@@ -178,8 +184,8 @@ void voxelize_dropped_glow() {
     float found_a_dbg = 0.0; // [Patch r22]
 
     // Light-emitting items (torches, glowstone, lanterns...): dim light in their colour
-    if (10032 <= currentRenderedItemId && currentRenderedItemId < 10064) {
-        vec3 lc = light_color[currentRenderedItemId - 10032];
+    if ((10032 <= currentRenderedItemId && currentRenderedItemId < 10064) || (10160 <= currentRenderedItemId && currentRenderedItemId < 10176)) {
+        vec3 lc = light_color[currentRenderedItemId < 10064 ? currentRenderedItemId - 10032 : currentRenderedItemId - 10160 + 72]; // [Patch r33]
         float m = max(lc.r, max(lc.g, lc.b));
         if (m > 0.0) {
             vec3 c = sqrt(clamp(lc / m, 0.0, 1.0)) * 255.0;
