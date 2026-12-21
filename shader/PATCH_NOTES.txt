@@ -248,3 +248,7 @@ r28. One pack instead of glow/lights versions. Every effect has its own switch:
    Particles Emit Light (on; off = glow only), new XP Orbs Emit Light (on).
    Files: settings.glsl, shaders.properties, lang, gbuffers_all_translucent.fsh,
    gbuffers_all_solid.fsh. "[Patch r28]".
+
+
+r29. XP orb light no longer jumps around when you move: every orb pixel writes its
+   light and the light point is lifted 0.3 blocks off the floor. "[Patch r29]".

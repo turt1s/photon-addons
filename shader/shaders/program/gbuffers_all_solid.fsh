@@ -461,9 +461,11 @@ void main() {
     }
 #endif
 #if defined PARTICLE_LIGHT_STORE && defined PROGRAM_GBUFFERS_ENTITIES && defined XP_GLOW && defined XP_LIGHTS
-    // [Patch r26] XP orbs light the area (one pixel in four writes)
-    if (new_material_mask == 151u && ((int(gl_FragCoord.x) | int(gl_FragCoord.y)) & 1) == 0) {
-        store_particle_light(base_color.rgb, 1.0, scene_pos);
+    // [Patch r26] XP orbs light the area
+    // [Patch r29] every orb pixel writes (orbs are tiny), lifted 0.3 blocks so an
+    // orb on the floor lights the air above it, not the solid floor voxel
+    if (new_material_mask == 151u) {
+        store_particle_light(base_color.rgb, 1.0, scene_pos + vec3(0.0, 0.3, 0.0));
     }
 #endif
 #define material_mask new_material_mask
