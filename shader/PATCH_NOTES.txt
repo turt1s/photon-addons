@@ -261,3 +261,7 @@ r30. Particle and XP orb light stays put when you move or turn: the light is rea
 
 r31. With PvP Tweaks 1.0.5, XP orbs spawn without glow, wait 1.5 s, then fade
    their glow and light in. "[Patch r31]".
+
+
+r32. With PvP Tweaks 1.0.6 every XP orb has its own colour loop timing and speed.
+   "[Patch r32]".
