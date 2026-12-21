@@ -252,3 +252,8 @@ r28. One pack instead of glow/lights versions. Every effect has its own switch:
 
 r29. XP orb light no longer jumps around when you move: every orb pixel writes its
    light and the light point is lifted 0.3 blocks off the floor. "[Patch r29]".
+
+
+r30. Particle and XP orb light stays put when you move or turn: the light is read
+   back in the right place after the light grid follows the camera (two volumes,
+   alternating frames). "[Patch r30]".

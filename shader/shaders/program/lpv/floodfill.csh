@@ -38,6 +38,7 @@ uniform usampler3D trim_light_sampler; // [Patch refl fix2]
 uniform sampler2D light_data_sampler;
 #ifdef PARTICLE_LIGHTS_ACTIVE
 layout(r32ui) uniform uimage3D particle_light_img; // [Patch r25 particles]
+layout(r32ui) uniform uimage3D particle_light_img_b; // [Patch r30]
 #endif
 
 uniform mat4 gbufferModelViewInverse;

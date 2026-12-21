@@ -133,7 +133,17 @@ void update_lpv(writeonly image3D light_img, sampler3D light_sampler) {
 #ifdef PARTICLE_LIGHTS_ACTIVE
     // [Patch r25 particles] light written by glowing particles last frame;
     // read and clear in one go
-    uint particle_light = imageAtomicExchange(particle_light_img, pos, 0u);
+    // [Patch r30] last frame wrote the other volume, in last frame's voxel grid:
+    // read it at this voxel's previous position, then clear the volume that
+    // this frame's gbuffers will write
+    uint particle_light = 0u;
+    bool even_frame = (frameCounter & 1) == 0;
+    if (clamp_to_voxel_volume(previous_pos) == previous_pos) {
+        particle_light = even_frame ? imageLoad(particle_light_img_b, previous_pos).x
+                                    : imageLoad(particle_light_img, previous_pos).x;
+    }
+    if (even_frame) imageStore(particle_light_img, pos, uvec4(0u));
+    else imageStore(particle_light_img_b, pos, uvec4(0u));
     if (particle_light != 0u && transparent) {
         vec3 c = vec3(uvec3(particle_light >> 16u, particle_light >> 8u, particle_light) & 255u) * rcp(255.0);
         float level = float(particle_light >> 24u) * rcp(255.0);

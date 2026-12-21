@@ -7,6 +7,7 @@
 #define PARTICLE_LIGHT_STORE
 #include "/include/lighting/lpv/voxelization.glsl"
 layout(r32ui) uniform uimage3D particle_light_img;
+layout(r32ui) uniform uimage3D particle_light_img_b; // [Patch r30] odd frames
 
 void store_particle_light(vec3 color_srgb, float alpha, vec3 scene_pos) {
     float peak = max(color_srgb.r, max(color_srgb.g, color_srgb.b));
@@ -19,8 +20,14 @@ void store_particle_light(vec3 color_srgb, float alpha, vec3 scene_pos) {
     uint packed_light = (level << 24u) | (c.r << 16u) | (c.g << 8u) | c.b;
     ivec3 p = ivec3(voxel_pos);
     // cheap read first, so crowded voxels skip the atomic
-    if (imageLoad(particle_light_img, p).x >= packed_light) return;
-    imageAtomicMax(particle_light_img, p, packed_light);
+    // [Patch r30] even frames -> particle_light_img, odd frames -> _b
+    if ((frameCounter & 1) == 0) {
+        if (imageLoad(particle_light_img, p).x >= packed_light) return;
+        imageAtomicMax(particle_light_img, p, packed_light);
+    } else {
+        if (imageLoad(particle_light_img_b, p).x >= packed_light) return;
+        imageAtomicMax(particle_light_img_b, p, packed_light);
+    }
 }
 #endif
 
