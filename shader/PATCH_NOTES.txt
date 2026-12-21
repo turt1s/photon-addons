@@ -257,3 +257,7 @@ r29. XP orb light no longer jumps around when you move: every orb pixel writes i
 r30. Particle and XP orb light stays put when you move or turn: the light is read
    back in the right place after the light grid follows the camera (two volumes,
    alternating frames). "[Patch r30]".
+
+
+r31. With PvP Tweaks 1.0.5, XP orbs spawn without glow, wait 1.5 s, then fade
+   their glow and light in. "[Patch r31]".

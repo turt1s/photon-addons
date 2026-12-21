@@ -872,6 +872,11 @@ Material material_from(
 
 #ifdef XP_GLOW
     // [Patch r26] experience orbs
+    // [Patch r31] 177..190 = XP orb still fading its glow in
+    if (176u < material_mask && material_mask < 192u) {
+        material.emission = XP_GLOW_STRENGTH * mix(material.albedo, albedo_sqrt, 0.5) * (float(material_mask - 176u) / 15.0);
+        material.sss_amount = 0.0;
+    }
     if (material_mask == 151u) {
         material.emission = XP_GLOW_STRENGTH * mix(material.albedo, albedo_sqrt, 0.5);
         material.sss_amount = 0.0;

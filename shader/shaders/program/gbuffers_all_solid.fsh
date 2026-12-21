@@ -454,18 +454,25 @@ void main() {
 #if defined PROGRAM_GBUFFERS_ENTITIES && defined XP_GLOW
     // [Patch r27] XP orbs: vanilla flashes the tint green/yellow several times a
     // second. Use the texture's brightness with a slow green <-> yellow loop.
+    // [Patch r31] glow amount from PvP Tweaks (blue 128..255), else full
+    bool is_xp_orb = new_material_mask == 151u;
+    float xp_glow = (is_xp_orb && tint.b > 0.5) ? clamp((tint.b * 255.0 - 128.0) / 127.0, 0.0, 1.0) : 1.0;
+    if (is_xp_orb && tint.b > 0.5) base_color.b = read_tex(gtexture).b * 0.1; // marker is not a colour
     if (new_material_mask == 151u && XP_COLOR_CYCLE > 0.05) {
         float xp_luma = dot(textureLod(gtexture, uv, 0.0).rgb, vec3(0.299, 0.587, 0.114));
         float xp_wave = 0.5 + 0.5 * sin(frameTimeCounter * (6.2831853 / max(XP_COLOR_CYCLE, 0.1)));
         base_color.rgb = clamp(1.25 * xp_luma * mix(vec3(0.50, 1.00, 0.12), vec3(1.00, 0.92, 0.15), xp_wave), 0.0, 1.0);
+    }
+    if (is_xp_orb && xp_glow < 0.97) {
+        new_material_mask = xp_glow < 0.03 ? 0u : 176u + uint(clamp(round(xp_glow * 15.0), 1.0, 14.0));
     }
 #endif
 #if defined PARTICLE_LIGHT_STORE && defined PROGRAM_GBUFFERS_ENTITIES && defined XP_GLOW && defined XP_LIGHTS
     // [Patch r26] XP orbs light the area
     // [Patch r29] every orb pixel writes (orbs are tiny), lifted 0.3 blocks so an
     // orb on the floor lights the air above it, not the solid floor voxel
-    if (new_material_mask == 151u) {
-        store_particle_light(base_color.rgb, 1.0, scene_pos + vec3(0.0, 0.3, 0.0));
+    if (is_xp_orb && xp_glow > 0.3) {
+        store_particle_light(base_color.rgb, xp_glow, scene_pos + vec3(0.0, 0.3, 0.0));
     }
 #endif
 #define material_mask new_material_mask
