@@ -12,7 +12,7 @@
 #if !defined SETTINGS_INCLUDED
 #define SETTINGS_INCLUDED
 
-#define PATCH_BUILD 27 // [27]
+#define PATCH_BUILD 28 // [28]
 
 const int noiseTextureResolution = 512;
 
@@ -618,9 +618,6 @@ const float wetnessHalflife         = 70.0;
 #endif
 #ifdef PARTICLE_LIGHTS
 #endif
-#if defined COLORED_LIGHTS && defined PARTICLE_GLOW && defined PARTICLE_LIGHTS && defined IS_IRIS
-#define PARTICLE_LIGHTS_ACTIVE
-#endif
 
 // [Patch r26] XP orb glow, enchantment glint glow
   #define XP_GLOW
@@ -628,7 +625,14 @@ const float wetnessHalflife         = 70.0;
   #define XP_COLOR_CYCLE 3.0 // [0.0 1.0 2.0 3.0 4.0 6.0 8.0]
   #define GLINT_GLOW
   #define GLINT_GLOW_STRENGTH 1.50 // [0.25 0.50 0.75 1.00 1.25 1.50 2.00 2.50 3.00 4.00 5.00]
+  #define XP_LIGHTS
 #ifdef XP_GLOW
+#endif
+#ifdef XP_LIGHTS
+#endif
+// [Patch r28] particle light volume is needed by glowing particles and/or XP orbs
+#if defined COLORED_LIGHTS && defined IS_IRIS && ((defined PARTICLE_GLOW && defined PARTICLE_LIGHTS) || (defined XP_GLOW && defined XP_LIGHTS))
+#define PARTICLE_LIGHTS_ACTIVE
 #endif
 #ifdef GLINT_GLOW
 #endif

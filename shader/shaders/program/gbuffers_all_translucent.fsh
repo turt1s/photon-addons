@@ -616,7 +616,7 @@ void main() {
             }
             if (particle_glows) {
                 glow_mask = MATERIAL_PARTICLE_GLOW;
-#ifdef PARTICLE_LIGHTS_ACTIVE
+#if defined PARTICLE_LIGHTS_ACTIVE && defined PARTICLE_LIGHTS
                 // one pixel in four (2x2 grid) writes the light
                 if (((int(gl_FragCoord.x) | int(gl_FragCoord.y)) & 1) == 0) {
                     store_particle_light(fragment_color.rgb, fragment_color.a, position_scene);

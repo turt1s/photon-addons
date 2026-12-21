@@ -460,7 +460,7 @@ void main() {
         base_color.rgb = clamp(1.25 * xp_luma * mix(vec3(0.50, 1.00, 0.12), vec3(1.00, 0.92, 0.15), xp_wave), 0.0, 1.0);
     }
 #endif
-#if defined PARTICLE_LIGHT_STORE && defined PROGRAM_GBUFFERS_ENTITIES && defined XP_GLOW
+#if defined PARTICLE_LIGHT_STORE && defined PROGRAM_GBUFFERS_ENTITIES && defined XP_GLOW && defined XP_LIGHTS
     // [Patch r26] XP orbs light the area (one pixel in four writes)
     if (new_material_mask == 151u && ((int(gl_FragCoord.x) | int(gl_FragCoord.y)) & 1) == 0) {
         store_particle_light(base_color.rgb, 1.0, scene_pos);

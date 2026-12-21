@@ -242,3 +242,9 @@ r26. Glow tweaks
 r27. XP orbs change colour slowly (green -> yellow -> green, XP Colour Cycle seconds,
    default 3, 0 = vanilla flashing). Glow and light follow the same colour.
    Files: settings.glsl, shaders.properties, lang, gbuffers_all_solid.fsh. "[Patch r27]".
+
+
+r28. One pack instead of glow/lights versions. Every effect has its own switch:
+   Particles Emit Light (on; off = glow only), new XP Orbs Emit Light (on).
+   Files: settings.glsl, shaders.properties, lang, gbuffers_all_translucent.fsh,
+   gbuffers_all_solid.fsh. "[Patch r28]".

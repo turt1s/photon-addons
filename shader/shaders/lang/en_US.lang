@@ -828,6 +828,7 @@ value.PATCH_BUILD.24 = r24
 value.PATCH_BUILD.25 = r25
 value.PATCH_BUILD.26 = r26
 value.PATCH_BUILD.27 = r27
+value.PATCH_BUILD.28 = r28
 
 # [Patch r22]
 option.DEBUG_GLOW_LIGHTS = Glow Light Debug
@@ -843,7 +844,7 @@ option.PARTICLE_GLOW.comment = Particles tagged by the Glowing Particles resourc
 option.PARTICLE_GLOW_STRENGTH = Particle Glow Brightness
 option.PARTICLE_GLOW_STRENGTH.comment = How bright glowing particles are.
 option.PARTICLE_LIGHTS = Particles Emit Light
-option.PARTICLE_LIGHTS.comment = Glowing particles also light up the blocks around them in their colour. Needs Lighting > Colored Lights. Costs a little FPS when lots of particles are on screen.
+option.PARTICLE_LIGHTS.comment = Glowing particles also light up the blocks around them in their colour. Off = glow only. Needs Lighting > Colored Lights. Costs a little FPS when lots of particles are on screen.
 option.PARTICLE_LIGHT_STRENGTH = Particle Light Strength
 option.PARTICLE_LIGHT_STRENGTH.comment = How much light each glowing particle gives.
 
@@ -860,3 +861,7 @@ option.GLINT_GLOW_STRENGTH.comment = How strongly the enchantment shimmer glows.
 option.XP_COLOR_CYCLE = XP Colour Cycle
 option.XP_COLOR_CYCLE.comment = Seconds for XP orbs to go green -> yellow -> green. 0 = vanilla's fast flashing colours.
 value.XP_COLOR_CYCLE.0.0 = Vanilla
+
+# [Patch r28]
+option.XP_LIGHTS = XP Orbs Emit Light
+option.XP_LIGHTS.comment = XP orbs light up the area around them in their colour. Needs Lighting > Colored Lights.
