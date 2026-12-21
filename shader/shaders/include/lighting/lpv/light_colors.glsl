@@ -1,7 +1,7 @@
 #if !defined INCLUDE_LIGHTING_LPV_LIGHT_COLORS
 #define INCLUDE_LIGHTING_LPV_LIGHT_COLORS
 
-const vec3[88] light_color = vec3[88](
+const vec3[104] light_color = vec3[104](
     vec3(1.00, 1.00, 1.00) * 12.0, // Strong white light
     vec3(1.00, 1.00, 1.00) * 6.0, // Medium white light
     vec3(1.00, 1.00, 1.00) * 1.0, // Weak white light
@@ -67,18 +67,39 @@ const vec3[88] light_color = vec3[88](
     // [Patch dropped lights] voxel id 108 -> index 64
     vec3(1.00, 0.57, 0.30) * 2.0 * DROPPED_GLOW_LIGHT_STRENGTH, // warm golden (dropped torches, glowstone...)
     vec3(0.0), vec3(0.0), vec3(0.0), vec3(0.0), vec3(0.0), vec3(0.0), vec3(0.0),
-    // [Patch r33] more glowing things (voxel ids 109-124 -> index 72-87)
-    vec3(0.60, 0.20, 1.00) * 10.0 * EXTRA_LIGHT_SCALE, // respawn anchor
-    vec3(0.20, 1.00, 0.80) * 4.0 * EXTRA_LIGHT_SCALE, // ender chest, glow ink
-    vec3(0.35, 0.85, 1.00) * 10.0 * EXTRA_LIGHT_SCALE, // conduit, heart of the sea
-    vec3(1.00, 0.50, 0.15) * 6.0 * EXTRA_LIGHT_SCALE, // vault, blaze, magma cream
-    vec3(0.30, 0.60, 1.00) * 5.0 * EXTRA_LIGHT_SCALE, // ominous vault
-    vec3(1.00, 0.85, 0.35) * 2.5 * EXTRA_LIGHT_SCALE, // firefly bush, glowstone dust
-    vec3(0.60, 0.15, 1.00) * 1.0 * EXTRA_LIGHT_SCALE, // dragon egg
-    vec3(0.70, 1.00, 0.30) * 3.0 * EXTRA_LIGHT_SCALE, // XP bottle
-    vec3(1.00, 0.20, 0.90) * 6.0 * EXTRA_LIGHT_SCALE, // dragon's breath
-    vec3(1.00, 0.95, 0.85) * 4.0 * EXTRA_LIGHT_SCALE, // shulker bullet
-    vec3(0.0), vec3(0.0), vec3(0.0), vec3(0.0), vec3(0.0), vec3(0.0)
+    // [Patch r35] more glowing things (slot s -> index 72 + s)
+    vec3(0.60, 0.20, 1.00) * 10.00 * EXTRA_LIGHT_SCALE, // 0 respawn anchor 4 charges
+    vec3(0.60, 0.20, 1.00) * 2.50 * EXTRA_LIGHT_SCALE, // 1 respawn anchor 1 charge
+    vec3(0.60, 0.20, 1.00) * 5.00 * EXTRA_LIGHT_SCALE, // 2 respawn anchor 2 charges
+    vec3(0.60, 0.20, 1.00) * 7.50 * EXTRA_LIGHT_SCALE, // 3 respawn anchor 3 charges
+    vec3(0.35, 0.85, 1.00) * 10.00 * EXTRA_LIGHT_SCALE, // 4 conduit in water
+    vec3(0.35, 0.85, 1.00) * 3.00 * EXTRA_LIGHT_SCALE, // 5 conduit in air
+    vec3(1.00, 0.50, 0.15) * 6.00 * EXTRA_LIGHT_SCALE, // 6 vault, blaze, fire charge, fireballs
+    vec3(0.30, 0.60, 1.00) * 5.00 * EXTRA_LIGHT_SCALE, // 7 ominous vault
+    vec3(1.00, 0.85, 0.35) * 2.50 * EXTRA_LIGHT_SCALE, // 8 firefly bush
+    vec3(0.60, 0.15, 1.00) * 1.00 * EXTRA_LIGHT_SCALE, // 9 dragon egg
+    vec3(0.00, 0.00, 0.00) * 0.00 * EXTRA_LIGHT_SCALE, // 10 glow only
+    vec3(0.00, 0.00, 0.00) * 0.00 * EXTRA_LIGHT_SCALE, // 11 glow only, see-through
+    vec3(0.00, 0.00, 0.00) * 0.00 * EXTRA_LIGHT_SCALE, // 12 ender chest (no light)
+    vec3(0.20, 1.00, 0.80) * 4.00 * EXTRA_LIGHT_SCALE, // 13 glow ink sac
+    vec3(0.35, 0.85, 1.00) * 10.00 * EXTRA_LIGHT_SCALE, // 14 heart of the sea
+    vec3(0.70, 1.00, 0.30) * 3.00 * EXTRA_LIGHT_SCALE, // 15 XP bottle
+    vec3(1.00, 0.20, 0.90) * 6.00 * EXTRA_LIGHT_SCALE, // 16 dragon's breath / fireball
+    vec3(1.00, 0.95, 0.85) * 4.00 * EXTRA_LIGHT_SCALE, // 17 shulker bullet
+    vec3(1.00, 0.50, 0.15) * 4.00 * EXTRA_LIGHT_SCALE, // 18 magma cream
+    vec3(1.00, 0.55, 0.27) * 2.50 * EXTRA_LIGHT_SCALE, // 19 glowstone dust (warm)
+    vec3(0.35, 0.85, 1.00) * 1.50 * EXTRA_LIGHT_SCALE, // 20 conduit held
+    vec3(0.00, 0.00, 0.00) * 0.00 * EXTRA_LIGHT_SCALE, // 21 prismarine crystals (dim)
+    vec3(0.00, 0.00, 0.00) * 0.00 * EXTRA_LIGHT_SCALE, // 22 glow item frame (subtle)
+    vec3(0.00, 0.00, 0.00) * 0.00 * EXTRA_LIGHT_SCALE, // 23 respawn anchor item
+    vec3(0.00, 0.00, 0.00) * 0.00 * EXTRA_LIGHT_SCALE, // 24 redstone dust (dim, not dropped)
+    vec3(0.00, 0.00, 0.00) * 0.00 * EXTRA_LIGHT_SCALE, // 25 spare
+    vec3(0.00, 0.00, 0.00) * 0.00 * EXTRA_LIGHT_SCALE, // 26 spare
+    vec3(0.00, 0.00, 0.00) * 0.00 * EXTRA_LIGHT_SCALE, // 27 spare
+    vec3(0.00, 0.00, 0.00) * 0.00 * EXTRA_LIGHT_SCALE, // 28 spare
+    vec3(0.00, 0.00, 0.00) * 0.00 * EXTRA_LIGHT_SCALE, // 29 spare
+    vec3(0.00, 0.00, 0.00) * 0.00 * EXTRA_LIGHT_SCALE, // 30 spare
+    vec3(0.00, 0.00, 0.00) * 0.00 * EXTRA_LIGHT_SCALE // last
 );
 
 const vec3[16] tint_color = vec3[16](

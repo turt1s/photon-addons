@@ -184,8 +184,8 @@ void voxelize_dropped_glow() {
     float found_a_dbg = 0.0; // [Patch r22]
 
     // Light-emitting items (torches, glowstone, lanterns...): dim light in their colour
-    if ((10032 <= currentRenderedItemId && currentRenderedItemId < 10064) || (10160 <= currentRenderedItemId && currentRenderedItemId < 10176)) {
-        vec3 lc = light_color[currentRenderedItemId < 10064 ? currentRenderedItemId - 10032 : currentRenderedItemId - 10160 + 72]; // [Patch r33]
+    if ((10032 <= currentRenderedItemId && currentRenderedItemId < 10064) || (10160 <= currentRenderedItemId && currentRenderedItemId < 10176) || (10192 <= currentRenderedItemId && currentRenderedItemId < 10208)) {
+        vec3 lc = light_color[currentRenderedItemId < 10064 ? currentRenderedItemId - 10032 : currentRenderedItemId < 10176 ? currentRenderedItemId - 10160 + 72 : currentRenderedItemId - 10192 + 88]; // [Patch r35]
         float m = max(lc.r, max(lc.g, lc.b));
         if (m > 0.0) {
             vec3 c = sqrt(clamp(lc / m, 0.0, 1.0)) * 255.0;

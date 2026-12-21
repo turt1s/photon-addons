@@ -86,8 +86,8 @@ void update_voxel_map(uint block_id) {
     // they emit light, else a plain solid (0) / see-through (80) block
     if (160u <= block_id && block_id < 176u) {
         uint s = block_id - 160u;
-        const bool[16] has_light = bool[16](true, true, true, true, true, true, true, true, true, true, false, false, false, false, false, false);
-        block_id = (has_light[s] && EXTRA_LIGHT_SCALE > 0.0) ? 109u + s : (s == 11u || s == 5u ? 80u : 0u);
+        const bool[16] has_light = bool[16](true, true, true, true, true, true, true, true, true, true, false, false, false, true, true, true);
+        block_id = (has_light[s] && EXTRA_LIGHT_SCALE > 0.0) ? 109u + s : (s == 11u || s == 8u ? 80u : 0u);
     }
     vec3 model_pos = gl_Vertex.xyz + at_midBlock * rcp(64.0);
     vec3 view_pos = transform(gl_ModelViewMatrix, model_pos);

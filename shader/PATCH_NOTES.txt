@@ -284,3 +284,11 @@ r34 ("[Patch r34]"): Enchant Glow always on (only Enchant Lights is a toggle); c
    items plain; Water Reflection Quality (default 16 steps) for FPS on big water; XP orb
    marker needs PvP Tweaks 1.0.8 (alpha 131) so nothing else turns into an orb in F5;
    worn/dropped trim light uses the held trim light colour.
+
+
+r35 ("[Patch r35]"): glow list tuning. Respawn anchor light grows with each charge (none
+   held); ender chest glow only; conduit dimmer in air and when held; dragon egg specks
+   breathe purple; amethyst blocks plain again; magma cream, prismarine crystals and
+   redstone dimmer, dropped redstone plain; glowstone dust warmer; glow item frames
+   glow softly; end crystals give a subtle pink light; redstone lamp item and wind
+   charges plain.

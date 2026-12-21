@@ -502,13 +502,22 @@ void main() {
     }
 #endif
 #if defined PARTICLE_LIGHT_STORE && defined PROGRAM_GBUFFERS_ENTITIES && defined EXTRA_GLOW && defined EXTRA_LIGHTS
-    // [Patch r33] glowing projectiles in flight light the area while on screen
-    if (10160 <= entityId && entityId < 10176 && ((int(gl_FragCoord.x) | int(gl_FragCoord.y)) & 1) == 0) {
-        int s = entityId - 10160;
-        if (extra_glow_has_light[s] && max_of(base_color.rgb) > extra_glow_threshold[s]) {
+    // [Patch r35] glowing projectiles in flight light the area while on screen
+    {
+        int s = extra_glow_slot_of_id(entityId);
+        if (s >= 0 && ((int(gl_FragCoord.x) | int(gl_FragCoord.y)) & 1) == 0
+            && extra_glow_has_light[s] && max_of(base_color.rgb) > extra_glow_threshold[s]) {
             store_particle_light(extra_glow_light_srgb[s], 1.0, scene_pos);
         }
+        // end crystals: a subtle pink light
+        if (entityId == 10047 && ((int(gl_FragCoord.x) | int(gl_FragCoord.y)) & 1) == 0 && max_of(base_color.rgb) > 0.5) {
+            store_particle_light(vec3(1.0, 0.45, 0.9), 0.35, scene_pos);
+        }
     }
+#endif
+#if defined PROGRAM_GBUFFERS_ENTITIES
+    // [Patch r35] dropped redstone dust doesn't glow; wind charges are plain
+    if (entityId == 10100 && new_material_mask == 200u) new_material_mask = 0u;
 #endif
 #if defined PARTICLE_LIGHT_STORE && defined PROGRAM_GBUFFERS_ENTITIES && defined XP_GLOW && defined XP_LIGHTS
     // [Patch r26] XP orbs light the area
@@ -525,7 +534,7 @@ void main() {
     // [Patch r33] ender chests / conduits are block entities (not in the voxel
     // grid), so their glowing pixels write the particle light volume instead
     if (is_extra_glow(material_mask) && ((int(gl_FragCoord.x) | int(gl_FragCoord.y)) & 1) == 0) {
-        int s = int(material_mask) - 160;
+        int s = extra_glow_slot(material_mask);
         vec3 c = base_color.rgb;
         vec3 c_hsl = rgb_to_hsl(c);
         bool lit = s == 1 ? (isolate_hue(c_hsl, 170.0, 50.0) > 0.5 && c_hsl.y > 0.3 && c_hsl.z > 0.2) : max_of(c) > extra_glow_threshold[s];
@@ -534,9 +543,18 @@ void main() {
 #endif
 
 #if defined PROGRAM_GBUFFERS_TERRAIN
+    // [Patch r35] dragon egg: slow breathing purple (about 7 s), as masks 208-223
+    uint egg_material_mask = material_mask;
+    if (material_mask == 169u) {
+        float breath = 0.5 + 0.5 * sin(frameTimeCounter * (6.2831853 / 7.0));
+        egg_material_mask = 208u + uint(round(breath * breath * 15.0));
+    }
+#endif
+
+#if defined PROGRAM_GBUFFERS_TERRAIN
     // [Patch ores] Ore blocks (81-91): keep the ore id only on pixels that
     // should glow, everything else is shaded like plain stone.
-    uint ore_material_mask = material_mask;
+    uint ore_material_mask = egg_material_mask; // [Patch r35]
     if (81u <= ore_material_mask && ore_material_mask < 92u) {
         bool ore_glows = false;
 #if defined ORE_GLOW && ORE_GLOW_SOURCE == 0

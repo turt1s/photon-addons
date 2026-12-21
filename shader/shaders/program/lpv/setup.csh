@@ -11,7 +11,7 @@
 
 #include "/include/global.glsl"
 
-layout(local_size_x = 88) in; // [Patch ores] 32 -> 48, [Patch enchant dropped] -> 64
+layout(local_size_x = 104) in; // [Patch ores] 32 -> 48, [Patch enchant dropped] -> 64
 const ivec3 workGroups = ivec3(1, 1, 1);
 
 writeonly uniform image2D light_data_img;
@@ -24,7 +24,7 @@ void main() {
     imageStore(
         light_data_img,
         ivec2(index, 0),
-        vec4(light_color[clamp(index, 0, 87)], 0.0)
+        vec4(light_color[clamp(index, 0, 103)], 0.0)
     );
     imageStore(
         light_data_img,
