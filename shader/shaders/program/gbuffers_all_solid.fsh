@@ -451,6 +451,15 @@ void main() {
     }
 #endif
 #endif
+#if defined PROGRAM_GBUFFERS_ENTITIES && defined XP_GLOW
+    // [Patch r27] XP orbs: vanilla flashes the tint green/yellow several times a
+    // second. Use the texture's brightness with a slow green <-> yellow loop.
+    if (new_material_mask == 151u && XP_COLOR_CYCLE > 0.05) {
+        float xp_luma = dot(textureLod(gtexture, uv, 0.0).rgb, vec3(0.299, 0.587, 0.114));
+        float xp_wave = 0.5 + 0.5 * sin(frameTimeCounter * (6.2831853 / max(XP_COLOR_CYCLE, 0.1)));
+        base_color.rgb = clamp(1.25 * xp_luma * mix(vec3(0.50, 1.00, 0.12), vec3(1.00, 0.92, 0.15), xp_wave), 0.0, 1.0);
+    }
+#endif
 #if defined PARTICLE_LIGHT_STORE && defined PROGRAM_GBUFFERS_ENTITIES && defined XP_GLOW
     // [Patch r26] XP orbs light the area (one pixel in four writes)
     if (new_material_mask == 151u && ((int(gl_FragCoord.x) | int(gl_FragCoord.y)) & 1) == 0) {

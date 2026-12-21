@@ -827,6 +827,7 @@ option.PATCH_BUILD.comment = Which patched build is loaded. Nothing to change he
 value.PATCH_BUILD.24 = r24
 value.PATCH_BUILD.25 = r25
 value.PATCH_BUILD.26 = r26
+value.PATCH_BUILD.27 = r27
 
 # [Patch r22]
 option.DEBUG_GLOW_LIGHTS = Glow Light Debug
@@ -854,3 +855,8 @@ option.GLINT_GLOW = Glowing Enchant Glint
 option.GLINT_GLOW.comment = The purple enchantment shimmer glows (shows in the dark, with bloom) on top of the normal glint.
 option.GLINT_GLOW_STRENGTH = Glint Glow Strength
 option.GLINT_GLOW_STRENGTH.comment = How strongly the enchantment shimmer glows. Works together with Misc > Enchantment Glint Brightness.
+
+# [Patch r27]
+option.XP_COLOR_CYCLE = XP Colour Cycle
+option.XP_COLOR_CYCLE.comment = Seconds for XP orbs to go green -> yellow -> green. 0 = vanilla's fast flashing colours.
+value.XP_COLOR_CYCLE.0.0 = Vanilla

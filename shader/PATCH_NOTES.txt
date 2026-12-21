@@ -237,3 +237,8 @@ r26. Glow tweaks
    material_masks.glsl, material.glsl, gbuffers_all_translucent.fsh,
    gbuffers_all_solid.fsh, d4_deferred_shading.fsh, include/lighting/particle_light.glsl (new).
    Marked "[Patch r26]".
+
+
+r27. XP orbs change colour slowly (green -> yellow -> green, XP Colour Cycle seconds,
+   default 3, 0 = vanilla flashing). Glow and light follow the same colour.
+   Files: settings.glsl, shaders.properties, lang, gbuffers_all_solid.fsh. "[Patch r27]".
