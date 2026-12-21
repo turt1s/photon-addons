@@ -610,7 +610,9 @@ void main() {
             // so do spore blossom bits and underwater specks (ocean floor flicker)
             bool particle_no_light = tag == 4
                 || all(lessThan(abs(tint.rgb - vec3(0.32, 0.50, 0.22)), vec3(0.03)))
-                || all(lessThan(abs(tint.rgb - vec3(0.40, 0.40, 0.70)), vec3(0.03)));
+                || all(lessThan(abs(tint.rgb - vec3(0.40, 0.40, 0.70)), vec3(0.03)))
+                // [Patch r36] portal particles (ender chest, portals, anchors): purple f * (0.9, 0.3, 1)
+                || (tint.b > 0.05 && abs(tint.r / tint.b - 0.9) < 0.04 && abs(tint.g / tint.b - 0.3) < 0.04);
             if (tag == 2) {
                 vec3 c = fragment_color.rgb;
                 float hi = max(c.r, max(c.g, c.b));

@@ -881,11 +881,12 @@ Material material_from(
     // [Patch r35] more glowing blocks, items and projectiles (masks 160-175, 192-207;
     // 208-223 = dragon egg with its slow "breath" level)
     bool egg_breath = 208u <= material_mask && material_mask < 224u;
-    if ((160u <= material_mask && material_mask < 176u) || (192u <= material_mask && material_mask < 208u) || egg_breath) {
+    bool pretested = 224u <= material_mask && material_mask < 255u; // [Patch r36]
+    if ((160u <= material_mask && material_mask < 176u) || (192u <= material_mask && material_mask < 208u) || egg_breath || pretested) {
         const float[32] lo = float[32](0.45, 0.45, 0.45, 0.45, 0.35, 0.35, 0.45, 0.45, 0.55, 0.25, 0.50, 0.50, 0.00, 0.00, 0.35, 0.40, 0.35, 0.50, 0.45, 0.55, 0.35, 0.50, 0.30, 0.45, 0.50, 0.50, 0.50, 0.50, 0.50, 0.50, 0.50, 0.50);
         const float[32] k = float[32](1.00, 1.00, 1.00, 1.00, 0.90, 0.60, 1.00, 1.00, 1.00, 1.00, 0.60, 0.60, 1.00, 1.00, 0.90, 1.00, 1.00, 1.00, 0.65, 1.00, 0.70, 0.35, 0.35, 1.00, 0.35, 0.60, 0.60, 0.60, 0.60, 0.60, 0.60, 0.60);
         const int[32] rule = int[32](0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 1, 1, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
-        int s = egg_breath ? 9 : (material_mask < 176u ? int(material_mask) - 160 : int(material_mask) - 192 + 16);
+        int s = egg_breath ? 9 : pretested ? int(material_mask) - 224 : (material_mask < 176u ? int(material_mask) - 160 : int(material_mask) - 192 + 16);
         float e;
         vec3 tint_e = vec3(1.0);
         if (rule[s] == 1) {
@@ -896,7 +897,7 @@ Material material_from(
             float purple = isolate_hue(hsl, 285.0, 55.0) * linear_step(0.1, 0.35, hsl.y);
             e = max(linear_step(lo[s], lo[s] + 0.25, max_of(albedo_srgb)), purple * (0.35 + 1.4 * breath));
         } else {
-            e = linear_step(lo[s], lo[s] + 0.25, max_of(albedo_srgb));
+            e = pretested ? 1.0 : linear_step(lo[s], lo[s] + 0.25, max_of(albedo_srgb));
             if (rule[s] == 3) tint_e = vec3(1.0, 0.72, 0.45); // warm glowstone dust
         }
         material.emission = EXTRA_GLOW_STRENGTH * k[s] * e * tint_e * mix(material.albedo, albedo_sqrt, 0.5);

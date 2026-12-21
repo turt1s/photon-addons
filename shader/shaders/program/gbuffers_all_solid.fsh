@@ -516,8 +516,21 @@ void main() {
     }
 #endif
 #if defined PROGRAM_GBUFFERS_ENTITIES
-    // [Patch r35] dropped redstone dust doesn't glow; wind charges are plain
-    if (entityId == 10100 && new_material_mask == 200u) new_material_mask = 0u;
+    // [Patch r36] wind charges: the see-through swirl is drawn solid here, so its dark
+    // pixels would show black. Drop them.
+    if (entityId == 10250 && (max_of(base_color.rgb) < 0.2 || base_color.a < 0.35)) { discard; return; }
+    if (entityId == 10250) new_material_mask = 0u;
+#endif
+#if defined PROGRAM_GBUFFERS_ENTITIES || defined PROGRAM_GBUFFERS_HAND
+    // [Patch r36] glowing items: test the full-resolution texel here (mip levels change
+    // as the item bobs, which made the glow flicker) -> 224 + slot = glows fully
+    if (is_extra_glow(new_material_mask)) {
+        int s = extra_glow_slot(new_material_mask);
+        if (extra_glow_rule[s] == 0 || extra_glow_rule[s] == 3) {
+            float lod0 = max_of(textureLod(gtexture, uv, 0.0).rgb * tint.rgb);
+            new_material_mask = lod0 > extra_glow_threshold[s] + 0.1 ? 224u + uint(s) : 0u;
+        }
+    }
 #endif
 #if defined PARTICLE_LIGHT_STORE && defined PROGRAM_GBUFFERS_ENTITIES && defined XP_GLOW && defined XP_LIGHTS
     // [Patch r26] XP orbs light the area

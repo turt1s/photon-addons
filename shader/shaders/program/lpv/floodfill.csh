@@ -48,6 +48,7 @@ uniform vec3 cameraPosition;
 uniform vec3 previousCameraPosition;
 
 uniform int frameCounter;
+uniform float frameTimeCounter; // [Patch r36]
 
 #include "/include/lighting/lpv/floodfill.glsl"
 

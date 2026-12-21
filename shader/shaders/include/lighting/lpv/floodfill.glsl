@@ -129,6 +129,10 @@ void update_lpv(writeonly image3D light_img, sampler3D light_sampler) {
     block_id = block_id & 127;
     vec3 light_avg = gather_light(light_sampler, previous_pos);
     vec3 emitted_light = sqr(get_emitted_light(block_id));
+    if (block_id == 118u) { // [Patch r36] dragon egg: light breathes with its specks
+        float breath = 0.5 + 0.5 * sin(frameTimeCounter * (6.2831853 / 7.0));
+        emitted_light *= 4.0 * breath * breath * breath * breath;
+    }
 #ifdef TRIM_GLOW
     if (from_trim) emitted_light *= TRIM_GLOW_STRENGTH; // [Patch r24] Trim Glow Brightness
 #if defined TRIM_LIGHTS && defined IS_IRIS

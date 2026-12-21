@@ -292,3 +292,8 @@ r35 ("[Patch r35]"): glow list tuning. Respawn anchor light grows with each char
    redstone dimmer, dropped redstone plain; glowstone dust warmer; glow item frames
    glow softly; end crystals give a subtle pink light; redstone lamp item and wind
    charges plain.
+
+
+r36 ("[Patch r36]"): portal particles glow without light; dragon egg light breathes;
+   redstone dust and wire plain; held/dropped item glow no longer flickers while moving;
+   wind charges' dark swirl pixels dropped.
