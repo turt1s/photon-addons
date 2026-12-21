@@ -834,6 +834,7 @@ value.PATCH_BUILD.30 = r30
 value.PATCH_BUILD.31 = r31
 value.PATCH_BUILD.32 = r32
 value.PATCH_BUILD.33 = r33
+value.PATCH_BUILD.34 = r34
 
 # [Patch r22]
 option.DEBUG_GLOW_LIGHTS = Glow Light Debug
@@ -901,3 +902,6 @@ value.TRIM_LEGGINGS.2 = Glow + Light
 value.TRIM_BOOTS.0 = Off
 value.TRIM_BOOTS.1 = Glow
 value.TRIM_BOOTS.2 = Glow + Light
+
+option.WATER_REFLECTION_STEPS = Water Reflection Quality
+option.WATER_REFLECTION_STEPS.comment = Ray steps for reflections on water. Water covers most of the screen, so this costs a lot of FPS when high; waves hide the difference. Photon's own default is 16.

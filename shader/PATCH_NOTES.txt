@@ -278,3 +278,9 @@ r33. Combined fix build ("[Patch r33]"):
    - Materials > More Glowing Things: respawn anchor, ender chest, conduit, vault,
      firefly bush, dragon egg, amethyst, chorus flower, resin, glowing items and
      projectiles.
+
+
+r34 ("[Patch r34]"): Enchant Glow always on (only Enchant Lights is a toggle); coal ore
+   items plain; Water Reflection Quality (default 16 steps) for FPS on big water; XP orb
+   marker needs PvP Tweaks 1.0.8 (alpha 131) so nothing else turns into an orb in F5;
+   worn/dropped trim light uses the held trim light colour.

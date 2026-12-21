@@ -532,8 +532,8 @@ vec3 get_specular_reflections(
         dither,
         skylight,
 #ifdef STABLE_REFLECTIONS
-        STABLE_REFLECTION_STEPS,
-        max(SSR_REFINEMENT_STEPS, 8),
+        is_water ? WATER_REFLECTION_STEPS : STABLE_REFLECTION_STEPS, // [Patch r34]
+        is_water ? SSR_REFINEMENT_STEPS : max(SSR_REFINEMENT_STEPS, 8),
 #else
         SSR_INTERSECTION_STEPS_SMOOTH,
         SSR_REFINEMENT_STEPS,

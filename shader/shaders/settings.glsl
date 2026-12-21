@@ -12,7 +12,7 @@
 #if !defined SETTINGS_INCLUDED
 #define SETTINGS_INCLUDED
 
-#define PATCH_BUILD 33 // [33]
+#define PATCH_BUILD 34 // [34]
 
 const int noiseTextureResolution = 512;
 
@@ -423,6 +423,7 @@ const float wetnessHalflife         = 70.0;
   #define VOXEL_REFLECTION_STEPS 32 // [16 24 32 48 64]
   #define VOXEL_REFLECTION_BRIGHTNESS 1.0 // [0.25 0.5 0.75 1.0 1.25 1.5 2.0 3.0]
   #define STABLE_REFLECTION_STEPS 64 // [32 48 64 96 128]
+  #define WATER_REFLECTION_STEPS 16 // [8 12 16 24 32 48 64]
   #define STABLE_REFLECTIONS // [Patch refl] One steady reflection ray, blurred by roughness, instead of noisy random rays
   #define SSR_RAY_COUNT 4 // [1 2 3 4 5 6 7 8]
   #define SSR_INTERSECTION_STEPS_SMOOTH 16 // [4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32]
@@ -593,7 +594,7 @@ const float wetnessHalflife         = 70.0;
 #endif
 
 // [Patch enchant] Enchantment Outlines glow brightness
-  #define ENCHANT_GLOW
+#define ENCHANT_GLOW 1 // [Patch r34] always on (no toggle)
   #define ENCHANT_GLOW_STRENGTH 1.00 // [0.00 0.10 0.20 0.30 0.40 0.50 0.60 0.70 0.80 0.90 1.00 1.25 1.50 1.75 2.00 2.50 3.00 4.00 5.00]
 #ifdef ENCHANT_GLOW
 #endif

@@ -419,6 +419,12 @@ void main() {
 
 #if defined PROGRAM_GBUFFERS_ENTITIES || defined PROGRAM_GBUFFERS_HAND
     uint new_material_mask = fix_material_mask();
+    if (new_material_mask == 81u) { // [Patch r34] coal ore item: plain
+        new_material_mask = 0u;
+#ifdef SPECULAR_MAPPING
+        specular_map.a = 0.0;
+#endif
+    }
 #if 1
     // [Patch r33] outline texels are always detected; Enchant Glow only adds glow + light
     // [Patch enchant] Enchantment Outlines glow texels have alpha 200
@@ -462,8 +468,8 @@ void main() {
     // [Patch r31] glow amount from PvP Tweaks (blue 128..255), else full
     // [Patch r33] decoded whatever the glow toggles say; an orb is also known by
     // the PvP Tweaks marker on vanilla's alpha 128
-    bool xp_marked = tint.b > 0.5 && abs(tint.a * 255.0 - 128.0) < 1.5 && entityId != 10100;
-    bool is_xp_orb = new_material_mask == 151u || xp_marked;
+    bool xp_marked = tint.b > 0.5 && abs(tint.a * 255.0 - 131.0) < 0.6 && entityId != 10100; // [Patch r34] exact marker
+    bool is_xp_orb = (new_material_mask == 151u && (tint.b > 0.5 ? xp_marked || abs(tint.a * 255.0 - 128.0) < 0.6 : true)) || xp_marked;
     if (xp_marked) new_material_mask = 151u;
     float xp_glow = (is_xp_orb && tint.b > 0.5) ? clamp((tint.b * 255.0 - 128.0) / 127.0, 0.0, 1.0) : 1.0;
     if (is_xp_orb && tint.b > 0.5) base_color.b = read_tex(gtexture).b * 0.1; // marker is not a colour

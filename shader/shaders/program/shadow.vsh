@@ -139,7 +139,7 @@ void voxelize_trim_light() {
         // [Patch refl fix2] Separate volume + atomic max: when two armor
         // stands share a block, the same light wins every frame instead of
         // whichever stand happened to draw last. The floodfill reads it.
-        imageAtomicMax(trim_light_img, ivec3(voxel_pos), trim_light_id[trim]);
+        imageAtomicMax(trim_light_img, ivec3(voxel_pos), 200u + uint(trim)); // [Patch r34] colour from the trim palette
     }
 }
 #endif
@@ -227,7 +227,7 @@ void voxelize_dropped_glow() {
             return; // [Patch r19] Trims Emit Light off
 #endif
             // [Patch trim palette] every shade of a trim maps to the same light
-            light_id = trim_light[trim_material_from_srgb(found.rgb)];
+            light_id = 200u + trim_material_from_srgb(found.rgb); // [Patch r34]
         } else {
             for (uint i = 0u; i < 16u; ++i) {
                 vec3 d = c - glow_srgb[i]; float dd = dot(d, d);

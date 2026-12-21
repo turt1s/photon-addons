@@ -2,6 +2,7 @@
 #define INCLUDE_LIGHTING_LPV_FLOODFILL
 
 #include "voxelization.glsl"
+#include "/include/misc/trim_palette.glsl"
 
 // [Patch ores] Ore blocks (81-91) also emit light
 bool is_ore_emitter(uint block_id) {
@@ -120,7 +121,7 @@ void update_lpv(writeonly image3D light_img, sampler3D light_sampler) {
     // [Patch refl fix2] Armor trim lights (own volume) in empty/see-through voxels
     uint trim_light = texelFetch(trim_light_sampler, pos, 0).x;
     if (trim_light != 0u && (block_id == 0u || block_id >= 128u)) {
-        block_id = trim_light + 128u;
+        block_id = trim_light >= 200u ? 128u : trim_light + 128u; // [Patch r34]
         from_trim = true;
     }
 #endif
@@ -130,6 +131,17 @@ void update_lpv(writeonly image3D light_img, sampler3D light_sampler) {
     vec3 emitted_light = sqr(get_emitted_light(block_id));
 #ifdef TRIM_GLOW
     if (from_trim) emitted_light *= TRIM_GLOW_STRENGTH; // [Patch r24] Trim Glow Brightness
+#if defined TRIM_LIGHTS && defined IS_IRIS
+    if (from_trim && trim_light >= 200u) {
+        // [Patch r34] same colour as the held trim light; brightness as before
+        const uint[11] trim_old_id = uint[11](33u, 33u, 34u, 38u, 49u, 36u, 52u, 43u, 43u, 55u, 40u);
+        uint t = min(trim_light - 200u, 10u);
+        float mag = max_of(get_emitted_light(trim_old_id[t]));
+        vec3 c = trim_material_srgb(t);
+        c /= max(max_of(c), 1e-3);
+        emitted_light = sqr(c * mag) * TRIM_GLOW_STRENGTH;
+    }
+#endif
 #endif
 #ifdef PARTICLE_LIGHTS_ACTIVE
     // [Patch r25 particles] light written by glowing particles last frame;
