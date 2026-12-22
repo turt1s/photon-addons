@@ -530,8 +530,6 @@ void main() {
             float lod0 = max_of(textureLod(gtexture, uv, 0.0).rgb * tint.rgb);
             new_material_mask = lod0 > extra_glow_threshold[s] + 0.1 ? 224u + uint(s) : 0u;
         }
-        // [Patch r40] flat items: the thin edge strips seen edge-on don't glow
-        if (abs(dot(normalize(tbn[2]), normalize(-scene_pos))) < 0.35) new_material_mask = 0u;
     }
 #endif
 #if defined PARTICLE_LIGHT_STORE && defined PROGRAM_GBUFFERS_ENTITIES && defined XP_GLOW && defined XP_LIGHTS

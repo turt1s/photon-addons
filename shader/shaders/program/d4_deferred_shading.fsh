@@ -369,6 +369,13 @@ void main() {
         // [Patch r26] enchantment glint glows
         if (overlay_id == 0u) material.emission += overlays.rgb * GLINT_GLOW_STRENGTH;
 #endif
+#if FLARE_TEST == 1
+        if (is_hand) material.emission = vec3(0.0); // [Patch r41] flare test
+#elif FLARE_TEST == 4
+        if (is_hand) material.emission *= 0.25;
+#elif FLARE_TEST == 2
+        if (is_hand) material.ssr_multiplier = 0.0;
+#endif
 
         vec3 normal = flat_normal;
         bool parallax_shadow = false;
@@ -584,7 +591,11 @@ void main() {
 #if defined WORLD_OVERWORLD || defined WORLD_END
         fragment_color +=
             get_specular_highlight(material, NoL, NoV, NoH, LoV, LoH) *
-            light_color * shadows * cloud_shadows * ao;
+            light_color * shadows * cloud_shadows * ao
+#if FLARE_TEST == 2
+            * float(!is_hand) // [Patch r41] flare test
+#endif
+            ;
 #endif
 
         // Specular reflections

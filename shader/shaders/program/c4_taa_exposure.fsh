@@ -371,6 +371,9 @@ void main() {
     alpha *= offcenter_rejection;
     alpha = 1.0 - alpha;
 
+#if FLARE_TEST == 3
+    if (hand) alpha = 1.0; // [Patch r41] flare test: no TAA on held items
+#endif
     current_color = mix(history_color, current_color, alpha);
     current_color = reinhard_inverse(current_color);
 

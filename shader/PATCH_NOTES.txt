@@ -316,3 +316,7 @@ r39 ("[Patch r39]"): armor item id clash fixed (respawn anchor item moved); reds
 r40 ("[Patch r40]"): ender chest light very subtle + no flicker (block-entity lights sit
    at the block centre); held item glow skips edge strips (flare/rim); glow item frame
    subtler.
+
+
+r41 ("[Patch r41]"): r40 held item changes reverted (ender chest fix kept); temporary
+   Held Item Flare Test option (Trims screen) to find the glow frame flare cause.

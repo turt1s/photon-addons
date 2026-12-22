@@ -841,12 +841,20 @@ value.PATCH_BUILD.37 = r37
 value.PATCH_BUILD.38 = r38
 value.PATCH_BUILD.39 = r39
 value.PATCH_BUILD.40 = r40
+value.PATCH_BUILD.41 = r41
 
 # [Patch r22]
 option.DEBUG_GLOW_LIGHTS = Glow Light Debug
 option.DEBUG_GLOW_LIGHTS.comment = Colours held/dropped item light by where it comes from. Red: trim light. Green: enchant glow light. Blue: light-emitting item. Magenta: normal handheld light.
 value.DEBUG_GLOW_LIGHTS.0 = Off
 value.DEBUG_GLOW_LIGHTS.1 = On
+option.FLARE_TEST = Held Item Flare Test
+option.FLARE_TEST.comment = Temporary test. Each setting turns off one thing on held items only. Note which setting stops the glow item frame flare.
+value.FLARE_TEST.0 = Off
+value.FLARE_TEST.1 = 1: No Glow
+value.FLARE_TEST.2 = 2: No Reflections
+value.FLARE_TEST.3 = 3: No TAA
+value.FLARE_TEST.4 = 4: Quarter Glow
 
 # [Patch r25 particles]
 screen.particle_glow = Glowing Particles
