@@ -399,6 +399,9 @@ void main() {
     decode_normal_map(normal_map, normal, material_ao);
 
     normal = tbn * normal;
+    // [Patch r42] never write a broken normal
+    if (any(isnan(normal)) || any(isinf(normal)) || !(dot(normal, normal) > 0.01)) normal = tbn[2];
+    else normal = normalize(normal);
 
     adjusted_light_levels *= mix(0.7, 1.0, material_ao);
 

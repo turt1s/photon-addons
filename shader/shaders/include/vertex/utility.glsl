@@ -37,12 +37,19 @@ uint get_material_mask() {
 }
 
 mat3 get_tbn_matrix() {
+    // [Patch r42] flat items' 1-pixel edge strips (and some models) give a zero
+    // tangent or normal; normalize(0) is NaN and broke normal mapping/parallax
+    vec3 n = gl_NormalMatrix * gl_Normal;
+    if (!(dot(n, n) > 1e-10)) n = vec3(0.0, 0.0, 1.0);
+    n = normalize(n);
+    vec3 t = gl_NormalMatrix * at_tangent.xyz;
+    t -= n * dot(n, t);
+    if (!(dot(t, t) > 1e-10)) t = abs(n.y) < 0.9 ? cross(vec3(0.0, 1.0, 0.0), n) : cross(vec3(1.0, 0.0, 0.0), n);
+    t = normalize(t);
     mat3 tbn;
-    tbn[0] = mat3(gbufferModelViewInverse) *
-        normalize(gl_NormalMatrix * at_tangent.xyz);
-    tbn[2] =
-        mat3(gbufferModelViewInverse) * normalize(gl_NormalMatrix * gl_Normal);
-    tbn[1] = cross(tbn[0], tbn[2]) * sign(at_tangent.w);
+    tbn[0] = mat3(gbufferModelViewInverse) * t;
+    tbn[2] = mat3(gbufferModelViewInverse) * n;
+    tbn[1] = cross(tbn[0], tbn[2]) * (at_tangent.w < 0.0 ? -1.0 : 1.0);
     return tbn;
 }
 

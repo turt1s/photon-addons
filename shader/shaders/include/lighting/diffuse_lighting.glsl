@@ -276,7 +276,7 @@ vec3 get_diffuse_lighting(
     lighting += get_enchant_hand_lighting(scene_pos, ao); // [Patch enchant light]
 #endif
 
-    lighting += material.emission * emission_scale;
+    // [Patch r42] emission added below, so a metal flag can't dim it
 
 #if defined WORLD_OVERWORLD
     // Cave lighting
@@ -287,7 +287,8 @@ vec3 get_diffuse_lighting(
 #endif
 
     return max0(lighting) * material.albedo * rcp_pi *
-        mix(1.0, metal_diffuse_amount, float(material.is_metal));
+        mix(1.0, metal_diffuse_amount, float(material.is_metal))
+        + material.emission * emission_scale * material.albedo * rcp_pi;
 }
 
 #endif // INCLUDE_LIGHTING_DIFFUSE_LIGHTING

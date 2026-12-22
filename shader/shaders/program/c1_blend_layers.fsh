@@ -278,7 +278,7 @@ void main() {
 
     bool is_translucent = front_depth != back_depth;
 #ifdef REFL_MASK_WRITE
-    imageStore(refl_mask_img, texel, vec4(is_translucent ? 1.0 : 0.0));
+    imageStore(refl_mask_img, texel, vec4((is_translucent || front_depth < hand_depth) ? 1.0 : 0.0)); // [Patch r42] + held items
 #endif
     bool is_sky = back_depth == 1.0 && back_depth_lod == 1.0;
 
