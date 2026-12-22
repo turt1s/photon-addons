@@ -88,6 +88,9 @@ uniform float near;
 uniform float far;
 
 uniform int frameCounter;
+#ifdef PROGRAM_GBUFFERS_HAND
+layout(r8) writeonly uniform image2D hand_mask_img; // [Patch r45]
+#endif
 uniform float frameTimeCounter;
 
 uniform vec2 view_res;
@@ -606,6 +609,9 @@ void main() {
 #define material_mask ore_material_mask
 #endif
 
+#ifdef PROGRAM_GBUFFERS_HAND
+    imageStore(hand_mask_img, ivec2(gl_FragCoord.xy), vec4(1.0)); // [Patch r45] held item pixel
+#endif
     gbuffer_data_0.x = pack_unorm_2x8(base_color.rg);
     gbuffer_data_0.y = pack_unorm_2x8(
         base_color.b,

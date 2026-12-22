@@ -120,6 +120,7 @@ uniform float rainStrength;
 uniform float wetness;
 
 uniform int frameCounter;
+uniform sampler2D hand_mask_sampler; // [Patch r45]
 uniform float frameTimeCounter;
 
 uniform int isEyeInWater;
@@ -222,6 +223,7 @@ void main() {
 
     bool is_hand;
     fix_hand_depth(depth_mc, is_hand);
+    is_hand = is_hand || texelFetch(hand_mask_sampler, texel, 0).r > 0.5; // [Patch r45]
 
     vec3 position_view = screen_to_view_space(
         combined_projection_matrix_inverse,
