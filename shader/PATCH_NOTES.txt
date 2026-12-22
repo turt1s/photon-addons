@@ -343,3 +343,6 @@ r47: dropped redstone may glow; temporary Item ID Debug option.
 
 
 r48: redstone item glow in the translucent item programs (176 -> 58); debug option removed.
+
+
+r49: edge highlight ignores item pixels as neighbours (outline around items).
