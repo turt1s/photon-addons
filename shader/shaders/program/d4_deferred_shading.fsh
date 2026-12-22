@@ -223,7 +223,8 @@ void main() {
 
     bool is_hand;
     fix_hand_depth(depth_mc, is_hand);
-    is_hand = is_hand || texelFetch(hand_mask_sampler, texel, 0).r > 0.5; // [Patch r45]
+    float hand_mask_value = texelFetch(hand_mask_sampler, texel, 0).r; // [Patch r45/r46] 1 = held, 0.5 = other item
+    is_hand = is_hand || hand_mask_value > 0.75;
 
     vec3 position_view = screen_to_view_space(
         combined_projection_matrix_inverse,
@@ -614,7 +615,7 @@ void main() {
         // Edge highlight
 
 #ifdef EDGE_HIGHLIGHT
-        if (!is_hand) fragment_color *= 1.0 + // [Patch r44] not on held items
+        if (!is_hand && hand_mask_value < 0.25) fragment_color *= 1.0 + // [Patch r44/r46] not on items
             0.5 *
                 get_edge_highlight(
                     position_scene,

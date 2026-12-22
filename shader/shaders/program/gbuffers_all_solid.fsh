@@ -88,8 +88,8 @@ uniform float near;
 uniform float far;
 
 uniform int frameCounter;
-#ifdef PROGRAM_GBUFFERS_HAND
-layout(r8) writeonly uniform image2D hand_mask_img; // [Patch r45]
+#if defined PROGRAM_GBUFFERS_HAND || defined PROGRAM_GBUFFERS_ENTITIES
+layout(r8) writeonly uniform image2D hand_mask_img; // [Patch r45/r46]
 #endif
 uniform float frameTimeCounter;
 
@@ -425,6 +425,11 @@ void main() {
 
 #if defined PROGRAM_GBUFFERS_ENTITIES || defined PROGRAM_GBUFFERS_HAND
     uint new_material_mask = fix_material_mask();
+    // [Patch r46] redstone dust item carries the redstone_wire block id (176): glow like r35
+    if (new_material_mask == 176u) new_material_mask = 58u;
+#ifdef PROGRAM_GBUFFERS_ENTITIES
+    if (entityId == 10100 && new_material_mask == 58u && currentRenderedItemId != 10058) new_material_mask = 0u; // dropped: plain
+#endif
     if (new_material_mask == 81u) { // [Patch r34] coal ore item: plain
         new_material_mask = 0u;
 #ifdef SPECULAR_MAPPING
@@ -611,6 +616,11 @@ void main() {
 
 #ifdef PROGRAM_GBUFFERS_HAND
     imageStore(hand_mask_img, ivec2(gl_FragCoord.xy), vec4(1.0)); // [Patch r45] held item pixel
+#endif
+#ifdef PROGRAM_GBUFFERS_ENTITIES
+    // [Patch r46] other item models (dropped, held by others, in frames): no edge highlight
+    if (entityId == 10100 || (currentRenderedItemId > 0 && currentRenderedItemId != 10199 && !(10120 <= currentRenderedItemId && currentRenderedItemId <= 10130)))
+        imageStore(hand_mask_img, ivec2(gl_FragCoord.xy), vec4(0.5));
 #endif
     gbuffer_data_0.x = pack_unorm_2x8(base_color.rg);
     gbuffer_data_0.y = pack_unorm_2x8(
