@@ -549,20 +549,6 @@ void main() {
         store_particle_light(base_color.rgb, xp_glow, scene_pos + vec3(0.0, 0.3, 0.0));
     }
 #endif
-#if DEBUG_ITEM_MASK > 0
-    // [Patch r47] item id debug colours
-    {
-        uint m = DEBUG_ITEM_MASK == 1 ? debug_raw_mask : new_material_mask;
-        vec3 c = m == 0u ? vec3(1.0) : m == 200u ? vec3(0.0, 1.0, 0.0) : m == 58u ? vec3(1.0, 1.0, 0.0)
-               : m == 176u ? vec3(0.0, 1.0, 1.0) : m >= 224u ? vec3(1.0, 0.0, 1.0) : m == 80u ? vec3(0.0, 0.2, 1.0)
-               : (m == 140u || m == 141u) ? vec3(1.0, 0.5, 0.0) : vec3(1.0, 0.0, 0.0);
-        bool is_item = true;
-#ifdef PROGRAM_GBUFFERS_ENTITIES
-        is_item = entityId == 10100 || currentRenderedItemId > 0;
-#endif
-        if (is_item) { base_color.rgb = c; new_material_mask = 32u; }
-    }
-#endif
 #define material_mask new_material_mask
 #endif
 

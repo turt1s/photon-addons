@@ -564,6 +564,9 @@ void main() {
         }
 
         uint glow_mask = material_mask;
+#if defined PROGRAM_GBUFFERS_HAND_WATER || defined PROGRAM_GBUFFERS_ENTITIES_TRANSLUCENT
+        if (glow_mask == 176u || glow_mask == 200u) glow_mask = 58u; // [Patch r48] redstone dust item (wire block id) -> redstone block glow, like r35
+#endif
 #if (defined PROGRAM_GBUFFERS_HAND_WATER || defined PROGRAM_GBUFFERS_ENTITIES_TRANSLUCENT) // [Patch r33] outline always
         // [Patch enchant] Enchantment Outlines glow texels have alpha 200
         float glow_tex_alpha = textureLod(gtexture, uv, 0.0).a * 255.0; // [Patch dropped lights] LOD 0

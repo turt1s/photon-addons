@@ -340,3 +340,6 @@ r46: held redstone glows again (its block id 176 -> 58 like r35); edge highlight
 
 
 r47: dropped redstone may glow; temporary Item ID Debug option.
+
+
+r48: redstone item glow in the translucent item programs (176 -> 58); debug option removed.
