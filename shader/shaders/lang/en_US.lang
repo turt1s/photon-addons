@@ -847,12 +847,18 @@ value.PATCH_BUILD.43 = r43
 value.PATCH_BUILD.44 = r44
 value.PATCH_BUILD.45 = r45
 value.PATCH_BUILD.46 = r46
+value.PATCH_BUILD.47 = r47
 
 # [Patch r22]
 option.DEBUG_GLOW_LIGHTS = Glow Light Debug
 option.DEBUG_GLOW_LIGHTS.comment = Colours held/dropped item light by where it comes from. Red: trim light. Green: enchant glow light. Blue: light-emitting item. Magenta: normal handheld light.
 value.DEBUG_GLOW_LIGHTS.0 = Off
 value.DEBUG_GLOW_LIGHTS.1 = On
+option.DEBUG_ITEM_MASK = Item ID Debug
+option.DEBUG_ITEM_MASK.comment = Temporary test: paints items by the id the shader gives them. White none, green redstone item, yellow redstone block, cyan redstone wire, magenta pretested glow, blue 80, orange enchant, red other.
+value.DEBUG_ITEM_MASK.0 = Off
+value.DEBUG_ITEM_MASK.1 = 1: Id From Iris
+value.DEBUG_ITEM_MASK.2 = 2: Final Id
 
 # [Patch r25 particles]
 screen.particle_glow = Glowing Particles

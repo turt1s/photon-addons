@@ -337,3 +337,6 @@ r45: held items detected with a mask written by gbuffers_hand (depth test didn't
 
 
 r46: held redstone glows again (its block id 176 -> 58 like r35); edge highlight skips all item models.
+
+
+r47: dropped redstone may glow; temporary Item ID Debug option.

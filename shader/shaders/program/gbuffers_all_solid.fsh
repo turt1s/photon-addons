@@ -425,11 +425,9 @@ void main() {
 
 #if defined PROGRAM_GBUFFERS_ENTITIES || defined PROGRAM_GBUFFERS_HAND
     uint new_material_mask = fix_material_mask();
+    uint debug_raw_mask = new_material_mask; // [Patch r47]
     // [Patch r46] redstone dust item carries the redstone_wire block id (176): glow like r35
     if (new_material_mask == 176u) new_material_mask = 58u;
-#ifdef PROGRAM_GBUFFERS_ENTITIES
-    if (entityId == 10100 && new_material_mask == 58u && currentRenderedItemId != 10058) new_material_mask = 0u; // dropped: plain
-#endif
     if (new_material_mask == 81u) { // [Patch r34] coal ore item: plain
         new_material_mask = 0u;
 #ifdef SPECULAR_MAPPING
@@ -549,6 +547,20 @@ void main() {
     // orb on the floor lights the air above it, not the solid floor voxel
     if (is_xp_orb && xp_glow > 0.3) {
         store_particle_light(base_color.rgb, xp_glow, scene_pos + vec3(0.0, 0.3, 0.0));
+    }
+#endif
+#if DEBUG_ITEM_MASK > 0
+    // [Patch r47] item id debug colours
+    {
+        uint m = DEBUG_ITEM_MASK == 1 ? debug_raw_mask : new_material_mask;
+        vec3 c = m == 0u ? vec3(1.0) : m == 200u ? vec3(0.0, 1.0, 0.0) : m == 58u ? vec3(1.0, 1.0, 0.0)
+               : m == 176u ? vec3(0.0, 1.0, 1.0) : m >= 224u ? vec3(1.0, 0.0, 1.0) : m == 80u ? vec3(0.0, 0.2, 1.0)
+               : (m == 140u || m == 141u) ? vec3(1.0, 0.5, 0.0) : vec3(1.0, 0.0, 0.0);
+        bool is_item = true;
+#ifdef PROGRAM_GBUFFERS_ENTITIES
+        is_item = entityId == 10100 || currentRenderedItemId > 0;
+#endif
+        if (is_item) { base_color.rgb = c; new_material_mask = 32u; }
     }
 #endif
 #define material_mask new_material_mask
