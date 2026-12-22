@@ -306,3 +306,8 @@ r37 ("[Patch r37]"): redstone item glows again (no light); redstone dust particl
 r38 ("[Patch r38]"): redstone wire glow really applies (was also mapped as plain
    transparent); redstone item brighter; ender chest teal light; no rain puddles on held
    items (bright flicker + halo on the held glow item frame in rain).
+
+
+r39 ("[Patch r39]"): armor item id clash fixed (respawn anchor item moved); redstone item
+   glows; ender chest light dimmer; redstone dust particles never cast light; new
+   Reflections > Sun/Moon Glare Only On Shiny Things (default on).

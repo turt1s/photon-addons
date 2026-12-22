@@ -839,6 +839,7 @@ value.PATCH_BUILD.35 = r35
 value.PATCH_BUILD.36 = r36
 value.PATCH_BUILD.37 = r37
 value.PATCH_BUILD.38 = r38
+value.PATCH_BUILD.39 = r39
 
 # [Patch r22]
 option.DEBUG_GLOW_LIGHTS = Glow Light Debug
@@ -909,3 +910,6 @@ value.TRIM_BOOTS.2 = Glow + Light
 
 option.WATER_REFLECTION_STEPS = Water Reflection Quality
 option.WATER_REFLECTION_STEPS.comment = Ray steps for reflections on water. Water covers most of the screen, so this costs a lot of FPS when high; waves hide the difference. Photon's own default is 16.
+
+option.SHINY_ONLY_HIGHLIGHTS = Sun/Moon Glare Only On Shiny Things
+option.SHINY_ONLY_HIGHLIGHTS.comment = The sun and moon only make a bright glare on water, wet surfaces, metals and genuinely smooth materials, not on stone, wood, items or skin.

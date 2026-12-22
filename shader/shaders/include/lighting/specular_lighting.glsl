@@ -97,6 +97,13 @@ vec3 get_specular_highlight(
     const float light_radius = SUN_ANGULAR_RADIUS * degree;
 #endif
 
+#ifdef SHINY_ONLY_HIGHLIGHTS
+    // [Patch r39] only water / wet / metal / smooth things get a sun or moon glare
+    if (!(material.is_metal || material.is_hardcoded_metal || material.roughness < 0.2 || material.f0.x > 0.1)) {
+        return vec3(0.0);
+    }
+#endif
+
     vec3 fresnel;
     if (material.is_hardcoded_metal) {
         fresnel = fresnel_lazanyi_2019(LoH, material.f0, material.f82);

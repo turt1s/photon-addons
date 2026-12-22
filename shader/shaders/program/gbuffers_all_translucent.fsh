@@ -613,7 +613,7 @@ void main() {
                 || all(lessThan(abs(tint.rgb - vec3(0.40, 0.40, 0.70)), vec3(0.03)))
                 // [Patch r36] portal particles (ender chest, portals, anchors): purple f * (0.9, 0.3, 1)
                 || (tint.b > 0.05 && abs(tint.r / tint.b - 0.9) < 0.04 && abs(tint.g / tint.b - 0.3) < 0.04)
-                || (tint.r > 0.25 && tint.g < 0.06 && tint.b < 0.06); // [Patch r37] redstone dust
+                || (tint.r > 0.2 && tint.g < 0.4 * tint.r && tint.b < 0.12 * tint.r + 0.02); // [Patch r37/r39] redstone dust, any power
             if (tag == 2) {
                 vec3 c = fragment_color.rgb;
                 float hi = max(c.r, max(c.g, c.b));

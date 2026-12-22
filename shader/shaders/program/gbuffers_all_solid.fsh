@@ -551,7 +551,7 @@ void main() {
         vec3 c = base_color.rgb;
         vec3 c_hsl = rgb_to_hsl(c);
         bool lit = s == 1 ? (isolate_hue(c_hsl, 170.0, 50.0) > 0.5 && c_hsl.y > 0.3 && c_hsl.z > 0.2) : max_of(c) > extra_glow_threshold[s];
-        if (extra_glow_has_light[s] && lit) store_particle_light(extra_glow_light_srgb[s], 1.0, scene_pos + 0.3 * flat_normal);
+        if (extra_glow_has_light[s] && lit) store_particle_light(extra_glow_light_srgb[s], s == 12 ? 0.4 : 1.0, scene_pos + 0.3 * flat_normal); // [Patch r39] ender chest dimmer
     }
 #endif
 
