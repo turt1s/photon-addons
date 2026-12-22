@@ -325,3 +325,6 @@ r41 ("[Patch r41]"): r40 held item changes reverted (ender chest fix kept); temp
 r42 ("[Patch r42]"): safe tangent frame + NaN guards (flat held item flare/black with
    normal/specular mapping), emission not dimmed by metal flag, held items kept out
    of reflections, flare test removed.
+
+
+r43: redstone item glow back to the r35 handling (no pretest, lo .50 k .35).
