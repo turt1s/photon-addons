@@ -8,11 +8,6 @@
 // it this frame or the last one, so draw order doesn't matter.
 
 uniform int enchant_frame;
-#if DEBUG_GLOW_LIGHTS == 1
-#define DEBUG_GLOW(c, d) (d)
-#else
-#define DEBUG_GLOW(c, d) (c)
-#endif
 uniform vec3 eyePosition; // [Patch r20]
 
 #if defined ENCHANT_GLOW && defined ENCHANT_LIGHTS && (SELF_LIGHTS == 0 || SELF_LIGHTS == 2) && defined IS_IRIS
