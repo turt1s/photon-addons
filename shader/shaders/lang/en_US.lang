@@ -844,6 +844,7 @@ value.PATCH_BUILD.40 = r40
 value.PATCH_BUILD.41 = r41
 value.PATCH_BUILD.42 = r42
 value.PATCH_BUILD.43 = r43
+value.PATCH_BUILD.44 = r44
 
 # [Patch r22]
 option.DEBUG_GLOW_LIGHTS = Glow Light Debug

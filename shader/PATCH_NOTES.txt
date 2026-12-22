@@ -328,3 +328,6 @@ r42 ("[Patch r42]"): safe tangent frame + NaN guards (flat held item flare/black
 
 
 r43: redstone item glow back to the r35 handling (no pretest, lo .50 k .35).
+
+
+r44: Edge Highlight skipped on held items (the held flat item flare).

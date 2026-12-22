@@ -612,7 +612,7 @@ void main() {
         // Edge highlight
 
 #ifdef EDGE_HIGHLIGHT
-        fragment_color *= 1.0 +
+        if (!is_hand) fragment_color *= 1.0 + // [Patch r44] not on held items
             0.5 *
                 get_edge_highlight(
                     position_scene,
