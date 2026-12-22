@@ -530,6 +530,8 @@ void main() {
             float lod0 = max_of(textureLod(gtexture, uv, 0.0).rgb * tint.rgb);
             new_material_mask = lod0 > extra_glow_threshold[s] + 0.1 ? 224u + uint(s) : 0u;
         }
+        // [Patch r40] flat items: the thin edge strips seen edge-on don't glow
+        if (abs(dot(normalize(tbn[2]), normalize(-scene_pos))) < 0.35) new_material_mask = 0u;
     }
 #endif
 #if defined PARTICLE_LIGHT_STORE && defined PROGRAM_GBUFFERS_ENTITIES && defined XP_GLOW && defined XP_LIGHTS
@@ -546,12 +548,16 @@ void main() {
 #if defined PARTICLE_LIGHT_STORE && defined PROGRAM_GBUFFERS_BLOCK && defined EXTRA_GLOW && defined EXTRA_LIGHTS
     // [Patch r33] ender chests / conduits are block entities (not in the voxel
     // grid), so their glowing pixels write the particle light volume instead
-    if (is_extra_glow(material_mask) && ((int(gl_FragCoord.x) | int(gl_FragCoord.y)) & 1) == 0) {
+    if (is_extra_glow(material_mask)) {
         int s = extra_glow_slot(material_mask);
         vec3 c = base_color.rgb;
         vec3 c_hsl = rgb_to_hsl(c);
-        bool lit = s == 1 ? (isolate_hue(c_hsl, 170.0, 50.0) > 0.5 && c_hsl.y > 0.3 && c_hsl.z > 0.2) : max_of(c) > extra_glow_threshold[s];
-        if (extra_glow_has_light[s] && lit) store_particle_light(extra_glow_light_srgb[s], s == 12 ? 0.4 : 1.0, scene_pos + 0.3 * flat_normal); // [Patch r39] ender chest dimmer
+        bool lit = extra_glow_rule[s] == 1 ? (isolate_hue(c_hsl, 170.0, 50.0) > 0.5 && c_hsl.y > 0.3 && c_hsl.z > 0.2) : max_of(c) > extra_glow_threshold[s];
+        // [Patch r40] all lit pixels write one voxel: the block's own centre (fixed in the
+        // world, so the light doesn't jump between voxels as you move)
+        vec3 block_centre = floor(scene_pos + cameraPosition - 0.05 * flat_normal) + 0.5 - cameraPosition;
+        vec3 light_srgb = extra_glow_light_srgb[s] * (s == 12 ? 0.12 : 1.0); // ender chest: very subtle
+        if (extra_glow_has_light[s] && lit) store_particle_light(light_srgb, 1.0, block_centre);
     }
 #endif
 

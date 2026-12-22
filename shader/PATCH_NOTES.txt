@@ -311,3 +311,8 @@ r38 ("[Patch r38]"): redstone wire glow really applies (was also mapped as plain
 r39 ("[Patch r39]"): armor item id clash fixed (respawn anchor item moved); redstone item
    glows; ender chest light dimmer; redstone dust particles never cast light; new
    Reflections > Sun/Moon Glare Only On Shiny Things (default on).
+
+
+r40 ("[Patch r40]"): ender chest light very subtle + no flicker (block-entity lights sit
+   at the block centre); held item glow skips edge strips (flare/rim); glow item frame
+   subtler.
