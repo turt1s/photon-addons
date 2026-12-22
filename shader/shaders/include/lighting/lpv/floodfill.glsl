@@ -163,7 +163,7 @@ void update_lpv(writeonly image3D light_img, sampler3D light_sampler) {
     else imageStore(particle_light_img_b, pos, uvec4(0u));
     if (particle_light != 0u && transparent) {
         vec3 c = vec3(uvec3(particle_light >> 16u, particle_light >> 8u, particle_light) & 255u) * rcp(255.0);
-        float level = float(particle_light >> 24u) * rcp(255.0);
+        float level = float(particle_light >> 24u) * rcp(127.5); // [Patch r50] up to 2.0
         emitted_light += sqr(c * c * (2.0 * PARTICLE_LIGHT_STRENGTH * level));
     }
 #endif

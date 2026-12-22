@@ -21,6 +21,7 @@ out vec4 tint;
 flat out uint material_mask;
 #if defined PROGRAM_GBUFFERS_TEXTURED && defined PARTICLE_GLOW
 flat out uint is_particle; // [Patch r25 particles]
+flat out uvec2 particle_code; // [Patch r50] x = glow bits, y = light
 #endif
 flat out mat3 tbn;
 
@@ -129,10 +130,17 @@ void main() {
              .xy; // Faster method breaks on Intel for some reason, thanks to
                   // ilux-git for finding this!
     light_levels = clamp01(gl_MultiTexCoord1.xy * rcp(240.0));
+#if defined PROGRAM_GBUFFERS_TEXTURED
+    // [Patch r50] PvP Tweaks particle settings sit in the high bytes of the lightmap coordinate
+    ivec2 packed_light = ivec2(gl_MultiTexCoord1.xy + 0.5);
+    bool has_particle_code = renderStage == MC_RENDER_STAGE_PARTICLES && packed_light.x >= 16384;
+    if (has_particle_code) light_levels = clamp01(vec2(packed_light & 255) * rcp(240.0));
+#endif
     tint = gl_Color;
     material_mask = get_material_mask();
 #if defined PROGRAM_GBUFFERS_TEXTURED && defined PARTICLE_GLOW
     is_particle = renderStage == MC_RENDER_STAGE_PARTICLES ? 1u : 0u; // [Patch r25 particles]
+    particle_code = has_particle_code ? uvec2((packed_light >> 8) & ivec2(63, 127)) : uvec2(0u); // [Patch r50]
 #endif
     tbn = get_tbn_matrix();
 

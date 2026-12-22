@@ -44,6 +44,7 @@ in vec4 tint;
 flat in uint material_mask;
 #if defined PROGRAM_GBUFFERS_TEXTURED && defined PARTICLE_GLOW
 flat in uint is_particle; // [Patch r25 particles]
+flat in uvec2 particle_code; // [Patch r50]
 #endif
 flat in mat3 tbn;
 
@@ -627,15 +628,27 @@ void main() {
                 bool sneeze = all(lessThan(abs(tint.rgb - vec3(0.22, 1.0, 0.53)), vec3(0.03)));
                 particle_glows = coloured && !water_blue && !sneeze;
             }
-            if (particle_glows) {
-                glow_mask = MATERIAL_PARTICLE_GLOW;
+            // [Patch r50] light and glow from the PvP Tweaks particle menu
+            float particle_light_amount = particle_glows && !particle_no_light ? 1.0 : 0.0;
+            if (particle_code.y != 0u) particle_light_amount = float(particle_code.y - 1u) * 0.05;
+            uint glow_choice = particle_code.x & 3u;
+            if (glow_choice != 0u) particle_glows = glow_choice == 2u;
+
+            if (particle_glows) glow_mask = MATERIAL_PARTICLE_GLOW;
 #if defined PARTICLE_LIGHTS_ACTIVE && defined PARTICLE_LIGHTS
-                // one pixel in four (2x2 grid) writes the light
-                if (!particle_no_light && ((int(gl_FragCoord.x) | int(gl_FragCoord.y)) & 1) == 0) {
-                    store_particle_light(fragment_color.rgb, fragment_color.a, position_scene);
+            // one pixel in four (2x2 grid) writes the light
+            // (menu settings also work on very see-through particles)
+            float min_alpha = particle_code.y != 0u ? 0.05 : 0.3;
+            if (particle_light_amount > 0.0 && fragment_color.a >= min_alpha && ((int(gl_FragCoord.x) | int(gl_FragCoord.y)) & 1) == 0) {
+                vec3 light_srgb = fragment_color.rgb;
+                if ((particle_code.x & 4u) != 0u) {
+                    // unlit by default (smoke, blocks...): full brightness in its own hue
+                    float peak = max(light_srgb.r, max(light_srgb.g, light_srgb.b));
+                    light_srgb = peak > 0.02 ? light_srgb / peak : vec3(1.0);
                 }
-#endif
+                store_particle_light_scaled(light_srgb, fragment_color.a, particle_light_amount, position_scene);
             }
+#endif
         }
 #endif
         material = material_from(

@@ -346,3 +346,6 @@ r48: redstone item glow in the translucent item programs (176 -> 58); debug opti
 
 
 r49: edge highlight ignores item pixels as neighbours (outline around items).
+
+
+r50: per-particle light brightness and glow from the PvP Tweaks 1.1.0 particle menu.
