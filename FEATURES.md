@@ -11,7 +11,7 @@ This is an unofficial edit. SixthSurge did not make or approve it, so please don
 Photon Addons has two main parts: an edited copy of the Photon shader, and a small mod that goes with it.
 
 - **What stays the same:** the sky, clouds, fog and color grading are Photon's own.
-- **What the shader fixes:** 12 problems we found in the original, such as orange hitbox lines, faint nametags, grainy reflections, and held items flashing or showing up in water. The full list is below.
+- **What the shader fixes:** 11 problems we found in the original, such as orange hitbox lines, faint nametags, grainy reflections, and held items flashing or showing up in water. The full list is below.
 - **What the shader adds:** ores, armor trims, enchanted items, particles, XP orbs and many blocks and items can glow and light up the area around them. It also has new reflection settings and one menu for all the glow settings.
 - **What the mod does:** it tells the shader which particles should glow and lets you set each one. It also controls XP orb glow and the switch for each armor piece's trim. It does not fix Photon by itself. The fixes are in the shader.
 
@@ -99,17 +99,17 @@ The red line looked orange and the blue line looked purple.
 
 Enchanted armor behind the block shows through it in the original.
 
-**Wind charges in their real colors**
+**Held items don't flash**
 
-![Thrown wind charges, brown and dark on the left, light blue and white on the right](images/compare/wind-charges.jpg)
+![A glow item frame in the hand at night, washed out with a pale border around it on the left, normal on the right](images/compare/held-item-flash.jpg)
 
-The original draws thrown wind charges too dark.
+With Edge Highlight on, held items light up with a pale border around them when you face exactly north, east, south or west. The left picture is from a video of our own shader before we fixed this. The original Photon has the same flash. The right picture is the newest build in a different spot, facing the same way.
 
 ## Everything at a glance
 
 | Piece | What it does | Compared with | What is different |
 | --- | --- | --- | --- |
-| Edited Photon shader | Makes the world look like Photon, with glowing things that light up the area | Photon v1.3b by SixthSurge | 12 problems fixed, plus new glow, light and reflection settings |
+| Edited Photon shader | Makes the world look like Photon, with glowing things that light up the area | Photon v1.3b by SixthSurge | 11 problems fixed, plus new glow, light and reflection settings |
 | Photon Addons mod | Controls glow and light for particles, XP orbs and armor trims | Nothing, it is new | Only works together with the edited shader |
 | Glowing Ores | Makes ores glow in the edited shader | Vanilla ores | Same look, but the ore part glows |
 | Glowing Highlighted Ores | Makes outlined ores glow in the edited shader | Highlighted Ores by FIRESTAR09_10 | The ore and its outline glow, except coal |
@@ -126,7 +126,6 @@ We checked each of these against the original code (v1.3-maintenance, commit 904
 | With Edge Highlight on, held items flashed bright when you faced north, east, south or west, with a thin bright line around them | Edge Highlight only affects the world, not items | Yes |
 | Held items showed up in, or blocked, water reflections | Held items are kept out of reflections | Yes |
 | Glowing and see-through things behind a held block could be seen through it | The held block hides what is behind it | Yes |
-| Thrown wind charges looked dark and brown | They show in their normal light colors | Yes |
 | With Specular Mapping on, reflections on rough surfaces were grainy and shimmered | Steady Reflections gives one calm, slightly blurred reflection | Yes |
 | With Specular Mapping on, iron blocks, anvils and other metals lost their shine if the resource pack had no data for them | They keep Photon's own metal look | Yes |
 | Rain puddles could appear on the item in your hand | No puddles on held items | Not on its own |
@@ -173,6 +172,8 @@ Most of these have separate switches for glowing and for lighting up the area, p
 - Our settings have plain descriptions, and the main screen shows which build you are using.
 
 Photon's sky, clouds, fog and color grading are the same as in the original.
+
+<sub>We also changed the color of thrown wind charges. That is personal preference, not a fix.</sub>
 
 ## Photon Addons 1.0.2
 
