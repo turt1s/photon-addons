@@ -50,6 +50,7 @@ public final class ParticleLights {
 
     private static boolean active = false;
     private static int current = 0;
+    private static boolean changesDirty = true, anyChanged = false;
 
     private ParticleLights() {}
 
@@ -82,7 +83,20 @@ public final class ParticleLights {
         return BY_CLASS.get(p.getClass());
     }
 
-    public static void beginFrame() { active = ShaderCompat.shaderReady(); }
+    /** Nothing to mark unless some particle was changed and the glow shader is on. */
+    public static void beginFrame() { active = anyChanged() && ShaderCompat.shaderReady(); }
+
+    private static boolean anyChanged() {
+        if (changesDirty) {
+            changesDirty = false;
+            anyChanged = false;
+            for (ParticleEntry e : ENTRIES.values()) if (e.isChanged()) { anyChanged = true; break; }
+        }
+        return anyChanged;
+    }
+
+    /** An entry was changed or reset. */
+    static void changed() { changesDirty = true; }
 
     public static void beginParticle(SingleQuadParticle particle) {
         current = 0;

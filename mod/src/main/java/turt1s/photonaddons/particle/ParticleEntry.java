@@ -37,16 +37,21 @@ public final class ParticleEntry {
 
     public boolean isChanged() { return glow != null || light != null; }
 
-    public void setGlow(boolean v) { glow = v == defaults().glow() ? null : v; }
+    public void setGlow(boolean v) {
+        glow = v == defaults().glow() ? null : v;
+        ParticleLights.changed();
+    }
 
     public void setLight(int v) {
         v = clampLight(v);
         light = v == defaults().light() ? null : v;
+        ParticleLights.changed();
     }
 
     public void reset() {
         glow = null;
         light = null;
+        ParticleLights.changed();
     }
 
     static int clampLight(int v) {
@@ -59,6 +64,7 @@ public final class ParticleEntry {
     void setRaw(Boolean glow, Integer light) {
         this.glow = glow;
         this.light = light == null ? null : clampLight(light);
+        ParticleLights.changed();
     }
 
     /**
