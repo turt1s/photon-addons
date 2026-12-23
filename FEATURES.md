@@ -11,15 +11,105 @@ This is an unofficial edit. SixthSurge did not make or approve it, so please don
 Photon Addons has two main parts: an edited copy of the Photon shader, and a small mod that goes with it.
 
 - **What stays the same:** the sky, clouds, fog and color grading are Photon's own.
-- **What the shader fixes:** 12 problems we found in the original, such as orange hitbox lines, faint nametags, grainy reflections, and held items flashing or showing up in water. The full list is below.
+- **What the shader fixes:** 11 problems we found in the original, such as orange hitbox lines, faint nametags, grainy reflections, and held items flashing or showing up in water. The full list is below.
 - **What the shader adds:** ores, armor trims, enchanted items, particles, XP orbs and many blocks and items can glow and light up the area around them. It also has new reflection settings and one menu for all the glow settings.
 - **What the mod does:** it tells the shader which particles should glow and lets you set each one. It also controls XP orb glow and the switch for each armor piece's trim. It does not fix Photon by itself. The fixes are in the shader.
+
+## See the difference
+
+Original Photon is on the left and Photon Addons is on the right. Both sides show the same spot at the same time of day, with Photon's **Colored Lights** setting turned on. The left side has no glow packs, because the original Photon does not use them.
+
+### What we added
+
+**Armor trims light up the night**
+
+![Three players in trimmed netherite armor on a cherry blossom hill at night, dark on the left and glowing on the right](images/compare/armor-trims.jpg)
+
+Diamond, gold and amethyst trims glow in their own color and light up the grass and trees around them.
+
+**Ores glow in caves**
+
+![A lush cave with glow berries, with glowing red, blue and green ores on the right](images/compare/ores-lush-cave.jpg)
+
+Each ore casts light in its own color. This uses our Glowing Ores pack.
+
+![A dark stone cave, almost black on the left and lit by colored ores on the right](images/compare/ores-cave.jpg)
+
+The same thing in a plain stone cave with no other light.
+
+**A cozy base with its own colors**
+
+![A wooden room with bookshelves, respawn anchors, ender chests and dropped items](images/compare/cozy-base.jpg)
+
+Respawn anchors shine purple instead of orange. Ender chests, firefly bushes and dropped items like blaze rods and magma cream glow too.
+
+**XP orbs**
+
+![XP orbs on a flower hill at night, faint on the left and glowing on the right](images/compare/xp-orbs.jpg)
+
+They glow, fade slowly between green and yellow, and light up the ground. This needs the Photon Addons mod.
+
+**Totem pops**
+
+![A player popping a totem at night with glowing particles on the right](images/compare/totem-pop-particles.jpg)
+
+The particles light up the player and the ground. The gold trim glows as well. This needs the Photon Addons mod.
+
+**End crystals**
+
+![Two end crystals at night and one in the hand](images/compare/end-crystals.jpg)
+
+Crystals glow and give off pink light, both placed and in your hand.
+
+**Enchanted gear**
+
+![Two players in enchanted armor at night with a glowing purple shimmer on the right](images/compare/enchanted-gear.jpg)
+
+Minecraft's own enchantment shimmer glows in the dark. This does not need a resource pack.
+
+### What we fixed
+
+**Metal keeps its shine**
+
+![A room with an iron floor, dull on the left and reflecting lamps and windows on the right](images/compare/metal-shine.jpg)
+
+With Specular Mapping on, iron loses its reflections in the original if your resource pack has no data for it.
+
+**Calm reflections**
+
+![The same room with grainy reflections on the left and smooth ones on the right](images/compare/steady-reflections.jpg)
+
+Reflections on slightly rough surfaces are grainy in the original. This uses Specular Mapping and a small test pack that gives the floor a rough metal surface.
+
+**Readable nametags**
+
+![Two players with nametags against the sky, with the dark box missing on the left](images/compare/nametags.jpg)
+
+The dark box behind a name no longer disappears against the sky.
+
+**True hitbox colors**
+
+![Hitboxes on a player and a pig, orange and purple lines on the left, red and blue on the right](images/compare/hitbox-lines.jpg)
+
+The red line looked orange and the blue line looked purple.
+
+**Held blocks hide what's behind them**
+
+![A quartz block in the hand with purple armor showing through it on the left](images/compare/held-block.jpg)
+
+Enchanted armor behind the block shows through it in the original.
+
+**No bright edges on held items**
+
+![A diamond spear in the hand with lighter sides on the left](images/compare/spear-edges.jpg)
+
+With Edge Highlight and Specular Mapping on, facing north. The sides of the item light up in the original.
 
 ## Everything at a glance
 
 | Piece | What it does | Compared with | What is different |
 | --- | --- | --- | --- |
-| Edited Photon shader | Makes the world look like Photon, with glowing things that light up the area | Photon v1.3b by SixthSurge | 12 problems fixed, plus new glow, light and reflection settings |
+| Edited Photon shader | Makes the world look like Photon, with glowing things that light up the area | Photon v1.3b by SixthSurge | 11 problems fixed, plus new glow, light and reflection settings |
 | Photon Addons mod | Controls glow and light for particles, XP orbs and armor trims | Nothing, it is new | Only works together with the edited shader |
 | Glowing Ores | Makes ores glow in the edited shader | Vanilla ores | Same look, but the ore part glows |
 | Glowing Highlighted Ores | Makes outlined ores glow in the edited shader | Highlighted Ores by FIRESTAR09_10 | The ore and its outline glow, except coal |
@@ -36,9 +126,8 @@ We checked each of these against the original code (v1.3-maintenance, commit 904
 | With Edge Highlight on, held items flashed bright when you faced north, east, south or west, with a thin bright line around them | Edge Highlight only affects the world, not items | Yes |
 | Held items showed up in, or blocked, water reflections | Held items are kept out of reflections | Yes |
 | Glowing and see-through things behind a held block could be seen through it | The held block hides what is behind it | Yes |
-| Wind charges looked dark, because their see-through parts were drawn as solid | The dark parts are no longer drawn | Yes |
 | With Specular Mapping on, reflections on rough surfaces were grainy and shimmered | Steady Reflections gives one calm, slightly blurred reflection | Yes |
-| With Specular Mapping on, iron blocks, anvils and other metals lost their shine if the resource pack had no data for them | They keep Photon's own metal look | Not on its own |
+| With Specular Mapping on, iron blocks, anvils and other metals lost their shine if the resource pack had no data for them | They keep Photon's own metal look | Yes |
 | Rain puddles could appear on the item in your hand | No puddles on held items | Not on its own |
 | Fading particles vanished suddenly at 10% opacity | They fade almost all the way out | Not on its own |
 | Glowing parts of metal surfaces were dimmed | They glow at full strength | Not on its own |
@@ -47,8 +136,12 @@ We checked each of these against the original code (v1.3-maintenance, commit 904
 Some of these depend on your setup:
 
 - **Held items:** Photon has a check for "is this your hand", but it did not work on our setup (Minecraft 1.21.11, Iris 1.10.7). Other versions may be fine.
-- **Nametags and wind charges:** Photon draws see-through mobs and items in a simpler way on Minecraft versions before 26.1. Newer versions may behave differently.
+- **Nametags:** Photon draws see-through parts of mobs and items in a simpler way on Minecraft versions before 26.1. Newer versions may behave differently.
 - **Grainy reflections:** this is how Photon's rough reflections work, not a mistake. Turn Steady Reflections off to get the original look back.
+
+Known problem in r56:
+
+- **Wind charges:** the original draws thrown wind charges too dark. In r56 you can't see them at all, which is our mistake. A fix is being tested.
 
 ## New in the shader
 

@@ -9,10 +9,20 @@ For Minecraft 1.21.11 (Fabric + Iris). Free. Made by turt1s.
 ## Why you might want it
 - **Glow that lights things up.** A diamond ore, a gold trim or a flame particle casts real colored light, not just a bright texture.
 - **You choose what glows.** Almost every glow has its own switch and brightness slider, all on one menu page.
-- **Cleaner than the original Photon.** It fixes 12 problems, such as orange hitbox lines, hard-to-read nametags, grainy reflections and held items that flash.
+- **Cleaner than the original Photon.** It fixes 11 problems, such as orange hitbox lines, hard-to-read nametags, grainy reflections and held items that flash.
 - **Still Photon.** The sky, clouds, fog and colors are the same as in the original.
 
-**[See the full list of features and fixes](FEATURES.md)**
+## Before and after
+
+Original Photon on the left, Photon Addons on the right.
+
+![Three players in trimmed armor at night, dark on the left and glowing on the right](images/compare/armor-trims.jpg)
+
+![A lush cave with glowing ores on the right](images/compare/ores-lush-cave.jpg)
+
+![A cozy wooden room with glowing blocks and items on the right](images/compare/cozy-base.jpg)
+
+**[See more photos and the full list of features and fixes](FEATURES.md)**
 
 ## Download
 
