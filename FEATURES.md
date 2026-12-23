@@ -99,12 +99,6 @@ The red line looked orange and the blue line looked purple.
 
 Enchanted armor behind the block shows through it in the original.
 
-**No bright edges on held items**
-
-![A diamond spear in the hand with lighter sides on the left](images/compare/spear-edges.jpg)
-
-With Edge Highlight and Specular Mapping on, facing north. The sides of the item light up in the original.
-
 **Wind charges in their real colors**
 
 ![Thrown wind charges, brown and dark on the left, light blue and white on the right](images/compare/wind-charges.jpg)
