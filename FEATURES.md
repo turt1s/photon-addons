@@ -2,7 +2,7 @@
 
 By turt1s. Made for Minecraft 1.21.11 on Fabric with Iris.
 
-This list compares the edited shader with the original Photon v1.3b by SixthSurge. It covers shader build r56 and Photon Addons 1.0.2.
+This list compares the edited shader with the original Photon v1.3b by SixthSurge. It covers shader build r58 and Photon Addons 1.0.2.
 
 This is an unofficial edit. SixthSurge did not make or approve it, so please don't report problems with it to them.
 
@@ -11,7 +11,7 @@ This is an unofficial edit. SixthSurge did not make or approve it, so please don
 Photon Addons has two main parts: an edited copy of the Photon shader, and a small mod that goes with it.
 
 - **What stays the same:** the sky, clouds, fog and color grading are Photon's own.
-- **What the shader fixes:** 11 problems we found in the original, such as orange hitbox lines, faint nametags, grainy reflections, and held items flashing or showing up in water. The full list is below.
+- **What the shader fixes:** 12 problems we found in the original, such as orange hitbox lines, faint nametags, grainy reflections, and held items flashing or showing up in water. The full list is below.
 - **What the shader adds:** ores, armor trims, enchanted items, particles, XP orbs and many blocks and items can glow and light up the area around them. It also has new reflection settings and one menu for all the glow settings.
 - **What the mod does:** it tells the shader which particles should glow and lets you set each one. It also controls XP orb glow and the switch for each armor piece's trim. It does not fix Photon by itself. The fixes are in the shader.
 
@@ -105,11 +105,17 @@ Enchanted armor behind the block shows through it in the original.
 
 With Edge Highlight and Specular Mapping on, facing north. The sides of the item light up in the original.
 
+**Wind charges in their real colors**
+
+![Thrown wind charges, brown and dark on the left, light blue and white on the right](images/compare/wind-charges.jpg)
+
+The original draws thrown wind charges too dark.
+
 ## Everything at a glance
 
 | Piece | What it does | Compared with | What is different |
 | --- | --- | --- | --- |
-| Edited Photon shader | Makes the world look like Photon, with glowing things that light up the area | Photon v1.3b by SixthSurge | 11 problems fixed, plus new glow, light and reflection settings |
+| Edited Photon shader | Makes the world look like Photon, with glowing things that light up the area | Photon v1.3b by SixthSurge | 12 problems fixed, plus new glow, light and reflection settings |
 | Photon Addons mod | Controls glow and light for particles, XP orbs and armor trims | Nothing, it is new | Only works together with the edited shader |
 | Glowing Ores | Makes ores glow in the edited shader | Vanilla ores | Same look, but the ore part glows |
 | Glowing Highlighted Ores | Makes outlined ores glow in the edited shader | Highlighted Ores by FIRESTAR09_10 | The ore and its outline glow, except coal |
@@ -126,6 +132,7 @@ We checked each of these against the original code (v1.3-maintenance, commit 904
 | With Edge Highlight on, held items flashed bright when you faced north, east, south or west, with a thin bright line around them | Edge Highlight only affects the world, not items | Yes |
 | Held items showed up in, or blocked, water reflections | Held items are kept out of reflections | Yes |
 | Glowing and see-through things behind a held block could be seen through it | The held block hides what is behind it | Yes |
+| Thrown wind charges looked dark and brown | They show in their normal light colors | Yes |
 | With Specular Mapping on, reflections on rough surfaces were grainy and shimmered | Steady Reflections gives one calm, slightly blurred reflection | Yes |
 | With Specular Mapping on, iron blocks, anvils and other metals lost their shine if the resource pack had no data for them | They keep Photon's own metal look | Yes |
 | Rain puddles could appear on the item in your hand | No puddles on held items | Not on its own |
@@ -138,10 +145,6 @@ Some of these depend on your setup:
 - **Held items:** Photon has a check for "is this your hand", but it did not work on our setup (Minecraft 1.21.11, Iris 1.10.7). Other versions may be fine.
 - **Nametags:** Photon draws see-through parts of mobs and items in a simpler way on Minecraft versions before 26.1. Newer versions may behave differently.
 - **Grainy reflections:** this is how Photon's rough reflections work, not a mistake. Turn Steady Reflections off to get the original look back.
-
-Known problem in r56:
-
-- **Wind charges:** the original draws thrown wind charges too dark. In r56 you can't see them at all, which is our mistake. A fix is being tested.
 
 ## New in the shader
 
