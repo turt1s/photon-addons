@@ -2,7 +2,7 @@
 
 By turt1s. Made for Minecraft 1.21.11 on Fabric with Iris.
 
-This list compares the edited shader with the original Photon v1.3b by SixthSurge. It covers shader build r56 and Photon Addons 1.0.1.
+This list compares the edited shader with the original Photon v1.3b by SixthSurge. It covers shader build r56 and Photon Addons 1.0.2.
 
 This is an unofficial edit. SixthSurge did not make or approve it, so please don't report problems with it to them.
 
@@ -84,7 +84,7 @@ Most of these have separate switches for glowing and for lighting up the area, p
 
 Photon's sky, clouds, fog and color grading are the same as in the original.
 
-## Photon Addons 1.0.1
+## Photon Addons 1.0.2
 
 A small client mod that goes with the edited shader. It does nothing without it.
 
