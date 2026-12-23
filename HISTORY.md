@@ -1,9 +1,5 @@
 # Every version, in order
 
-**Known problems in the newest version**
-
-- Shader r53: diamonds in the background can flicker.
-
 Click a version to see every file as it was then. Times are UTC.
 
 - **original**: the files from that day.
@@ -89,3 +85,9 @@ Click a version to see every file as it was then. Times are UTC.
 | 2026-12-23 01:52 | shader | [r52](https://github.com/turt1s/photon-addons/tree/55f1d6af368381c3ebcd15b64de2b3005a9b7c07) | Dropped enchanted items no longer turn fully bright; first try at hiding glows behind held blocks | Dropped enchanted items turned into flat bright shapes from further away, and glows showed through blocks held in the hand. | original |
 | 2026-12-23 03:06 | shader | [r50c](https://github.com/turt1s/photon-addons/tree/cfd187cb86ac04226c94629bc462336661397d37) | The r53 fixes on top of r50 | Same reason as r50b, for the r53 fixes. | original |
 | 2026-12-23 03:06 | shader | [r53](https://github.com/turt1s/photon-addons/tree/5658a21614fc80ad24534cab1d69de4954fa9adb) | Held blocks hide the glows behind them; held and dropped ores only glow on the specks | Glows close behind a held block still showed through it, and held ore blocks glowed all over instead of only on the specks. | original |
+| 2026-12-23 04:54 | shader | [r50d](https://github.com/turt1s/photon-addons/tree/41c663d37c7a971788b0da5c83e3b6c5bd0803bc) | The r54 fix on top of r50 | Same reason as r50b, for the r54 fix. | original |
+| 2026-12-23 04:54 | shader | [r54](https://github.com/turt1s/photon-addons/tree/c33e61dc57e7a23d17d9a6a6b1cdf3c1e5b20dd7) | Glowing ores no longer flicker at the edges | Diamond ore in the background flickered. | original |
+| 2026-12-23 18:31 | shader | [r55](https://github.com/turt1s/photon-addons/tree/b0869189b6e4bd27a38dd8f9925e5f7432f03168) | Skip work that does not change the picture | Everything was gone over one last time to see if it could run faster without changing anything. | original |
+| 2026-12-23 18:31 | photon-addons | [1.0.1](https://github.com/turt1s/photon-addons/tree/352051420dfd09ba2a08aa638df23311d94257eb) | No particle work while no particle is changed | Part of the same last round of tidying up as shader r55. | original |
+| 2026-12-23 18:31 | packs-smaller | [v1](https://github.com/turt1s/photon-addons/tree/0674f87ed143e11393f8a20f0e8831f1b940c94c) | Smaller files for the packs | Part of the same last round of tidying up as shader r55. | original |
+| 2026-12-23 19:07 | shader | [r56](https://github.com/turt1s/photon-addons/tree/3dc90aa1a2e4b3072017183987b86ce1dfef9504) | The shader loads with every on/off setting again; trimmed armor from other mods stays steady | A second check of r55 found a gap with armor from other mods, and that turning off Steady Reflections or Held Items Give Light stopped the shader from loading. | original |
