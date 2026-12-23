@@ -132,6 +132,8 @@ void update_lpv(writeonly image3D light_img, sampler3D light_sampler) {
     bool lets_light_in = transparent || is_translucent(block_id);
     vec3 light_avg = lets_light_in ? gather_light(light_sampler, previous_pos) : vec3(0.0);
     vec3 emitted_light = sqr(get_emitted_light(block_id));
+    // [Patch r59] totem in another player's hand (it spans a few voxels, so each is dim)
+    if (block_id == 125u) emitted_light = sqr(vec3(1.00, 0.68, 0.26) * 1.1 * DROPPED_GLOW_LIGHT_STRENGTH * EXTRA_LIGHT_SCALE);
     if (block_id == 118u) { // [Patch r36] dragon egg: light breathes with its specks
         float breath = 0.5 + 0.5 * sin(frameTimeCounter * (6.2831853 / 7.0));
         emitted_light *= 4.0 * breath * breath * breath * breath;

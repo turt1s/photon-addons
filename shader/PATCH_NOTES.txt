@@ -381,3 +381,6 @@ r57: thrown wind charges are visible again, in their normal light colour (since 
 
 
 r58: End stone no longer reflects like a polished block; no pieces of the held item's outline in reflections.
+
+
+r59: totems of undying glow and give off warm gold light in your hands, on the ground and in other players' hands.

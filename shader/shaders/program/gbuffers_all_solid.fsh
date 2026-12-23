@@ -532,6 +532,14 @@ void main() {
 #if defined PROGRAM_GBUFFERS_ENTITIES
     if (entityId == 10250) new_material_mask = 0u;
 #endif
+#if defined ENCHANT_LIGHTS_ACTIVE && defined TOTEM_LIGHT_ACTIVE
+    // [Patch r59] totem of undying in your hand lights the area
+#if defined PROGRAM_GBUFFERS_HAND
+    if (currentRenderedItemId == 10202) store_enchant_glow(totem_light_srgb, gl_FragCoord.x * view_pixel_size.x);
+#elif defined PROGRAM_GBUFFERS_ENTITIES
+    if (currentRenderedItemId == 10202) store_enchant_glow_third_person(totem_light_srgb, scene_pos);
+#endif
+#endif
 #if defined PROGRAM_GBUFFERS_ENTITIES || defined PROGRAM_GBUFFERS_HAND
     // [Patch r36] glowing items: test the full-resolution texel here (mip levels change
     // as the item bobs, which made the glow flicker) -> 224 + slot = glows fully

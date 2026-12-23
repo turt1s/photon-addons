@@ -857,7 +857,7 @@ option.XP_LIGHTS = XP Orbs Give Light
 option.XP_LIGHTS.comment = XP orbs light up the area around them in their color. How much is set by Particles > Light Brightness. Needs Colored Lights (first button in Glow & Lights).
 
 screen.extra_glow = Other Blocks & Items
-screen.extra_glow.comment = Respawn anchors, ender chests, conduits, vaults, firefly bushes, dragon eggs, chorus flowers, resin, glowing items (blaze rods, glowstone dust, glow ink...) and projectiles (fireballs, skulls, pearls, XP bottles...).
+screen.extra_glow.comment = Respawn anchors, ender chests, conduits, vaults, firefly bushes, dragon eggs, chorus flowers, resin, glowing items (totems, blaze rods, glowstone dust, glow ink...) and projectiles (fireballs, skulls, pearls, XP bottles...).
 option.EXTRA_GLOW = Glow
 option.EXTRA_GLOW.comment = Special blocks, items and projectiles glow in the dark. Hold your mouse on Other Blocks & Items for the list.
 option.EXTRA_GLOW_STRENGTH = Glow Brightness
@@ -910,6 +910,7 @@ value.PATCH_BUILD.55 = r55
 value.PATCH_BUILD.56 = r56
 value.PATCH_BUILD.57 = r57
 value.PATCH_BUILD.58 = r58
+value.PATCH_BUILD.59 = r59
 option.DROPPED_GLOW_LIGHT_STRENGTH.comment = How strong the light from items on the ground is.
 option.ENCHANTMENT_GLINT_BRIGHTNESS.comment = How visible Minecraft's own enchantment shimmer is, glowing or not. 0 hides it.
 option.XP_GLOW_STRENGTH.comment = How bright XP orbs glow.

@@ -94,7 +94,7 @@ const vec3[104] light_color = vec3[104](
     vec3(0.00, 0.00, 0.00) * 0.00 * EXTRA_LIGHT_SCALE, // 23 respawn anchor item
     vec3(0.00, 0.00, 0.00) * 0.00 * EXTRA_LIGHT_SCALE, // 24 redstone dust (dim, not dropped)
     vec3(0.00, 0.00, 0.00) * 0.00 * EXTRA_LIGHT_SCALE, // 25 spare
-    vec3(0.00, 0.00, 0.00) * 0.00 * EXTRA_LIGHT_SCALE, // 26 spare
+    vec3(1.00, 0.68, 0.26) * 2.50 * EXTRA_LIGHT_SCALE, // 26 [Patch r59] totem of undying
     vec3(0.00, 0.00, 0.00) * 0.00 * EXTRA_LIGHT_SCALE, // 27 spare
     vec3(0.00, 0.00, 0.00) * 0.00 * EXTRA_LIGHT_SCALE, // 28 spare
     vec3(0.00, 0.00, 0.00) * 0.00 * EXTRA_LIGHT_SCALE, // 29 spare

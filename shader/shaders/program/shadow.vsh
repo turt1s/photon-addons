@@ -161,7 +161,9 @@ uniform int currentRenderedItemId;
 #include "/include/misc/trim_palette.glsl"
 
 void voxelize_dropped_glow() {
-    if (entityId != 10100) return; // item entities only (entity.properties)
+    // item entities only (entity.properties) [Patch r59] + totems in someone's hand
+    bool held_totem = entityId != 10100 && currentRenderedItemId == 10202;
+    if (entityId != 10100 && !held_totem) return;
 
     // [Patch dropped lights] candidate dim colours (sRGB), index i -> voxel id 92 + i
     const vec3[17] glow_srgb = vec3[17](
@@ -196,6 +198,7 @@ void voxelize_dropped_glow() {
         }
     }
 
+    if (held_totem && light_id == 0u) return; // [Patch r59] its light is off
     if (light_id == 0u) {
         // Glow pixels: alpha 200 = Enchantment Outlines (dim), 201 = trim (full trim light).
         // Search the whole face (corner = this vertex, centre = mc_midTexCoord).
@@ -237,6 +240,12 @@ void voxelize_dropped_glow() {
     vec3 view_pos = transform(gl_ModelViewMatrix, gl_Vertex.xyz);
     vec3 scene_pos = transform(shadowModelViewInverse, view_pos);
 
+    if (held_totem) {
+        // [Patch r59] your own totem uses the hand light instead
+        vec3 from_eye = scene_pos + cameraPosition - eyePosition;
+        if (length(from_eye.xz) < 1.2 && from_eye.y > -1.8 && from_eye.y < 0.6) return;
+    }
+
     if (found_trim) {
         // [Patch refl fix3] Armor items are flat sprite models. Only the big front/back
         // quads (full sprite) are used: from the corner this vertex is, step back to
@@ -252,6 +261,8 @@ void voxelize_dropped_glow() {
         scene_pos -= 0.25 * corner.x * t_scene;
         scene_pos.y += 0.25 * corner.y;
     }
+
+    if (held_totem) light_id = 125u; // [Patch r59] softer gold, set in floodfill.glsl
 
     vec3 voxel_pos = scene_to_voxel_space(scene_pos);
 

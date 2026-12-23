@@ -22,6 +22,7 @@ vec3 get_handheld_light_color(int held_item_id, int held_item_light_value) {
     if (10160 <= held_item_id && held_item_id < 10176) {
         return texelFetch(light_data_sampler, ivec2(held_item_id - 10160 + 72, 0), 0).rgb;
     }
+    if (held_item_id == 10202) return vec3(0.0); // [Patch r59] totem: see enchant_light.glsl
     if (10192 <= held_item_id && held_item_id < 10208) { // [Patch r35]
         return texelFetch(light_data_sampler, ivec2(held_item_id - 10192 + 88, 0), 0).rgb;
     }

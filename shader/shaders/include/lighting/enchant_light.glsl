@@ -19,7 +19,17 @@ uniform vec3 eyePosition; // [Patch r20]
 #if defined PROGRAM_GBUFFERS_HAND || defined PROGRAM_GBUFFERS_HAND_WATER || defined PROGRAM_GBUFFERS_ENTITIES
 writeonly uniform uimage2D enchant_hand_img;
 
+// [Patch r59] a totem of undying gives its own warm gold light, with or without an
+// outline from a resource pack (one colour for all its pixels, so nothing adds up)
+#if defined EXTRA_GLOW && defined EXTRA_LIGHTS
+#define TOTEM_LIGHT_ACTIVE
+#endif
+const vec3 totem_light_srgb = vec3(1.00, 0.82, 0.51);
+
 void store_enchant_glow(vec3 color_srgb, float screen_x) {
+#ifdef TOTEM_LIGHT_ACTIVE
+    if (currentRenderedItemId == 10202) color_srgb = totem_light_srgb;
+#endif
     uvec3 c = uvec3(clamp(color_srgb, 0.0, 1.0) * 255.0 + 0.5);
     uint packed_color = (c.r << 16u) | (c.g << 8u) | c.b;
     // x = frame + 1 (0 = never written), y = colour
@@ -35,7 +45,7 @@ void store_enchant_glow_third_person(vec3 color_srgb, vec3 frag_scene_pos) {
     if (entityId == 10100 || entityId == 10034) return;
     // [Patch r23] not worn armor (10199) and not a worn trim layer (10120-10130)
     if (currentRenderedItemId == 10199 || (10120 <= currentRenderedItemId && currentRenderedItemId <= 10130)) return;
-    store_enchant_glow(color_srgb, 0.0);
+    store_enchant_glow(color_srgb, currentRenderedItemId == 10202 ? 1.0 : 0.0); // [Patch r59] totem: second slot
 }
 #endif
 #endif
