@@ -199,7 +199,7 @@ vec3 get_sky_reflection(vec3 ray_dir, float skylight, vec3 hit_pos) {
     return bicubic_filter(colortex4, project_sky(ray_dir)).rgb *
         skylight_falloff;
 #else
-    return texture(colortex4, project_sky(ray_dir)).rgb;
+    return textureLod(colortex4, project_sky(ray_dir), 0.0).rgb; // [Patch r56]
 #endif
 }
 

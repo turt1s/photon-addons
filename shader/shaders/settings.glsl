@@ -12,7 +12,7 @@
 #if !defined SETTINGS_INCLUDED
 #define SETTINGS_INCLUDED
 
-#define PATCH_BUILD 55 // [55]
+#define PATCH_BUILD 56 // [56]
 
 const int noiseTextureResolution = 512;
 

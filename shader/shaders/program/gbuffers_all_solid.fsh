@@ -104,6 +104,7 @@ uniform vec3 light_dir;
 
 #if defined PROGRAM_GBUFFERS_ENTITIES
 uniform int entityId;
+uniform int currentRenderedItemId; // [Patch r56] always declared
 uniform vec4 entityColor;
 #endif
 

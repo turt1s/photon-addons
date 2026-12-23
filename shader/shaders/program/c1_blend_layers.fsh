@@ -23,9 +23,9 @@ layout(location = 0) out vec3 fragment_color;
 #ifdef STABLE_REFLECTIONS
 // [Patch r16] where translucent surfaces are, for the next frame's reflections
 layout(r8) writeonly uniform image2D refl_mask_img;
-uniform sampler2D hand_mask_sampler; // [Patch r45]
 #define REFL_MASK_WRITE
 #endif
+uniform sampler2D hand_mask_sampler; // [Patch r45/r56]
 
 #ifdef BLOOMY_FOG
 layout(location = 1) out float bloomy_fog;

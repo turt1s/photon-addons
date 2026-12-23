@@ -373,3 +373,6 @@ r55: speed only, everything looks the same as r54.
   colour can match.
 - Reflections look up the sky only when it is visible in the result.
 - Edge highlight, held item light and the item masks do nothing when they have no effect.
+
+r56: r55 skipped the trim flicker fix for trimmed armor items added by other mods; they get it again.
+The pack loads again with Steady Reflections or Held Items Give Light off.
