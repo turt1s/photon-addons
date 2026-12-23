@@ -68,6 +68,9 @@ float get_edge_highlight(
     float depth_linear = linearize_depth_fast(depth);
     vec2 depth_gradient = vec2(dFdx(depth), dFdy(depth));
 
+    // [Patch r55] slanted faces (plants, mobs...) never get one: the result below is x 0
+    if (!has_edge_highlight(world_normal)) return 0.0;
+
     float rcp_NoV = abs(rcp(dot(normalize(scene_pos), world_normal)));
 
     // Check for an edge in 5 directions around the sample point

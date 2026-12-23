@@ -224,7 +224,8 @@ void main() {
 
     vec4 refraction_data = texelFetch(colortex3, texel, 0);
     vec4 translucent_color = texelFetch(colortex13, texel, 0);
-    if (texelFetch(hand_mask_sampler, texel, 0).r > 0.95) translucent_color = vec4(0.0); // [Patch r52] solid held item in front
+    float held_mask = texelFetch(hand_mask_sampler, texel, 0).r; // [Patch r55] read once
+    if (held_mask > 0.95) translucent_color = vec4(0.0); // [Patch r52] solid held item in front
 
 #if defined VL || defined LPV_VL
     vec3 fog_transmittance = smooth_filter(colortex6, uv).rgb;
@@ -280,7 +281,7 @@ void main() {
 
     bool is_translucent = front_depth != back_depth;
 #ifdef REFL_MASK_WRITE
-    imageStore(refl_mask_img, texel, vec4((is_translucent || front_depth < hand_depth || texelFetch(hand_mask_sampler, texel, 0).r > 0.75) ? 1.0 : 0.0)); // [Patch r42] + held items
+    imageStore(refl_mask_img, texel, vec4((is_translucent || front_depth < hand_depth || held_mask > 0.75) ? 1.0 : 0.0)); // [Patch r42] + held items
 #endif
     bool is_sky = back_depth == 1.0 && back_depth_lod == 1.0;
 

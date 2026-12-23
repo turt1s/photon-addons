@@ -119,15 +119,18 @@ void update_lpv(writeonly image3D light_img, sampler3D light_sampler) {
     bool from_trim = false; // [Patch r24]
 #if defined TRIM_GLOW && defined TRIM_LIGHTS && defined IS_IRIS
     // [Patch refl fix2] Armor trim lights (own volume) in empty/see-through voxels
-    uint trim_light = texelFetch(trim_light_sampler, pos, 0).x;
-    if (trim_light != 0u && (block_id == 0u || block_id >= 128u)) {
+    uint trim_light = 0u;
+    if (block_id == 0u || block_id >= 128u) trim_light = texelFetch(trim_light_sampler, pos, 0).x; // [Patch r55]
+    if (trim_light != 0u) {
         block_id = trim_light >= 200u ? 128u : trim_light + 128u; // [Patch r34]
         from_trim = true;
     }
 #endif
     bool transparent = block_id == 0u || block_id >= 128u;
     block_id = block_id & 127;
-    vec3 light_avg = gather_light(light_sampler, previous_pos);
+    // [Patch r55] solid blocks have a tint of 0, so the light around them isn't needed
+    bool lets_light_in = transparent || is_translucent(block_id);
+    vec3 light_avg = lets_light_in ? gather_light(light_sampler, previous_pos) : vec3(0.0);
     vec3 emitted_light = sqr(get_emitted_light(block_id));
     if (block_id == 118u) { // [Patch r36] dragon egg: light breathes with its specks
         float breath = 0.5 + 0.5 * sin(frameTimeCounter * (6.2831853 / 7.0));
@@ -155,13 +158,13 @@ void update_lpv(writeonly image3D light_img, sampler3D light_sampler) {
     // this frame's gbuffers will write
     uint particle_light = 0u;
     bool even_frame = (frameCounter & 1) == 0;
-    if (clamp_to_voxel_volume(previous_pos) == previous_pos) {
+    if (transparent && clamp_to_voxel_volume(previous_pos) == previous_pos) { // [Patch r55] only used there
         particle_light = even_frame ? imageLoad(particle_light_img_b, previous_pos).x
                                     : imageLoad(particle_light_img, previous_pos).x;
     }
     if (even_frame) imageStore(particle_light_img, pos, uvec4(0u));
     else imageStore(particle_light_img_b, pos, uvec4(0u));
-    if (particle_light != 0u && transparent) {
+    if (particle_light != 0u) {
         vec3 c = vec3(uvec3(particle_light >> 16u, particle_light >> 8u, particle_light) & 255u) * rcp(255.0);
         float level = float(particle_light >> 24u) * rcp(127.5); // [Patch r50] up to 2.0
         emitted_light += sqr(c * c * (2.0 * PARTICLE_LIGHT_STRENGTH * level));

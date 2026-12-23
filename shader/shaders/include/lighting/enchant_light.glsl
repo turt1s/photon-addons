@@ -1,8 +1,11 @@
 #ifndef INCLUDE_LIGHTING_ENCHANT_LIGHT
 #define INCLUDE_LIGHTING_ENCHANT_LIGHT
 
+#if defined PROGRAM_GBUFFERS_HAND || defined PROGRAM_GBUFFERS_HAND_WATER || \
+    defined PROGRAM_GBUFFERS_ENTITIES || defined PROGRAM_GBUFFERS_ENTITIES_TRANSLUCENT
 // [Patch trim palette]
 #include "/include/misc/trim_palette.glsl"
+#endif
 // [Patch enchant light] The hand programs store the colour of the Enchantment
 // Outlines glow they draw (one slot per screen half = per hand). Lighting reads
 // it this frame or the last one, so draw order doesn't matter.
@@ -54,6 +57,7 @@ vec3 read_enchant_glow(int slot) {
 
 vec3 get_enchant_hand_lighting(vec3 scene_pos, float ao) {
     vec3 color = max(read_enchant_glow(0), read_enchant_glow(1));
+    if (max_of(color) <= 0.0) return vec3(0.0); // [Patch r55] nothing glowing in your hands
     vec3 from_player = scene_pos + cameraPosition - eyePosition; // [Patch r20]
     float r2 = dot(from_player, from_player) / max(ENCHANT_LIGHT_STRENGTH, 0.1);
     float falloff = pow(1.0 / (r2 + 1.0), 1.2);

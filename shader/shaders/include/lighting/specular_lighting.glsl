@@ -327,10 +327,11 @@ vec3 trace_specular_ray(
     const vec3 hit_pos = vec3(0.0);
 #endif
 
+    // [Patch r55] the sky is only looked up when it ends up in the result
 #ifdef SKY_REFLECTIONS
-    vec3 sky_reflection = get_sky_reflection(ray_dir, skylight, hit_pos);
+#define SKY_REFLECTION get_sky_reflection(ray_dir, skylight, hit_pos)
 #else
-    vec3 sky_reflection = vec3(0.0);
+#define SKY_REFLECTION vec3(0.0)
 #endif
 
     if (hit) {
@@ -352,7 +353,7 @@ vec3 trace_specular_ray(
         vec2 hit_uv_prev =
             reproject_scene_space(hit_pos_scene, false, false).xy;
         if (clamp01(hit_uv_prev) != hit_uv_prev) {
-            return reflection_fallback(sky_reflection, world_pos, ray_dir); // [Patch refl voxel]
+            return reflection_fallback(SKY_REFLECTION, world_pos, ray_dir); // [Patch refl voxel]
         }
 
         vec3 reflection = textureLod(colortex5, hit_uv_prev, mip_level).rgb;
@@ -360,7 +361,9 @@ vec3 trace_specular_ray(
         // [Patch r16] landed on glass/water last frame -> that colour already holds
         // a reflection; copying it again makes a chain of copies
         float refl_feedback = texture(refl_mask_sampler, hit_uv_prev).r;
-        reflection = mix(reflection, reflection_fallback(sky_reflection, world_pos, ray_dir), refl_feedback);
+        if (refl_feedback > 0.0) {
+            reflection = mix(reflection, reflection_fallback(SKY_REFLECTION, world_pos, ray_dir), refl_feedback);
+        }
 #endif
 
         vec3 fog_scattering_previous = texture(colortex7, hit_uv_prev).rgb;
@@ -391,10 +394,11 @@ vec3 trace_specular_ray(
 
         // [Patch refl voxel] blend into the voxel trace at the screen edges
         if (border_attenuation > 0.999) return reflection;
-        return mix(reflection_fallback(sky_reflection, world_pos, ray_dir), reflection, border_attenuation);
+        return mix(reflection_fallback(SKY_REFLECTION, world_pos, ray_dir), reflection, border_attenuation);
     } else {
-        return reflection_fallback(sky_reflection, world_pos, ray_dir); // [Patch refl voxel]
+        return reflection_fallback(SKY_REFLECTION, world_pos, ray_dir); // [Patch refl voxel]
     }
+#undef SKY_REFLECTION
 }
 
 vec3 get_specular_reflections(

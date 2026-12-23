@@ -573,9 +573,10 @@ void main() {
 #endif
 #if (defined PROGRAM_GBUFFERS_HAND_WATER || defined PROGRAM_GBUFFERS_ENTITIES_TRANSLUCENT) // [Patch r33] outline always
         // [Patch enchant] Enchantment Outlines glow texels have alpha 200
-        float glow_tex_alpha = textureLod(gtexture, uv, 0.0).a * 255.0; // [Patch dropped lights] LOD 0
+        vec4 glow_texel = textureLod(gtexture, uv, 0.0); // [Patch r55] read once
+        float glow_tex_alpha = glow_texel.a * 255.0; // [Patch dropped lights] LOD 0
         // [Patch r19/r21, any setting] old Glowing Trim Items pack (alpha 200): exact trim colour -> trim
-        if (abs(glow_tex_alpha - 200.0) < 0.5 && trim_palette_distance(textureLod(gtexture, uv, 0.0).rgb) < 1.5) glow_tex_alpha = 201.0;
+        if (abs(glow_tex_alpha - 200.0) < 0.5 && trim_palette_distance(glow_texel.rgb) < 1.5) glow_tex_alpha = 201.0;
         if (abs(glow_tex_alpha - 200.0) < 0.5) {
             glow_mask = MATERIAL_ENCHANT_GLOW;
 #ifdef PROGRAM_GBUFFERS_ENTITIES_TRANSLUCENT
@@ -598,9 +599,9 @@ void main() {
             glow_mask = 120u;
             fragment_color.a = 1.0;
             // [Patch trim item colour] the trim pixel's own colour, not the mip blend
-            fragment_color.rgb = textureLod(gtexture, uv, 0.0).rgb * tint.rgb;
+            fragment_color.rgb = glow_texel.rgb * tint.rgb;
 #if defined ENCHANT_LIGHTS_ACTIVE && defined PROGRAM_GBUFFERS_HAND_WATER && defined TRIM_LIGHTS
-            if (TRIM_GLOW_STRENGTH > 0.005) store_enchant_glow(trim_canonical_srgb(textureLod(gtexture, uv, 0.0).rgb), gl_FragCoord.x * view_pixel_size.x);
+            if (TRIM_GLOW_STRENGTH > 0.005) store_enchant_glow(trim_canonical_srgb(glow_texel.rgb), gl_FragCoord.x * view_pixel_size.x);
 #endif
         }
 #endif

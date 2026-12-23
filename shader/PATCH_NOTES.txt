@@ -364,3 +364,12 @@ r52: enchanted items no longer turn flat bright when facing the camera (outline 
 r53: held/dropped ore blocks glow only on the ore specks; dropped items close behind a held block no longer draw over it.
 
 r54: glowing ore specks no longer flicker at their edges.
+
+r55: speed only, everything looks the same as r54.
+- Colored light volume: solid blocks no longer gather light they can't let through, and
+  voxels are processed in compact groups.
+- Mobs, players and other entities no longer search their texture for trim pixels.
+- Enchanted outline pixels and dropped items skip the 128-colour trim search unless the
+  colour can match.
+- Reflections look up the sky only when it is visible in the result.
+- Edge highlight, held item light and the item masks do nothing when they have no effect.

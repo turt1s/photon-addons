@@ -121,7 +121,9 @@ uniform float wetness;
 
 uniform int frameCounter;
 uniform sampler2D hand_mask_sampler; // [Patch r45]
+#ifdef EDGE_HIGHLIGHT
 uniform sampler2D item_mask_sampler; // [Patch r52]
+#endif
 uniform sampler2D glint_hand_sampler; // [Patch r52]
 uniform float frameTimeCounter;
 
@@ -172,7 +174,9 @@ const bool colortex11MipmapEnabled = true;
 #include "/include/misc/lod_mod_support.glsl"
 #include "/include/misc/purkinje_shift.glsl"
 #include "/include/sky/sky.glsl"
+#ifdef EDGE_HIGHLIGHT
 #include "/include/surface/edge_highlight.glsl"
+#endif
 #include "/include/surface/material.glsl"
 #include "/include/surface/rain_puddles.glsl"
 #include "/include/utility/bicubic.glsl"
@@ -225,9 +229,9 @@ void main() {
 
     bool is_hand;
     fix_hand_depth(depth_mc, is_hand);
-    float hand_mask_value = max(texelFetch(hand_mask_sampler, texel, 0).r, 0.5 * texelFetch(item_mask_sampler, texel, 0).r); // [Patch r52] // [Patch r45/r46] 1 = held, 0.5 = other item
-    is_hand = is_hand || hand_mask_value > 0.75;
-    if (texelFetch(hand_mask_sampler, texel, 0).r > 0.95 && texelFetch(glint_hand_sampler, texel, 0).r < 0.5 && overlays.a < 0.5 / 255.0) overlays = vec4(0.0); // [Patch r52] glint from behind a held item
+    float held_mask = texelFetch(hand_mask_sampler, texel, 0).r; // [Patch r45] 1 = held
+    is_hand = is_hand || held_mask > 0.75;
+    if (held_mask > 0.95 && texelFetch(glint_hand_sampler, texel, 0).r < 0.5 && overlays.a < 0.5 / 255.0) overlays = vec4(0.0); // [Patch r52] glint from behind a held item
 
     vec3 position_view = screen_to_view_space(
         combined_projection_matrix_inverse,
@@ -618,7 +622,7 @@ void main() {
         // Edge highlight
 
 #ifdef EDGE_HIGHLIGHT
-        if (!is_hand && hand_mask_value < 0.25) fragment_color *= 1.0 + // [Patch r44/r46] not on items
+        if (!is_hand && held_mask < 0.25 && texelFetch(item_mask_sampler, texel, 0).r < 0.5) fragment_color *= 1.0 + // [Patch r44/r46] not on items
             0.5 *
                 get_edge_highlight(
                     position_scene,

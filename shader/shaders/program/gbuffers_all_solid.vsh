@@ -187,6 +187,10 @@ void main() {
 #if defined IS_IRIS && (defined PROGRAM_GBUFFERS_ENTITIES || defined PROGRAM_GBUFFERS_HAND)
     // [Patch r23] held/dropped armor items: the trim layer is a copy of the armor
     // layer's flat model; pull quads with glow texels (alpha 200/201) forward a hair
+    // [Patch r55] only armor items have trims, so mobs, players and other items skip this
+#ifdef PROGRAM_GBUFFERS_ENTITIES
+    if (currentRenderedItemId == 10199)
+#endif
     {
         vec2 half_size = uv - mc_midTexCoord;
         bool has_glow = false;

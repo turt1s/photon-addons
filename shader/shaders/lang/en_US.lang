@@ -906,6 +906,7 @@ value.PATCH_BUILD.51 = r51
 value.PATCH_BUILD.52 = r52
 value.PATCH_BUILD.53 = r53
 value.PATCH_BUILD.54 = r54
+value.PATCH_BUILD.55 = r55
 option.DROPPED_GLOW_LIGHT_STRENGTH.comment = How strong the light from items on the ground is.
 option.ENCHANTMENT_GLINT_BRIGHTNESS.comment = How visible Minecraft's own enchantment shimmer is, glowing or not. 0 hides it.
 option.XP_GLOW_STRENGTH.comment = How bright XP orbs glow.

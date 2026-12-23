@@ -11,18 +11,19 @@
 
 #include "/include/global.glsl"
 
-layout(local_size_x = 32) in;
+// [Patch r55] compact 4x4x2 groups instead of rows of 32: neighbouring voxels share texture reads
+layout(local_size_x = 4, local_size_y = 4, local_size_z = 2) in;
 
 #if VOXEL_VOLUME_SIZE == 64
-const ivec3 workGroups = ivec3(2, 64, 64);
+const ivec3 workGroups = ivec3(16, 16, 32);
 #elif VOXEL_VOLUME_SIZE == 96
-const ivec3 workGroups = ivec3(3, 96, 96);
+const ivec3 workGroups = ivec3(24, 24, 48);
 #elif VOXEL_VOLUME_SIZE == 128
-const ivec3 workGroups = ivec3(4, 128, 128);
+const ivec3 workGroups = ivec3(32, 32, 64);
 #elif VOXEL_VOLUME_SIZE == 256
-const ivec3 workGroups = ivec3(8, 256, 256);
+const ivec3 workGroups = ivec3(64, 64, 128);
 #elif VOXEL_VOLUME_SIZE == 512
-const ivec3 workGroups = ivec3(16, 512, 512);
+const ivec3 workGroups = ivec3(128, 128, 256);
 #endif
 
 writeonly uniform image3D light_img_a;

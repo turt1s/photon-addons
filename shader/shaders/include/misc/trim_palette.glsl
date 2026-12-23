@@ -149,12 +149,27 @@ uint trim_material_from_srgb(vec3 color_srgb) {
         vec3 d = c - trim_palette_colors[i];
         float dd = dot(d, d);
         if (dd < best_d) { best_d = dd; best = palette_material[i]; }
+        if (dd < 0.25) break; // [Patch r55] exact match, nothing can be closer
     }
     return best;
 }
 
+// [Patch r55] false = certainly no palette colour within 1.5 units (what every caller
+// asks), so the 128-colour search is skipped. One bit per channel value that is within
+// 1 of a palette colour; texture colours are whole numbers in these units.
+bool trim_palette_possible(vec3 color_srgb) {
+    const uint[8] red_bits = uint[8](0xFFFFFFFFu, 0xF0E7FFBFu, 0xCFCE38FFu, 0x9F87FC71u, 0xFFC38F0Fu, 0xFEFF007Fu, 0xFC001FFFu, 0xC0EFB8FCu);
+    const uint[8] green_bits = uint[8](0xFFFFFFF0u, 0xFEFCFFFFu, 0xF9C7F7FFu, 0x7FFFE3FFu, 0xF8EFE77Fu, 0x0E1FFE03u, 0x1F0E07DCu, 0xF0E1FE00u);
+    const uint[8] blue_bits = uint[8](0xFFFFFFFFu, 0xFCFF7FFFu, 0xDEFF77FFu, 0xFFEFBE7Du, 0x3FE7F7F3u, 0x001C7F87u, 0xC03E03F8u, 0x007C7001u);
+    uvec3 c = uvec3(clamp(color_srgb, 0.0, 1.0) * 255.0 + 0.5);
+    return ((red_bits[c.r >> 5u] >> (c.r & 31u)) & (green_bits[c.g >> 5u] >> (c.g & 31u)) &
+        (blue_bits[c.b >> 5u] >> (c.b & 31u)) & 1u) != 0u;
+}
+
 // [Patch r19] distance (0-255 units) to the nearest vanilla trim palette colour
+// (1000 = not close to any)
 float trim_palette_distance(vec3 color_srgb) {
+    if (!trim_palette_possible(color_srgb)) return 1000.0; // [Patch r55]
     vec3 c = color_srgb * 255.0;
     float best_d = 1e9;
     for (int i = 0; i < TRIM_PALETTE_SIZE; ++i) {

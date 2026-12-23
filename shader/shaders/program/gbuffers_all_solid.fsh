@@ -90,7 +90,7 @@ uniform float far;
 uniform int frameCounter;
 #if defined PROGRAM_GBUFFERS_HAND || defined PROGRAM_GBUFFERS_ENTITIES
 layout(r8) writeonly uniform image2D hand_mask_img; // [Patch r45/r46]
-#ifdef PROGRAM_GBUFFERS_ENTITIES
+#if defined PROGRAM_GBUFFERS_ENTITIES && defined EDGE_HIGHLIGHT
 layout(r8) writeonly uniform image2D item_mask_img; // [Patch r52]
 #endif
 #endif
@@ -428,7 +428,6 @@ void main() {
 
 #if defined PROGRAM_GBUFFERS_ENTITIES || defined PROGRAM_GBUFFERS_HAND
     uint new_material_mask = fix_material_mask();
-    uint debug_raw_mask = new_material_mask; // [Patch r47]
     // [Patch r46] redstone dust item carries the redstone_wire block id (176): glow like r35
     if (new_material_mask == 176u) new_material_mask = 58u;
     if (new_material_mask == 81u) { // [Patch r34] coal ore item: plain
@@ -440,9 +439,10 @@ void main() {
 #if 1
     // [Patch r33] outline texels are always detected; Enchant Glow only adds glow + light
     // [Patch enchant] Enchantment Outlines glow texels have alpha 200
-    float glow_tex_alpha = textureLod(gtexture, uv, 0.0).a * 255.0; // [Patch dropped lights] LOD 0
+    vec4 glow_texel = textureLod(gtexture, uv, 0.0); // [Patch r55] read once
+    float glow_tex_alpha = glow_texel.a * 255.0; // [Patch dropped lights] LOD 0
     // [Patch r19/r21, any setting] old Glowing Trim Items pack (alpha 200): exact trim colour -> trim
-    if (abs(glow_tex_alpha - 200.0) < 0.5 && trim_palette_distance(textureLod(gtexture, uv, 0.0).rgb) < 1.5) glow_tex_alpha = 201.0;
+    if (abs(glow_tex_alpha - 200.0) < 0.5 && trim_palette_distance(glow_texel.rgb) < 1.5) glow_tex_alpha = 201.0;
     if (abs(glow_tex_alpha - 200.0) < 0.5) {
 #ifdef ENCHANT_GLOW
         if (ENCHANT_GLOW_STRENGTH < 0.005) { discard; return; }
@@ -456,7 +456,7 @@ void main() {
         store_enchant_glow(read_tex(gtexture).rgb, gl_FragCoord.x * view_pixel_size.x);
 #endif
 #if defined ENCHANT_LIGHTS_ACTIVE && defined PROGRAM_GBUFFERS_ENTITIES
-        store_enchant_glow_third_person(textureLod(gtexture, uv, 0.0).rgb, scene_pos); // [Patch r20]
+        store_enchant_glow_third_person(glow_texel.rgb, scene_pos); // [Patch r20]
 #endif
     }
 #ifdef TRIM_GLOW
@@ -464,12 +464,12 @@ void main() {
     if (abs(glow_tex_alpha - 201.0) < 0.5) {
         new_material_mask = 120u;
         // [Patch trim item colour] the trim pixel's own colour, not the mip blend
-        base_color.rgb = textureLod(gtexture, uv, 0.0).rgb * tint.rgb;
+        base_color.rgb = glow_texel.rgb * tint.rgb;
 #if defined ENCHANT_LIGHTS_ACTIVE && defined PROGRAM_GBUFFERS_HAND && defined TRIM_LIGHTS
-        if (TRIM_GLOW_STRENGTH > 0.005) store_enchant_glow(trim_canonical_srgb(textureLod(gtexture, uv, 0.0).rgb), gl_FragCoord.x * view_pixel_size.x);
+        if (TRIM_GLOW_STRENGTH > 0.005) store_enchant_glow(trim_canonical_srgb(glow_texel.rgb), gl_FragCoord.x * view_pixel_size.x);
 #endif
 #if defined ENCHANT_LIGHTS_ACTIVE && defined PROGRAM_GBUFFERS_ENTITIES && defined TRIM_LIGHTS
-        if (TRIM_GLOW_STRENGTH > 0.005) store_enchant_glow_third_person(trim_canonical_srgb(textureLod(gtexture, uv, 0.0).rgb), scene_pos); // [Patch r20]
+        if (TRIM_GLOW_STRENGTH > 0.005) store_enchant_glow_third_person(trim_canonical_srgb(glow_texel.rgb), scene_pos); // [Patch r20]
 #endif
     }
 #endif
@@ -637,7 +637,7 @@ void main() {
 #ifdef PROGRAM_GBUFFERS_HAND
     imageStore(hand_mask_img, ivec2(gl_FragCoord.xy), vec4(1.0)); // [Patch r45] held item pixel
 #endif
-#ifdef PROGRAM_GBUFFERS_ENTITIES
+#if defined PROGRAM_GBUFFERS_ENTITIES && defined EDGE_HIGHLIGHT
     // [Patch r46] other item models (dropped, held by others, in frames): no edge highlight
     if (entityId == 10100 || (currentRenderedItemId > 0 && currentRenderedItemId != 10199 && !(10120 <= currentRenderedItemId && currentRenderedItemId <= 10130)))
         imageStore(item_mask_img, ivec2(gl_FragCoord.xy), vec4(1.0)); // [Patch r52] own image
