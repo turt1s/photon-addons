@@ -453,10 +453,10 @@ void main() {
         new_material_mask = MATERIAL_ENCHANT_GLOW + 1u;
 #endif
 #if defined ENCHANT_LIGHTS_ACTIVE && defined PROGRAM_GBUFFERS_HAND
-        store_enchant_glow(read_tex(gtexture).rgb, gl_FragCoord.x * view_pixel_size.x);
+        store_enchant_glow(DEBUG_GLOW(read_tex(gtexture).rgb, vec3(0.0, 1.0, 0.0)), gl_FragCoord.x * view_pixel_size.x);
 #endif
 #if defined ENCHANT_LIGHTS_ACTIVE && defined PROGRAM_GBUFFERS_ENTITIES
-        store_enchant_glow_third_person(textureLod(gtexture, uv, 0.0).rgb, scene_pos); // [Patch r20]
+        store_enchant_glow_third_person(DEBUG_GLOW(textureLod(gtexture, uv, 0.0).rgb, vec3(0.0, 1.0, 0.0)), scene_pos); // [Patch r20]
 #endif
     }
 #ifdef TRIM_GLOW
@@ -466,10 +466,10 @@ void main() {
         // [Patch trim item colour] the trim pixel's own colour, not the mip blend
         base_color.rgb = textureLod(gtexture, uv, 0.0).rgb * tint.rgb;
 #if defined ENCHANT_LIGHTS_ACTIVE && defined PROGRAM_GBUFFERS_HAND && defined TRIM_LIGHTS
-        if (TRIM_GLOW_STRENGTH > 0.005) store_enchant_glow(trim_canonical_srgb(textureLod(gtexture, uv, 0.0).rgb), gl_FragCoord.x * view_pixel_size.x);
+        if (TRIM_GLOW_STRENGTH > 0.005) store_enchant_glow(DEBUG_GLOW(trim_canonical_srgb(textureLod(gtexture, uv, 0.0).rgb), vec3(1.0, 0.0, 0.0)), gl_FragCoord.x * view_pixel_size.x);
 #endif
 #if defined ENCHANT_LIGHTS_ACTIVE && defined PROGRAM_GBUFFERS_ENTITIES && defined TRIM_LIGHTS
-        if (TRIM_GLOW_STRENGTH > 0.005) store_enchant_glow_third_person(trim_canonical_srgb(textureLod(gtexture, uv, 0.0).rgb), scene_pos); // [Patch r20]
+        if (TRIM_GLOW_STRENGTH > 0.005) store_enchant_glow_third_person(DEBUG_GLOW(trim_canonical_srgb(textureLod(gtexture, uv, 0.0).rgb), vec3(1.0, 0.0, 0.0)), scene_pos); // [Patch r20]
 #endif
     }
 #endif
@@ -585,13 +585,17 @@ void main() {
     }
 #endif
 
-#if defined PROGRAM_GBUFFERS_TERRAIN
+#if defined PROGRAM_GBUFFERS_TERRAIN || defined PROGRAM_GBUFFERS_HAND || defined PROGRAM_GBUFFERS_ENTITIES // [Patch r53] held/dropped ore blocks too
     // [Patch ores] Ore blocks (81-91): keep the ore id only on pixels that
     // should glow, everything else is shaded like plain stone.
+#ifdef PROGRAM_GBUFFERS_TERRAIN
     uint ore_material_mask = egg_material_mask; // [Patch r35]
+#else
+    uint ore_material_mask = material_mask; // [Patch r53]
+#endif
     if (81u <= ore_material_mask && ore_material_mask < 92u) {
         bool ore_glows = false;
-#if defined ORE_GLOW && ORE_GLOW_SOURCE == 0
+#if defined ORE_GLOW && ORE_GLOW_SOURCE == 0 && (defined PROGRAM_GBUFFERS_TERRAIN || defined SPECULAR_MAPPING) // [Patch r53]
         // labPBR: specular alpha 1-254 = emissive
         float ore_emission = read_tex(specular).a;
         ore_glows = ore_emission > 0.5 / 255.0 && ore_emission < 254.5 / 255.0;
@@ -612,6 +616,7 @@ void main() {
 #endif
         }
     }
+#undef material_mask // [Patch r53] held/dropped: may already be redefined above
 #define material_mask ore_material_mask
 #endif
 

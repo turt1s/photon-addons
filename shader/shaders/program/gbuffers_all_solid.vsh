@@ -202,5 +202,8 @@ void main() {
     }
 #endif
 
+#ifdef PROGRAM_GBUFFERS_HAND
+    clip_pos.z *= MC_HAND_DEPTH; // [Patch r53] held item in front of everything
+#endif
     gl_Position = clip_pos;
 }

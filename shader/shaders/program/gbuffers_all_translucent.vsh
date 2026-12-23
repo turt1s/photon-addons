@@ -228,5 +228,8 @@ void main() {
     position_clip.xy += taa_offset * position_clip.w * 0.66;
 #endif
 
+#ifdef PROGRAM_GBUFFERS_HAND_WATER
+    position_clip.z *= MC_HAND_DEPTH; // [Patch r53]
+#endif
     gl_Position = position_clip;
 }

@@ -36,6 +36,7 @@ uniform vec3 light_dir;
 #include "/include/utility/space_conversion.glsl"
 #include "/include/vertex/displacement.glsl"
 
+uniform int renderStage; // [Patch r53]
 void main() {
     uv = mat2(gl_TextureMatrix[0]) * gl_MultiTexCoord0.xy +
         gl_TextureMatrix[0][3].xy;
@@ -57,5 +58,6 @@ void main() {
     clip_pos.xy += taa_offset * clip_pos.w * 0.66;
 #endif
 
+    if (renderStage == MC_RENDER_STAGE_HAND_SOLID || renderStage == MC_RENDER_STAGE_HAND_TRANSLUCENT) clip_pos.z *= MC_HAND_DEPTH; // [Patch r53]
     gl_Position = clip_pos;
 }

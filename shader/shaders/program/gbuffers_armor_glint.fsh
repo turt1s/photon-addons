@@ -29,8 +29,7 @@ uniform sampler2D gtexture;
 
 uniform vec2 taa_offset;
 uniform vec2 view_pixel_size;
-uniform float near;
-uniform float far;
+uniform int renderStage; // [Patch r53]
 layout(r8) writeonly uniform image2D glint_hand_img; // [Patch r52]
 
 const float lod_bias = log2(taau_render_scale);
@@ -47,9 +46,7 @@ void main() {
 
     vec3 armor_glint = texture(gtexture, uv, lod_bias).rgb;
     { // [Patch r52] glint on held items (close to the camera)
-        float z_ndc = gl_FragCoord.z * 2.0 - 1.0;
-        float dist = 2.0 * near * far / (far + near - z_ndc * (far - near));
-        if (dist < 1.5) imageStore(glint_hand_img, ivec2(gl_FragCoord.xy), vec4(1.0));
+        if (renderStage == MC_RENDER_STAGE_HAND_SOLID || renderStage == MC_RENDER_STAGE_HAND_TRANSLUCENT) imageStore(glint_hand_img, ivec2(gl_FragCoord.xy), vec4(1.0));
     }
 
 #if defined IS_IRIS
