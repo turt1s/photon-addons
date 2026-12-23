@@ -22,7 +22,7 @@ layout(location = 0) out vec3 fragment_color;
 /* RENDERTARGETS: 0 */
 #ifdef STABLE_REFLECTIONS
 // [Patch r16] where translucent surfaces are, for the next frame's reflections
-layout(r8) writeonly uniform image2D refl_mask_img;
+layout(rg8) writeonly uniform image2D refl_mask_img;
 #define REFL_MASK_WRITE
 #endif
 uniform sampler2D hand_mask_sampler; // [Patch r45/r56]
@@ -281,7 +281,7 @@ void main() {
 
     bool is_translucent = front_depth != back_depth;
 #ifdef REFL_MASK_WRITE
-    imageStore(refl_mask_img, texel, vec4((is_translucent || front_depth < hand_depth || held_mask > 0.75) ? 1.0 : 0.0)); // [Patch r42] + held items
+    imageStore(refl_mask_img, texel, vec4((is_translucent || front_depth < hand_depth || held_mask > 0.75) ? 1.0 : 0.0, held_mask > 0.75 ? 1.0 : 0.0, 0.0, 0.0)); // [Patch r42] + held items [Patch r58] .g = held item
 #endif
     bool is_sky = back_depth == 1.0 && back_depth_lod == 1.0;
 

@@ -335,6 +335,13 @@ Material material_from(
                             material.roughness = sqr(1.0 - smoothness);
                             material.f0 = vec3(0.02);
                             material.ssr_multiplier = 1.0;
+#ifdef SPECULAR_MAPPING
+                            // [Patch r58] rough: fade the reflection, like
+                            // Photon does without specular maps
+                            material.ssr_multiplier =
+                                sqr(1.0 - material.roughness) *
+                                (1.0 - sqr(material.roughness));
+#endif
 #endif
                         }
                     } else { // 18-20

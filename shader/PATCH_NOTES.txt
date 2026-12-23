@@ -378,3 +378,6 @@ r56: r55 skipped the trim flicker fix for trimmed armor items added by other mod
 The pack loads again with Steady Reflections or Held Items Give Light off.
 
 r57: thrown wind charges are visible again, in their normal light colour (since r36 they were not drawn at all).
+
+
+r58: End stone no longer reflects like a polished block; no pieces of the held item's outline in reflections.

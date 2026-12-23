@@ -292,6 +292,21 @@ vec3 reflection_fallback(vec3 sky_reflection, vec3 world_pos, vec3 ray_dir) {
 
 #ifdef STABLE_REFLECTIONS
 uniform sampler2D refl_mask_sampler; // [Patch r16]
+
+// [Patch r58] is the held item within this many pixels? (last frame)
+float held_item_near(vec2 coord, float radius) {
+    vec2 r = radius * view_pixel_size;
+    vec2 d = 0.7 * r;
+    float m = texture(refl_mask_sampler, coord + vec2(r.x, 0.0)).g;
+    m = max(m, texture(refl_mask_sampler, coord - vec2(r.x, 0.0)).g);
+    m = max(m, texture(refl_mask_sampler, coord + vec2(0.0, r.y)).g);
+    m = max(m, texture(refl_mask_sampler, coord - vec2(0.0, r.y)).g);
+    m = max(m, texture(refl_mask_sampler, coord + d).g);
+    m = max(m, texture(refl_mask_sampler, coord - d).g);
+    m = max(m, texture(refl_mask_sampler, coord + vec2(d.x, -d.y)).g);
+    m = max(m, texture(refl_mask_sampler, coord + vec2(-d.x, d.y)).g);
+    return m;
+}
 #endif
 
 vec3 trace_specular_ray(
@@ -356,11 +371,18 @@ vec3 trace_specular_ray(
             return reflection_fallback(SKY_REFLECTION, world_pos, ray_dir); // [Patch refl voxel]
         }
 
+#ifdef STABLE_REFLECTIONS
+        // [Patch r58] the blur must not pick up the held item's bright outline
+        if (mip_level > 0) {
+            float blur = exp2(float(mip_level));
+            if (max(held_item_near(hit_uv_prev, blur), held_item_near(hit_uv_prev, 2.0 * blur)) > 0.0) mip_level = 0;
+        }
+#endif
         vec3 reflection = textureLod(colortex5, hit_uv_prev, mip_level).rgb;
 #ifdef STABLE_REFLECTIONS
         // [Patch r16] landed on glass/water last frame -> that colour already holds
         // a reflection; copying it again makes a chain of copies
-        float refl_feedback = texture(refl_mask_sampler, hit_uv_prev).r;
+        float refl_feedback = max(texture(refl_mask_sampler, hit_uv_prev).r, held_item_near(hit_uv_prev, 2.0)); // [Patch r58] + right beside it
         if (refl_feedback > 0.0) {
             reflection = mix(reflection, reflection_fallback(SKY_REFLECTION, world_pos, ray_dir), refl_feedback);
         }
