@@ -2,29 +2,51 @@
 
 ![A Minecraft base at night with glowing ores, armor trims, enchanted items and glow berries lighting up the blocks around them](banner.png)
 
-An unofficial, edited copy of the [Photon](https://github.com/sixthsurge/photon) shader (v1.3b) for Minecraft 1.21.11, by turt1s.
-Ores, armor trims, enchantments, items, blocks and particles glow and light up the world.
+**The Photon shader, but your gear and your world glow.** Ores, armor trims, enchanted items, particles and XP orbs shine in the dark and light up the blocks around them in their own color.
 
-**[See everything it does](FEATURES.md)**: how it differs from the original Photon, the 12 problems it fixes, and everything it adds.
+For Minecraft 1.21.11 (Fabric + Iris). Free. Made by turt1s.
 
-| Folder | What it is | Needs |
-|---|---|---|
-| [shader](shader) | The edited shader | Iris |
-| [mod](mod) | Light and glow settings for each particle, plus XP orb and trim glow | Fabric API and the shader |
-| [resource-packs](resource-packs) | Glowing ores and glowing trim items (optional) | The shader |
+## Why you might want it
+- **Glow that lights things up.** A diamond ore, a gold trim or a flame particle casts real colored light, not just a bright texture.
+- **You choose what glows.** Almost every glow has its own switch and brightness slider, all on one menu page.
+- **Cleaner than the original Photon.** It fixes 12 problems, such as orange hitbox lines, hard-to-read nametags, grainy reflections and held items that flash.
+- **Still Photon.** The sky, clouds, fog and colors are the same as in the original.
+
+**[See the full list of features and fixes](FEATURES.md)**
+
+## Download
+
+| | What it is | Do I need it? | |
+|---|---|---|---|
+| <img src="images/photon-addons.png" width="64" alt=""> | **Shader**<br>The edited Photon shader, with all the glow, light and fixes | **Yes** | **[Download](https://github.com/turt1s/photon-addons/raw/main/downloads/PhotonAddons-Shader-r56.zip)** |
+| <img src="images/photon-addons.png" width="64" alt=""> | **Photon Addons mod**<br>Makes particles glow, with a setting for every single one. Also adds the XP orb fade and trim switches for each armor piece | Recommended | **[Download](https://github.com/turt1s/photon-addons/raw/main/downloads/photonaddons-1.0.1.jar)** |
+| <img src="images/glowing-ores.png" width="64" alt=""> | **Glowing Ores**<br>Resource pack: normal ores, but the ore part glows | Pick one ore pack | **[Download](https://github.com/turt1s/photon-addons/raw/main/downloads/Glowing-Ores.zip)** |
+| <img src="images/glowing-highlighted-ores.png" width="64" alt=""> | **Glowing Highlighted Ores**<br>Resource pack: ores with a glowing outline, easier to spot | Pick one ore pack | **[Download](https://github.com/turt1s/photon-addons/raw/main/downloads/Glowing-Highlighted-Ores.zip)** |
+| <img src="images/glowing-trim-items.png" width="64" alt=""> | **Glowing Trim Items**<br>Resource pack: trims also glow on armor you hold or drop | Optional | **[Download](https://github.com/turt1s/photon-addons/raw/main/downloads/Glowing-Trim-Items.zip)** |
+
+Don't unzip anything. The files are ready to use.
 
 ## Install
-- **Shader:** zip `LICENSE` and `shaders` from the `shader` folder together and put the zip in your `shaderpacks` folder.
-- **Mod:** take the newest `.jar` from [mod/builds](mod/builds) and put it in your `mods` folder.
-- **Resource packs:** zip what is inside the pack's folder and put the zip in your `resourcepacks` folder.
+1. Install [Fabric](https://fabricmc.net/use/installer/) for Minecraft 1.21.11.
+2. Put the 1.21.11 versions of these in your `mods` folder: [Iris](https://modrinth.com/mod/iris), [Sodium](https://modrinth.com/mod/sodium), [Fabric API](https://modrinth.com/mod/fabric-api), [Mod Menu](https://modrinth.com/mod/modmenu) and the **Photon Addons mod**.
+3. Put the **shader** in your `shaderpacks` folder, and any **resource packs** in your `resourcepacks` folder.
+4. Start the game. Turn on the resource packs in Options > Resource Packs, and pick the shader in Options > Video Settings > Shader Packs.
+5. **Turn on the light:** in the shader's settings, open **Glow & Lights** and turn on **Colored Lights**. Without it, things glow but don't light up the blocks around them.
 
-For glowing things to light up blocks, turn on Lighting > Colored Lights in the shader settings.
+Can't find the folders? In the Minecraft Launcher, open Installations and click the folder icon next to your version.
+
+## Good to know
+- **No ore pack?** Ores can still glow. Set Glow & Lights > Ores > Glowing Part to Automatic.
+- **Glowing enchanted items** need the [Enchantment Outlines](https://modrinth.com/resourcepack/glowing-glints) pack by Tixul, which we can't include here.
+- **Particle settings** are in Mod Menu > Photon Addons.
+- **Low FPS?** Turn off Particles Give Light first, then Colored Lights.
+- **Using MasEffects?** It needs [Cloth Config](https://modrinth.com/mod/cloth-config) too, or the game crashes when it starts.
+
+Playing PvP? Our other mod, [PvP Tweaks](https://github.com/turt1s/pvp-tweaks), works with or without this shader.
 
 ## Older versions
-Every version we still have is here, dated to when it was made. Open [HISTORY.md](HISTORY.md) to see what changed and why, and click a version to see its files.
-Some older shader versions worked together with a version of PvP Tweaks, which has its own `pvp-tweaks` repository.
+[Every version we made](HISTORY.md), with its date, what changed and why.
 
 ## Credits
-Photon is made by SixthSurge. Please don't report this edit's bugs to them.
-Other people's work and licenses are listed in [CREDITS.md](CREDITS.md) and [LICENSE.md](LICENSE.md).
-
+This is an unofficial edit of [Photon](https://github.com/sixthsurge/photon) v1.3b by SixthSurge, who did not make or approve it. Please don't report its bugs to them.
+Glowing Highlighted Ores is based on Highlighted Ores by FIRESTAR09_10. See [CREDITS.md](CREDITS.md) and [LICENSE.md](LICENSE.md) for everything else.
