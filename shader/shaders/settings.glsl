@@ -12,7 +12,7 @@
 #if !defined SETTINGS_INCLUDED
 #define SETTINGS_INCLUDED
 
-#define PATCH_BUILD 50 // [50]
+#define PATCH_BUILD 52 // [52]
 
 const int noiseTextureResolution = 512;
 
@@ -663,7 +663,6 @@ const float wetnessHalflife         = 70.0;
   #define TRIM_GLOW
   #define TRIM_GLOW_STRENGTH 1.0 // [0.0 0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9 1.0 1.25 1.5 1.75 2.0 2.5 3.0 4.0 5.0]
   #define TRIM_LIGHTS
-  #define DEBUG_GLOW_LIGHTS 0 // [0 1]
 
 #ifdef TRIM_GLOW
 #endif
