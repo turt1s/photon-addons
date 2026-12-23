@@ -112,7 +112,7 @@ option.WEATHER_WIND_VARIATION_SPEED        = Windiness Variation Speed
 # Lighting settings
 
 option.COLORED_LIGHTS                  = Colored Lights
-option.COLORED_LIGHTS.comment          = Variable-color block lighting using flood fill algorithm. Requires Iris 1.6 or above
+option.COLORED_LIGHTS.comment          = Lights shine in their own color. Glowing ores, trims, particles, XP orbs and dropped items can only light up their surroundings with this on. Requires Iris 1.6 or above
 option.COLORED_LIGHTS_VANILLA_LIGHTMAP_CONTRIBUTION = Vanilla Lightmap Contribution
 option.HANDHELD_LIGHTING               = Handheld Lighting
 option.HANDHELD_LIGHTING.comment       = Handheld items cast light on the world. If coloured lighting is enabled the handheld lighting will be coloured like the lights themselves
@@ -533,11 +533,11 @@ option.SKY_REFLECTIONS.comment         = Makes water and shiny blocks reflect th
 option.SSR_ROUGHNESS_SUPPORT           = Roughness Support
 option.SSR_ROUGHNESS_SUPPORT.comment   = Makes reflections on rough surfaces actually appear rough. Big performance impact
 option.SSR_RAY_COUNT                   = Ray Count
-option.SSR_RAY_COUNT.comment           = Number of rays traced for rough reflections. More rays mean less noise but worse performance
+option.SSR_RAY_COUNT.comment           = Number of rays for rough reflections. Only used with Steady Reflections off. More rays mean less noise but worse performance
 option.SSR_INTERSECTION_STEPS_SMOOTH   = Intersection Steps - Smooth
 option.SSR_INTERSECTION_STEPS_SMOOTH.comment = Adjusts the accuracy of smooth reflections, at the expense of performance
 option.SSR_INTERSECTION_STEPS_ROUGH    = Intersection Steps - Rough
-option.SSR_INTERSECTION_STEPS_ROUGH.comment = Adjusts the accuracy of rough reflections, at the expense of performance
+option.SSR_INTERSECTION_STEPS_ROUGH.comment = Accuracy of rough reflections, at the expense of performance. Only used with Steady Reflections off
 option.SSR_REFINEMENT_STEPS            = Refinement Steps
 option.SSR_REFINEMENT_STEPS.comment    = Adjusts the accuracy of all reflections, at the expense of performance
 option.SSR_ROUGHNESS_THRESHOLD         = Roughness Threshold
@@ -751,176 +751,163 @@ option.BOX_LINE_WIDTH           = Line Width
 
 # [Patch] exact line colours / nametag fix
 option.EXACT_LINE_COLORS = Exact Line Colors
-option.EXACT_LINE_COLORS.comment = Draws hitboxes and other mod/debug lines in their exact colour on top of the image, skipping lighting, bloom and tonemapping. Does not affect the block selection outline.
-option.NAMETAG_FIX = Nametag Fix
-option.NAMETAG_FIX.comment = Stops sky fog and bloom from washing out nametag backgrounds, so names stay readable against the sky.
-option.NAMETAG_BG_MIN_OPACITY = Min. Nametag Background
-option.NAMETAG_BG_MIN_OPACITY.comment = Makes nametag backgrounds at least this opaque. 0 uses Minecraft's Text Background Opacity setting.
+option.EXACT_LINE_COLORS.comment = Hitboxes and other mod or debug lines keep their exact color, so red stays red instead of turning orange. The block selection box is not affected.
+option.NAMETAG_FIX = Readable Nametags
+option.NAMETAG_FIX.comment = Stops the sky from washing out the dark box behind names.
+option.NAMETAG_BG_MIN_OPACITY = Nametag Background
+option.NAMETAG_BG_MIN_OPACITY.comment = Makes the box behind names at least this dark. 0 uses Minecraft's own Text Background Opacity setting.
 
 # [Patch trims]
-screen.trims = Glowing Armor Trims
-screen.trims.comment = Makes only the trim pattern on worn armor glow, not the rest of the armor.
-option.TRIM_GLOW = Glowing Trims
-option.TRIM_GLOW.comment = Armor trims glow and bloom in their own trim colour. The armor itself is unchanged.
-option.TRIM_GLOW_STRENGTH = Trim Glow Brightness
-option.TRIM_GLOW_STRENGTH.comment = How bright armor trims glow and how much light they give: worn, held and dropped. 0 turns both off.
-option.TRIM_LIGHTS = Trims Emit Light
-option.TRIM_LIGHTS.comment = Worn trims light up blocks around the wearer in the trim's colour. Needs Colored Lights (Lighting screen) and Shadows on.
+screen.trims = Armor Trims
+screen.trims.comment = Makes the trim pattern on armor glow, not the rest of the armor.
+option.TRIM_GLOW = Trims Glow
+option.TRIM_GLOW.comment = Armor trims glow in their own color. The armor itself doesn't change. Off also turns off the light they give.
+option.TRIM_GLOW_STRENGTH = Trim Brightness
+option.TRIM_GLOW_STRENGTH.comment = How bright trims glow and how much light they give: worn, held and dropped. 0 turns both off.
+option.TRIM_LIGHTS = Trims Give Light
+option.TRIM_LIGHTS.comment = Trims light up the area around whoever wears them, in the trim's color. Needs Colored Lights (first button in Glow & Lights). Also needs Shadows on.
 
 # [Patch ores] glowing ores
-screen.ores=Glowing Ores
-screen.ores.comment=Ores glow and light up caves. Glow pattern comes from a labPBR resource pack (e.g. Glowing Ores) or from the ore colours.
-option.ORE_GLOW=Ore Glow
-option.ORE_GLOW.comment=Make the ore pixels of ore blocks glow.
-option.ORE_GLOW_SOURCE=Glow Pattern
-option.ORE_GLOW_SOURCE.comment=Resource Pack: only pixels marked emissive in the pack's _s textures glow (Specular Mapping does not need to be on). Auto: coloured ore pixels glow, no pack needed.
+screen.ores= Ores
+screen.ores.comment= Ores glow and light up caves.
+option.ORE_GLOW= Ores Glow
+option.ORE_GLOW.comment= The ore part of ore blocks glows, not the stone.
+option.ORE_GLOW_SOURCE= Glowing Part
+option.ORE_GLOW_SOURCE.comment= Resource Pack: the pixels your ore pack marks as glowing (Glowing Ores packs). Automatic: the colored ore pixels, no pack needed.
 value.ORE_GLOW_SOURCE.0=Resource Pack
-value.ORE_GLOW_SOURCE.1=Auto
-option.ORE_GLOW_STRENGTH=Ore Glow Strength
-option.ORE_LIGHTS=Ores Emit Light
-option.ORE_LIGHTS.comment=Ores light up their surroundings in their own colour. Needs Lighting > Colored Lights on.
-option.ORE_LIGHT_STRENGTH=Ore Light Strength
+value.ORE_GLOW_SOURCE.1= Automatic
+option.ORE_GLOW_STRENGTH= Glow Brightness
+option.ORE_LIGHTS= Ores Give Light
+option.ORE_LIGHTS.comment= Ores light up the area around them in their color. Needs Colored Lights (first button in Glow & Lights).
+option.ORE_LIGHT_STRENGTH= Light Brightness
 
 # [Patch enchant]
-screen.enchant_glow = Enchantment Glow
-screen.enchant_glow.comment = Brightness of the Enchantment Outlines glow on held and dropped items.
+screen.enchant_glow = Enchanted Items
+screen.enchant_glow.comment = Glow and light of enchanted items, in your hand and on the ground.
 option.ENCHANT_GLOW = Enchant Glow
 option.ENCHANT_GLOW.comment = Enchantment Outlines glows emit light and bloom in their own colour. Off = Photon's normal look.
-option.ENCHANT_GLOW_STRENGTH = Enchant Glow Brightness
-option.ENCHANT_GLOW_STRENGTH.comment = 0 hides the glow, below 1 fades it, 1 is a normal glow, above 1 is brighter with more bloom.
+option.ENCHANT_GLOW_STRENGTH = Glow Brightness
+option.ENCHANT_GLOW_STRENGTH.comment = How bright the glowing outline on enchanted items is. 0 hides it, 1 is normal.
 
 # [Patch refl]
-option.STABLE_REFLECTIONS = Stable Reflections
-option.STABLE_REFLECTIONS.comment = Replaces the grainy, shimmering rough reflections with one steady reflection that is blurred by surface roughness. Turn off for Photon's original noisy rough reflections.
-option.ENCHANT_LIGHTS = Held Glow Emits Light
-option.ENCHANT_LIGHTS.comment = An enchanted item in your hand lights up the area around you in its glow colour (first person, your own hands).
-option.ENCHANT_LIGHT_STRENGTH = Held Glow Light Strength
-option.ENCHANT_LIGHT_STRENGTH.comment = How bright and far the light from a held enchanted item reaches.
+option.STABLE_REFLECTIONS = Steady Reflections
+option.STABLE_REFLECTIONS.comment = One calm reflection, blurred on rough surfaces, instead of Photon's grainy and shimmering ones.
+option.ENCHANT_LIGHTS = Held Items Give Light
+option.ENCHANT_LIGHTS.comment = The glowing item in your hand lights up the area around you in its color. Also needs Light From Yourself to include your held item.
+option.ENCHANT_LIGHT_STRENGTH = Held Light Brightness
+option.ENCHANT_LIGHT_STRENGTH.comment = How bright and how far the light from your held item reaches.
 option.SELF_LIGHTS = Light From Yourself
-option.SELF_LIGHTS.comment = Stop yourself lighting up the area around you. Held Item Off: no light from what you hold (enchant glow and torches). Armor Off: no light from the trims on your own armor. Your items and trims still look glowing; other players are unaffected.
-value.SELF_LIGHTS.0 = On
-value.SELF_LIGHTS.1 = Held Item Off
-value.SELF_LIGHTS.2 = Armor Off
-value.SELF_LIGHTS.3 = Both Off
-option.DROPPED_GLOW_STRENGTH = Dropped Glow Brightness
-option.DROPPED_GLOW_STRENGTH.comment = Glow on enchanted items that aren't in your hands (dropped, in item frames, held by others), relative to Enchant Glow Brightness.
-option.DROPPED_GLOW_LIGHTS = Dropped Glow Emits Light
-option.DROPPED_GLOW_LIGHTS.comment = Items lying on the ground give off light: enchanted items and light items (torches, glowstone, lanterns...) a dim light in their colour, trimmed armor its full trim light. Needs Lighting > Colored Lights on.
-option.DROPPED_GLOW_LIGHT_STRENGTH = Dropped Glow Light Strength
+option.SELF_LIGHTS.comment = Which of your own things light up the area around you. Held Item: enchant glow, held trims and torches. Armor: the trims you wear. They still look glowing either way, and other players are not affected.
+value.SELF_LIGHTS.0 = Item + Armor
+value.SELF_LIGHTS.1 = Armor Only
+value.SELF_LIGHTS.2 = Held Item Only
+value.SELF_LIGHTS.3 = Off
+option.DROPPED_GLOW_STRENGTH = Dropped Item Glow
+option.DROPPED_GLOW_STRENGTH.comment = Glow on enchanted items that aren't in your hands (on the ground, in item frames, held by others), compared to Glow Brightness.
+option.DROPPED_GLOW_LIGHTS = Dropped Items Give Light
+option.DROPPED_GLOW_LIGHTS.comment = Items on the ground light up the area: enchanted items, trimmed armor and light items such as torches. Needs Colored Lights (first button in Glow & Lights).
+option.DROPPED_GLOW_LIGHT_STRENGTH = Dropped Light Brightness
 
 
 # [Patch refl voxel]
-option.VOXEL_REFLECTIONS = Voxel Reflections
-option.VOXEL_REFLECTIONS.comment = Off by default. Where normal reflections have nothing on screen to show, traces the reflection through the block grid used by Colored Lights, so blocks and lights that are off screen still appear (blocky, averaged colours, no mobs or players). Needs Colored Lights. Costs some FPS.
-option.VOXEL_REFLECTION_STEPS = Voxel Reflection Quality
-option.VOXEL_REFLECTION_STEPS.comment = How many blocks a voxel reflection ray can travel. Higher reaches further but costs more FPS.
-option.VOXEL_REFLECTION_BRIGHTNESS = Voxel Reflection Brightness
-option.VOXEL_REFLECTION_BRIGHTNESS.comment = Brightness of voxel-traced reflections, to match them to normal reflections.
+option.VOXEL_REFLECTIONS = Off-Screen Reflections
+option.VOXEL_REFLECTIONS.comment = Off by default. Also reflects blocks and lights that are not on your screen, in a blocky look, without mobs or players. Costs some FPS. Needs Colored Lights (first button in Glow & Lights).
+option.VOXEL_REFLECTION_STEPS = Off-Screen Distance
+option.VOXEL_REFLECTION_STEPS.comment = How many blocks away off-screen things can be reflected. Higher costs more FPS.
+option.VOXEL_REFLECTION_BRIGHTNESS = Off-Screen Brightness
+option.VOXEL_REFLECTION_BRIGHTNESS.comment = Brightness of off-screen reflections, to match the normal ones.
 
 # [Patch refl steps]
-option.STABLE_REFLECTION_STEPS = Stable Reflection Quality
-option.STABLE_REFLECTION_STEPS.comment = Steps per reflection ray with Stable Reflections on. Low values show stacked copies of objects in reflections. Higher is cleaner but costs some FPS.
+option.STABLE_REFLECTION_STEPS = Steady Quality
+option.STABLE_REFLECTION_STEPS.comment = Quality of Steady Reflections. Low values show repeated copies of objects, high values cost some FPS.
 
 # [Patch r16]
-option.PATCH_BUILD = Patched Build
-option.PATCH_BUILD.comment = Which patched build is loaded. Nothing to change here.
-value.PATCH_BUILD.24 = r24
-value.PATCH_BUILD.25 = r25
-value.PATCH_BUILD.26 = r26
-value.PATCH_BUILD.27 = r27
-value.PATCH_BUILD.28 = r28
-value.PATCH_BUILD.29 = r29
-value.PATCH_BUILD.30 = r30
-value.PATCH_BUILD.31 = r31
-value.PATCH_BUILD.32 = r32
-value.PATCH_BUILD.33 = r33
-value.PATCH_BUILD.34 = r34
-value.PATCH_BUILD.35 = r35
-value.PATCH_BUILD.36 = r36
-value.PATCH_BUILD.37 = r37
-value.PATCH_BUILD.38 = r38
-value.PATCH_BUILD.39 = r39
-value.PATCH_BUILD.40 = r40
-value.PATCH_BUILD.41 = r41
-value.PATCH_BUILD.42 = r42
-value.PATCH_BUILD.43 = r43
-value.PATCH_BUILD.44 = r44
-value.PATCH_BUILD.45 = r45
-value.PATCH_BUILD.46 = r46
-value.PATCH_BUILD.47 = r47
-value.PATCH_BUILD.48 = r48
-value.PATCH_BUILD.49 = r49
-value.PATCH_BUILD.50 = r50d
+option.PATCH_BUILD = Version
+option.PATCH_BUILD.comment = Which build of this edited Photon is loaded. Nothing to change here.
 
-# [Patch r22]
-option.DEBUG_GLOW_LIGHTS = Glow Light Debug
-option.DEBUG_GLOW_LIGHTS.comment = Colours held/dropped item light by where it comes from. Red: trim light. Green: enchant glow light. Blue: light-emitting item. Magenta: normal handheld light.
-value.DEBUG_GLOW_LIGHTS.0 = Off
-value.DEBUG_GLOW_LIGHTS.1 = On
 
 # [Patch r25 particles]
-screen.particle_glow = Glowing Particles
-screen.particle_glow.comment = Particles glow in the dark. Needs the Glowing Particles resource pack, which picks the particles (crits, sweeps, flames, potion swirls, MasEffects and more; not smoke, bubbles, leaves or block bits).
-option.PARTICLE_GLOW = Glowing Particles
-option.PARTICLE_GLOW.comment = Particles tagged by the Glowing Particles resource pack glow in the dark, with bloom.
-option.PARTICLE_GLOW_STRENGTH = Particle Glow Brightness
+screen.particle_glow = Particles
+screen.particle_glow.comment = Glow and light for all particles at once. To change single particles, use Mod Menu > Photon Addons.
+option.PARTICLE_GLOW = Particles Glow
+option.PARTICLE_GLOW.comment = Particles such as crits, flames and potion swirls glow in the dark. Needs the Photon Addons mod.
+option.PARTICLE_GLOW_STRENGTH = Glow Brightness
 option.PARTICLE_GLOW_STRENGTH.comment = How bright glowing particles are.
-option.PARTICLE_LIGHTS = Particles Emit Light
-option.PARTICLE_LIGHTS.comment = Glowing particles also light up the blocks around them in their colour. Off = glow only. Needs Lighting > Colored Lights. Costs a little FPS when lots of particles are on screen.
-option.PARTICLE_LIGHT_STRENGTH = Particle Light Strength
-option.PARTICLE_LIGHT_STRENGTH.comment = How much light each glowing particle gives.
+option.PARTICLE_LIGHTS = Particles Give Light
+option.PARTICLE_LIGHTS.comment = Glowing particles light up the blocks around them in their color. Costs a little FPS when there are lots of particles. Needs Colored Lights (first button in Glow & Lights).
+option.PARTICLE_LIGHT_STRENGTH = Light Brightness
+option.PARTICLE_LIGHT_STRENGTH.comment = How much light particles and XP orbs give. Single particles can be changed in Mod Menu > Photon Addons.
 
 # [Patch r26]
-option.XP_GLOW = Glowing XP Orbs
-option.XP_GLOW.comment = Experience orbs glow in the dark. With Particles Emit Light on they also light up the area around them.
-option.XP_GLOW_STRENGTH = XP Glow Brightness
-option.GLINT_GLOW = Glowing Enchant Glint
-option.GLINT_GLOW.comment = The purple enchantment shimmer glows (shows in the dark, with bloom) on top of the normal glint.
-option.GLINT_GLOW_STRENGTH = Glint Glow Strength
-option.GLINT_GLOW_STRENGTH.comment = How strongly the enchantment shimmer glows. Works together with Misc > Enchantment Glint Brightness.
+option.XP_GLOW = XP Orbs Glow
+option.XP_GLOW.comment = Experience orbs glow in the dark.
+option.XP_GLOW_STRENGTH = Glow Brightness
+option.GLINT_GLOW = Shimmer Glows
+option.GLINT_GLOW.comment = The moving purple enchantment shimmer glows in the dark.
+option.GLINT_GLOW_STRENGTH = Shimmer Glow Brightness
+option.GLINT_GLOW_STRENGTH.comment = How strongly the enchantment shimmer glows. Works together with Enchantment Glint Brightness.
 
 # [Patch r27]
-option.XP_COLOR_CYCLE = XP Colour Cycle
-option.XP_COLOR_CYCLE.comment = Seconds for XP orbs to go green -> yellow -> green. 0 = vanilla's fast flashing colours.
+option.XP_COLOR_CYCLE = Color Change Time
+option.XP_COLOR_CYCLE.comment = Seconds for an XP orb to go from green to yellow and back. Vanilla = Minecraft's fast flashing.
 value.XP_COLOR_CYCLE.0.0 = Vanilla
 
 # [Patch r28]
-option.XP_LIGHTS = XP Orbs Emit Light
-option.XP_LIGHTS.comment = XP orbs light up the area around them in their colour. Needs Lighting > Colored Lights.
+option.XP_LIGHTS = XP Orbs Give Light
+option.XP_LIGHTS.comment = XP orbs light up the area around them in their color. How much is set by Particles > Light Brightness. Needs Colored Lights (first button in Glow & Lights).
 
-screen.extra_glow = More Glowing Things
-screen.extra_glow.comment = Respawn anchors, ender chests, conduits, vaults, firefly bushes, dragon eggs, amethyst, chorus flowers, resin, glowing items (blaze rods, glowstone dust, glow ink...) and projectiles (fireballs, skulls, pearls, XP bottles...).
+screen.extra_glow = Other Blocks & Items
+screen.extra_glow.comment = Respawn anchors, ender chests, conduits, vaults, firefly bushes, dragon eggs, chorus flowers, resin, glowing items (blaze rods, glowstone dust, glow ink...) and projectiles (fireballs, skulls, pearls, XP bottles...).
 option.EXTRA_GLOW = Glow
-option.EXTRA_GLOW.comment = These blocks, items and projectiles glow in the dark.
+option.EXTRA_GLOW.comment = Special blocks, items and projectiles glow in the dark. Hold your mouse on Other Blocks & Items for the list.
 option.EXTRA_GLOW_STRENGTH = Glow Brightness
 option.EXTRA_GLOW_STRENGTH.comment = How bright they glow.
-option.EXTRA_LIGHTS = Emit Light
-option.EXTRA_LIGHTS.comment = The ones that give off light in vanilla (and glowing items in your hand or on the ground) light up the area. Needs Lighting > Colored Lights. Glow-only things (amethyst, pearls, keys...) never emit light.
-option.EXTRA_LIGHT_STRENGTH = Light Strength
-option.EXTRA_LIGHT_STRENGTH.comment = How strong that light is.
-option.TRIM_HELMET = Helmet Trim
-option.TRIM_HELMET.comment = Trim on worn helmets. Needs PvP Tweaks 1.0.7+ (otherwise every piece follows the main trim toggles).
-option.TRIM_CHESTPLATE = Chestplate Trim
-option.TRIM_CHESTPLATE.comment = Trim on worn chestplates. Needs PvP Tweaks 1.0.7+.
-option.TRIM_LEGGINGS = Leggings Trim
-option.TRIM_LEGGINGS.comment = Trim on worn leggings. Needs PvP Tweaks 1.0.7+.
-option.TRIM_BOOTS = Boots Trim
-option.TRIM_BOOTS.comment = Trim on worn boots. Needs PvP Tweaks 1.0.7+.
+option.EXTRA_LIGHTS = Give Light
+option.EXTRA_LIGHTS.comment = Those that would give light also light up the area around them. Glow-only things (pearls, keys...) never do. Needs Colored Lights (first button in Glow & Lights).
+option.EXTRA_LIGHT_STRENGTH = Light Brightness
+option.EXTRA_LIGHT_STRENGTH.comment = How much light they give.
+option.TRIM_HELMET = Helmet
+option.TRIM_HELMET.comment = Trims on worn helmets. Needs the Photon Addons mod; without it every piece follows the settings above.
+option.TRIM_CHESTPLATE = Chestplate
+option.TRIM_CHESTPLATE.comment = Trims on worn chestplates. Needs the Photon Addons mod; without it every piece follows the settings above.
+option.TRIM_LEGGINGS = Leggings
+option.TRIM_LEGGINGS.comment = Trims on worn leggings. Needs the Photon Addons mod; without it every piece follows the settings above.
+option.TRIM_BOOTS = Boots
+option.TRIM_BOOTS.comment = Trims on worn boots. Needs the Photon Addons mod; without it every piece follows the settings above.
 value.TRIM_HELMET.0 = Off
-value.TRIM_HELMET.1 = Glow
+value.TRIM_HELMET.1 = Glow Only
 value.TRIM_HELMET.2 = Glow + Light
 value.TRIM_CHESTPLATE.0 = Off
-value.TRIM_CHESTPLATE.1 = Glow
+value.TRIM_CHESTPLATE.1 = Glow Only
 value.TRIM_CHESTPLATE.2 = Glow + Light
 value.TRIM_LEGGINGS.0 = Off
-value.TRIM_LEGGINGS.1 = Glow
+value.TRIM_LEGGINGS.1 = Glow Only
 value.TRIM_LEGGINGS.2 = Glow + Light
 value.TRIM_BOOTS.0 = Off
-value.TRIM_BOOTS.1 = Glow
+value.TRIM_BOOTS.1 = Glow Only
 value.TRIM_BOOTS.2 = Glow + Light
 
-option.WATER_REFLECTION_STEPS = Water Reflection Quality
-option.WATER_REFLECTION_STEPS.comment = Ray steps for reflections on water. Water covers most of the screen, so this costs a lot of FPS when high; waves hide the difference. Photon's own default is 16.
+option.WATER_REFLECTION_STEPS = Water Quality
+option.WATER_REFLECTION_STEPS.comment = Quality of reflections on water. High values cost a lot of FPS near big water and are hard to notice. Photon's own value is 16.
 
-option.SHINY_ONLY_HIGHLIGHTS = Sun/Moon Glare Only On Shiny Things
-option.SHINY_ONLY_HIGHLIGHTS.comment = The sun and moon only make a bright glare on water, wet surfaces, metals and genuinely smooth materials, not on stone, wood, items or skin.
+option.SHINY_ONLY_HIGHLIGHTS = Glare On Shiny Only
+option.SHINY_ONLY_HIGHLIGHTS.comment = The sun and moon only make a bright glare on water, wet surfaces, metal and smooth materials, not on stone, wood, items or skin.
+
+# [Patch r51]
+screen.glow = §eGlow & Lights
+screen.glow.comment = Everything that glows or lights up its surroundings: enchanted items, armor trims, particles, XP orbs, ores and more.
+screen.xp_glow = XP Orbs
+screen.xp_glow.comment = Glow, light and color of experience orbs.
+screen.overlays = Hitbox Lines & Nametags
+screen.overlays.comment = Keeps hitbox colors exact and names readable.
+screen.reflections_advanced = Advanced Reflections
+screen.reflections_advanced.comment = Fine tuning. The defaults are fine for almost everyone.
+value.PATCH_BUILD.51 = r51
+value.PATCH_BUILD.52 = r52
+value.PATCH_BUILD.53 = r53
+value.PATCH_BUILD.54 = r54
+option.DROPPED_GLOW_LIGHT_STRENGTH.comment = How strong the light from items on the ground is.
+option.ENCHANTMENT_GLINT_BRIGHTNESS.comment = How visible Minecraft's own enchantment shimmer is, glowing or not. 0 hides it.
+option.XP_GLOW_STRENGTH.comment = How bright XP orbs glow.
+option.ORE_GLOW_STRENGTH.comment = How bright ores glow.
+option.ORE_LIGHT_STRENGTH.comment = How much light ores give.
