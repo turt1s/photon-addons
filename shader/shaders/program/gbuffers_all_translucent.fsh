@@ -375,6 +375,9 @@ vec4 draw_nether_portal(vec3 direction_world, float layer_dist) {
 }
 #endif
 
+#ifdef PROGRAM_GBUFFERS_HAND_WATER
+layout(r8) writeonly uniform image2D hand_mask_img; // [Patch r52]
+#endif
 void main() {
     vec2 coord = gl_FragCoord.xy * view_pixel_size * rcp(taau_render_scale);
 
@@ -582,7 +585,7 @@ void main() {
             if (fragment_color.a < 0.01) { discard; return; }
 #endif
 #if defined ENCHANT_LIGHTS_ACTIVE && defined PROGRAM_GBUFFERS_HAND_WATER
-            store_enchant_glow(texture(gtexture, uv, lod_bias).rgb, gl_FragCoord.x * view_pixel_size.x);
+            store_enchant_glow(DEBUG_GLOW(texture(gtexture, uv, lod_bias).rgb, vec3(0.0, 1.0, 0.0)), gl_FragCoord.x * view_pixel_size.x);
 #endif
 #ifdef ENCHANT_GLOW
             fragment_color.a *= clamp01(ENCHANT_GLOW_STRENGTH);
@@ -597,7 +600,7 @@ void main() {
             // [Patch trim item colour] the trim pixel's own colour, not the mip blend
             fragment_color.rgb = textureLod(gtexture, uv, 0.0).rgb * tint.rgb;
 #if defined ENCHANT_LIGHTS_ACTIVE && defined PROGRAM_GBUFFERS_HAND_WATER && defined TRIM_LIGHTS
-            if (TRIM_GLOW_STRENGTH > 0.005) store_enchant_glow(trim_canonical_srgb(textureLod(gtexture, uv, 0.0).rgb), gl_FragCoord.x * view_pixel_size.x);
+            if (TRIM_GLOW_STRENGTH > 0.005) store_enchant_glow(DEBUG_GLOW(trim_canonical_srgb(textureLod(gtexture, uv, 0.0).rgb), vec3(1.0, 0.0, 0.0)), gl_FragCoord.x * view_pixel_size.x);
 #endif
         }
 #endif
@@ -819,6 +822,10 @@ void main() {
 
     fragment_color.rgb =
         purkinje_shift(fragment_color.rgb, adjusted_light_levels);
+
+#ifdef PROGRAM_GBUFFERS_HAND_WATER
+    imageStore(hand_mask_img, ivec2(gl_FragCoord.xy), vec4(0.9)); // [Patch r52] held translucent pixel
+#endif
 
     // Refraction data
 

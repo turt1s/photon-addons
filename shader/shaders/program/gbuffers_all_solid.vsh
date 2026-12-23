@@ -194,7 +194,8 @@ void main() {
             for (int x = 0; x < 4; ++x) {
                 vec2 f = (vec2(x, y) + 0.5) / 4.0 * 2.0 - 1.0;
                 float a = textureLod(gtexture, mc_midTexCoord + f * half_size, 0.0).a * 255.0;
-                if (abs(a - 200.0) < 0.5 || abs(a - 201.0) < 0.5) { has_glow = true; break; }
+                // [Patch r52] trim texels only (enchant outline quads must keep their real depth)
+                if (abs(a - 201.0) < 0.5 || (abs(a - 200.0) < 0.5 && currentRenderedItemId == 10199)) { has_glow = true; break; }
             }
         }
         if (has_glow) clip_pos.z -= 2e-5 * clip_pos.w;

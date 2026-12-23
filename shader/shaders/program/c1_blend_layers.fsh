@@ -224,6 +224,7 @@ void main() {
 
     vec4 refraction_data = texelFetch(colortex3, texel, 0);
     vec4 translucent_color = texelFetch(colortex13, texel, 0);
+    if (texelFetch(hand_mask_sampler, texel, 0).r > 0.95) translucent_color = vec4(0.0); // [Patch r52] solid held item in front
 
 #if defined VL || defined LPV_VL
     vec3 fog_transmittance = smooth_filter(colortex6, uv).rgb;

@@ -121,6 +121,8 @@ uniform float wetness;
 
 uniform int frameCounter;
 uniform sampler2D hand_mask_sampler; // [Patch r45]
+uniform sampler2D item_mask_sampler; // [Patch r52]
+uniform sampler2D glint_hand_sampler; // [Patch r52]
 uniform float frameTimeCounter;
 
 uniform int isEyeInWater;
@@ -223,8 +225,9 @@ void main() {
 
     bool is_hand;
     fix_hand_depth(depth_mc, is_hand);
-    float hand_mask_value = texelFetch(hand_mask_sampler, texel, 0).r; // [Patch r45/r46] 1 = held, 0.5 = other item
+    float hand_mask_value = max(texelFetch(hand_mask_sampler, texel, 0).r, 0.5 * texelFetch(item_mask_sampler, texel, 0).r); // [Patch r52] // [Patch r45/r46] 1 = held, 0.5 = other item
     is_hand = is_hand || hand_mask_value > 0.75;
+    if (texelFetch(hand_mask_sampler, texel, 0).r > 0.95 && texelFetch(glint_hand_sampler, texel, 0).r < 0.5 && overlays.a < 0.5 / 255.0) overlays = vec4(0.0); // [Patch r52] glint from behind a held item
 
     vec3 position_view = screen_to_view_space(
         combined_projection_matrix_inverse,

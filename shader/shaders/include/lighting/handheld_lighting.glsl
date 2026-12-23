@@ -58,6 +58,9 @@ vec3 get_handheld_lighting(vec3 scene_pos, float ao) {
         max(get_handheld_light_color(heldItemId, heldBlockLightValue),
             get_handheld_light_color(heldItemId2, heldBlockLightValue2));
 
+#if DEBUG_GLOW_LIGHTS == 1
+    light_color = vec3(max_of(light_color)) * vec3(1.0, 0.0, 1.0); // [Patch r22] magenta
+#endif
     float falloff = get_handheld_light_falloff(scene_pos, ao);
 
     return light_color * falloff;

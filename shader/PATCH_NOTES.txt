@@ -1,8 +1,3 @@
-Where the settings are (since r51): Options > Glow & Lights has every glow and light
-setting (enchanted items, armor trims, particles, XP orbs, ores, other blocks and items).
-Reflections are under Materials > Reflections. Hitbox lines and nametags are under Misc.
-The notes below use the menu names from the time of each build.
-
 Photon v1.3 (v1.3-maintenance branch, commit 90451cc) with two patches.
 
 1. Exact line colours (Options > Misc > Box > Exact Line Colors, on by default)
@@ -356,4 +351,4 @@ r49: edge highlight ignores item pixels as neighbours (outline around items).
 r50: per-particle light brightness and glow from the PvP Tweaks 1.1.0 particle menu.
 
 
-r51: settings screens reorganised and reworded (see the top); Glow Light Debug removed. No visual change.
+r50b: enchanted items no longer turn flat bright when facing the camera (outline quads keep their depth); glows behind a held block no longer show through it.

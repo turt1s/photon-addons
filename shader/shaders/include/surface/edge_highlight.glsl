@@ -29,7 +29,7 @@ float edge_highlight_check(
     float sample_depth = texelFetch(combined_depth_tex, texel, 0).x;
     float sample_data = texelFetch(colortex1, texel, 0).z;
     // [Patch r49] items (held, dropped, held by others) never count as a neighbour edge
-    if (texelFetch(hand_mask_sampler, texel, 0).r > 0.25) return 0.0;
+    if (max(texelFetch(hand_mask_sampler, texel, 0).r, texelFetch(item_mask_sampler, texel, 0).r) > 0.25) return 0.0; // [Patch r52]
 
     // Test for depth discontinuity
     sample_depth = linearize_depth_fast(sample_depth);

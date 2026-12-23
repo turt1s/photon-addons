@@ -90,6 +90,9 @@ uniform float far;
 uniform int frameCounter;
 #if defined PROGRAM_GBUFFERS_HAND || defined PROGRAM_GBUFFERS_ENTITIES
 layout(r8) writeonly uniform image2D hand_mask_img; // [Patch r45/r46]
+#ifdef PROGRAM_GBUFFERS_ENTITIES
+layout(r8) writeonly uniform image2D item_mask_img; // [Patch r52]
+#endif
 #endif
 uniform float frameTimeCounter;
 
@@ -450,10 +453,10 @@ void main() {
         new_material_mask = MATERIAL_ENCHANT_GLOW + 1u;
 #endif
 #if defined ENCHANT_LIGHTS_ACTIVE && defined PROGRAM_GBUFFERS_HAND
-        store_enchant_glow(read_tex(gtexture).rgb, gl_FragCoord.x * view_pixel_size.x);
+        store_enchant_glow(DEBUG_GLOW(read_tex(gtexture).rgb, vec3(0.0, 1.0, 0.0)), gl_FragCoord.x * view_pixel_size.x);
 #endif
 #if defined ENCHANT_LIGHTS_ACTIVE && defined PROGRAM_GBUFFERS_ENTITIES
-        store_enchant_glow_third_person(textureLod(gtexture, uv, 0.0).rgb, scene_pos); // [Patch r20]
+        store_enchant_glow_third_person(DEBUG_GLOW(textureLod(gtexture, uv, 0.0).rgb, vec3(0.0, 1.0, 0.0)), scene_pos); // [Patch r20]
 #endif
     }
 #ifdef TRIM_GLOW
@@ -463,10 +466,10 @@ void main() {
         // [Patch trim item colour] the trim pixel's own colour, not the mip blend
         base_color.rgb = textureLod(gtexture, uv, 0.0).rgb * tint.rgb;
 #if defined ENCHANT_LIGHTS_ACTIVE && defined PROGRAM_GBUFFERS_HAND && defined TRIM_LIGHTS
-        if (TRIM_GLOW_STRENGTH > 0.005) store_enchant_glow(trim_canonical_srgb(textureLod(gtexture, uv, 0.0).rgb), gl_FragCoord.x * view_pixel_size.x);
+        if (TRIM_GLOW_STRENGTH > 0.005) store_enchant_glow(DEBUG_GLOW(trim_canonical_srgb(textureLod(gtexture, uv, 0.0).rgb), vec3(1.0, 0.0, 0.0)), gl_FragCoord.x * view_pixel_size.x);
 #endif
 #if defined ENCHANT_LIGHTS_ACTIVE && defined PROGRAM_GBUFFERS_ENTITIES && defined TRIM_LIGHTS
-        if (TRIM_GLOW_STRENGTH > 0.005) store_enchant_glow_third_person(trim_canonical_srgb(textureLod(gtexture, uv, 0.0).rgb), scene_pos); // [Patch r20]
+        if (TRIM_GLOW_STRENGTH > 0.005) store_enchant_glow_third_person(DEBUG_GLOW(trim_canonical_srgb(textureLod(gtexture, uv, 0.0).rgb), vec3(1.0, 0.0, 0.0)), scene_pos); // [Patch r20]
 #endif
     }
 #endif
@@ -618,7 +621,7 @@ void main() {
 #ifdef PROGRAM_GBUFFERS_ENTITIES
     // [Patch r46] other item models (dropped, held by others, in frames): no edge highlight
     if (entityId == 10100 || (currentRenderedItemId > 0 && currentRenderedItemId != 10199 && !(10120 <= currentRenderedItemId && currentRenderedItemId <= 10130)))
-        imageStore(hand_mask_img, ivec2(gl_FragCoord.xy), vec4(0.5));
+        imageStore(item_mask_img, ivec2(gl_FragCoord.xy), vec4(1.0)); // [Patch r52] own image
 #endif
     gbuffer_data_0.x = pack_unorm_2x8(base_color.rg);
     gbuffer_data_0.y = pack_unorm_2x8(
