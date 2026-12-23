@@ -453,10 +453,10 @@ void main() {
         new_material_mask = MATERIAL_ENCHANT_GLOW + 1u;
 #endif
 #if defined ENCHANT_LIGHTS_ACTIVE && defined PROGRAM_GBUFFERS_HAND
-        store_enchant_glow(read_tex(gtexture).rgb, gl_FragCoord.x * view_pixel_size.x);
+        store_enchant_glow(DEBUG_GLOW(read_tex(gtexture).rgb, vec3(0.0, 1.0, 0.0)), gl_FragCoord.x * view_pixel_size.x);
 #endif
 #if defined ENCHANT_LIGHTS_ACTIVE && defined PROGRAM_GBUFFERS_ENTITIES
-        store_enchant_glow_third_person(textureLod(gtexture, uv, 0.0).rgb, scene_pos); // [Patch r20]
+        store_enchant_glow_third_person(DEBUG_GLOW(textureLod(gtexture, uv, 0.0).rgb, vec3(0.0, 1.0, 0.0)), scene_pos); // [Patch r20]
 #endif
     }
 #ifdef TRIM_GLOW
@@ -466,10 +466,10 @@ void main() {
         // [Patch trim item colour] the trim pixel's own colour, not the mip blend
         base_color.rgb = textureLod(gtexture, uv, 0.0).rgb * tint.rgb;
 #if defined ENCHANT_LIGHTS_ACTIVE && defined PROGRAM_GBUFFERS_HAND && defined TRIM_LIGHTS
-        if (TRIM_GLOW_STRENGTH > 0.005) store_enchant_glow(trim_canonical_srgb(textureLod(gtexture, uv, 0.0).rgb), gl_FragCoord.x * view_pixel_size.x);
+        if (TRIM_GLOW_STRENGTH > 0.005) store_enchant_glow(DEBUG_GLOW(trim_canonical_srgb(textureLod(gtexture, uv, 0.0).rgb), vec3(1.0, 0.0, 0.0)), gl_FragCoord.x * view_pixel_size.x);
 #endif
 #if defined ENCHANT_LIGHTS_ACTIVE && defined PROGRAM_GBUFFERS_ENTITIES && defined TRIM_LIGHTS
-        if (TRIM_GLOW_STRENGTH > 0.005) store_enchant_glow_third_person(trim_canonical_srgb(textureLod(gtexture, uv, 0.0).rgb), scene_pos); // [Patch r20]
+        if (TRIM_GLOW_STRENGTH > 0.005) store_enchant_glow_third_person(DEBUG_GLOW(trim_canonical_srgb(textureLod(gtexture, uv, 0.0).rgb), vec3(1.0, 0.0, 0.0)), scene_pos); // [Patch r20]
 #endif
     }
 #endif
@@ -595,12 +595,26 @@ void main() {
 #endif
     if (81u <= ore_material_mask && ore_material_mask < 92u) {
         bool ore_glows = false;
+        // [Patch r54] test the full-detail texel at the un-jittered pixel centre, so speck
+        // edges don't switch on and off with the TAA jitter / mip level
+#if defined PROGRAM_GBUFFERS_TERRAIN && defined POM
+        vec2 ore_uv0 = parallax_uv;
+#else
+        vec2 ore_uv0 = uv;
+#endif
+#ifdef TAAU
+        vec2 ore_px = 0.5 * taa_offset * view_res;
+#else
+        vec2 ore_px = 0.33 * taa_offset * view_res;
+#endif
+        ore_uv0 -= dFdx(ore_uv0) * ore_px.x + dFdy(ore_uv0) * ore_px.y;
+#define ore_tex(x) textureLod(x, ore_uv0, 0.0)
 #if defined ORE_GLOW && ORE_GLOW_SOURCE == 0 && (defined PROGRAM_GBUFFERS_TERRAIN || defined SPECULAR_MAPPING) // [Patch r53]
         // labPBR: specular alpha 1-254 = emissive
-        float ore_emission = read_tex(specular).a;
+        float ore_emission = ore_tex(specular).a; // [Patch r54]
         ore_glows = ore_emission > 0.5 / 255.0 && ore_emission < 254.5 / 255.0;
 #elif defined ORE_GLOW
-        vec3 ore_color = read_tex(gtexture).rgb;
+        vec3 ore_color = ore_tex(gtexture).rgb; // [Patch r54]
         float ore_chroma = max_of(ore_color) - min_of(ore_color);
         float ore_luma = dot(ore_color, vec3(0.299, 0.587, 0.114));
         if (ore_material_mask == 81u) ore_glows = ore_luma < 0.22;      // coal: dark specks
