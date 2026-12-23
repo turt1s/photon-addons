@@ -240,7 +240,7 @@ public class ParticleScreen extends Screen {
             rows.add(new LinkRow("Photon Shaders", "By SixthSurge. The shader this mod is for.", "https://github.com/sixthsurge/photon"));
             rows.add(new HeaderRow("Supported Mods (Not Included)"));
             rows.add(new LinkRow("MasEffects", "By MasUN0. MIT license.", MASEFFECTS_PAGE));
-            rows.add(new LinkRow("Particle Effects", "By LopyMine and KlashRaick. CC BY-ND 4.0.", "https://modrinth.com/mod/particle_effects"));
+            rows.add(new LinkRow("Particle Effects", "By LopyMine and KlashRaick. CC BY-ND 4.0.", "https://modrinth.com/mod/particle-effects"));
             rows.add(new LinkRow("Iris", "By coderbot, IMS212 and others. LGPL-3.0. Runs the shader.", "https://github.com/IrisShaders/Iris"));
         }
 
