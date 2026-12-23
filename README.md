@@ -26,9 +26,34 @@ For Minecraft 1.21.11 (Fabric + Iris). Free. Made by turt1s.
 
 Don't unzip anything. The files are ready to use.
 
+## Needs
+You need the 1.21.11 version of each of these.
+
+| | Shader | Photon Addons mod |
+|---|---|---|
+| [Fabric](https://fabricmc.net/use/installer/) | Yes | Yes |
+| [Iris](https://modrinth.com/mod/iris) and [Sodium](https://modrinth.com/mod/sodium) | Yes | Yes, to use the shader |
+| [Fabric API](https://modrinth.com/mod/fabric-api) | No | Yes |
+| The shader from this page | | Yes, the mod does nothing without it |
+
+The resource packs only need the shader.
+
+## Supports
+All of these are optional. Nothing breaks if you leave them out.
+
+| Mod or pack | What you get |
+|---|---|
+| [Mod Menu](https://modrinth.com/mod/modmenu) | Opens the Photon Addons settings, where you set each particle |
+| [Enchantment Outlines](https://modrinth.com/resourcepack/glowing-glints) by Tixul (resource pack) | Enchanted items get a glowing outline that gives off light |
+| [MasEffects](https://modrinth.com/mod/mas-effects) by MasUN0 | Its particles glow and get their own settings tab. MasEffects also needs [Cloth Config](https://modrinth.com/mod/cloth-config), or the game crashes when it starts |
+| [Particle Effects](https://modrinth.com/mod/particle-effects) by LopyMine and KlashRaick | Its particles glow, each with its own setting |
+| Other mods that add particles | Most of their particles show up in the settings too, so you can make them glow |
+| [PvP Tweaks](https://github.com/turt1s/pvp-tweaks) 1.2.0 or newer | Its shield break burst gets its own glow setting |
+| [Distant Horizons](https://modrinth.com/mod/distanthorizons) | Works with the shader. This support comes from Photon |
+
 ## Install
 1. Install [Fabric](https://fabricmc.net/use/installer/) for Minecraft 1.21.11.
-2. Put the 1.21.11 versions of these in your `mods` folder: [Iris](https://modrinth.com/mod/iris), [Sodium](https://modrinth.com/mod/sodium), [Fabric API](https://modrinth.com/mod/fabric-api), [Mod Menu](https://modrinth.com/mod/modmenu) and the **Photon Addons mod**.
+2. Put Iris, Sodium, Fabric API, Mod Menu and the **Photon Addons mod** in your `mods` folder.
 3. Put the **shader** in your `shaderpacks` folder, and any **resource packs** in your `resourcepacks` folder.
 4. Start the game. Turn on the resource packs in Options > Resource Packs, and pick the shader in Options > Video Settings > Shader Packs.
 5. **Turn on the light:** in the shader's settings, open **Glow & Lights** and turn on **Colored Lights**. Without it, things glow but don't light up the blocks around them.
@@ -37,10 +62,9 @@ Can't find the folders? In the Minecraft Launcher, open Installations and click 
 
 ## Good to know
 - **No ore pack?** Ores can still glow. Set Glow & Lights > Ores > Glowing Part to Automatic.
-- **Glowing enchanted items** need the [Enchantment Outlines](https://modrinth.com/resourcepack/glowing-glints) pack by Tixul, which we can't include here.
+- **Glowing enchanted items** need the Enchantment Outlines pack, which we can't include here.
 - **Particle settings** are in Mod Menu > Photon Addons.
 - **Low FPS?** Turn off Particles Give Light first, then Colored Lights.
-- **Using MasEffects?** It needs [Cloth Config](https://modrinth.com/mod/cloth-config) too, or the game crashes when it starts.
 
 Playing PvP? Our other mod, [PvP Tweaks](https://github.com/turt1s/pvp-tweaks), works with or without this shader.
 
