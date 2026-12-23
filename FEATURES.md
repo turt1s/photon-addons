@@ -103,7 +103,11 @@ Enchanted armor behind the block shows through it in the original.
 
 ![A glow item frame in the hand at night, washed out with a pale border around it on the left, normal on the right](images/compare/held-item-flash.jpg)
 
-With Edge Highlight on, held items light up with a pale border around them when you face exactly north, east, south or west. The left picture is from a video of our own shader before we fixed this. The original Photon has the same flash. The right picture is the newest build in a different spot, facing the same way.
+- **Problem:** with Edge Highlight on (it's off by default), the item in your hand lights up with a pale border around it when you face north, east, south or west.
+- **Why it happens:** Edge Highlight brightens the edges of anything lined up with the block grid. In those four directions, the item in your hand lines up too, so it gets brightened like a block.
+- **Fix:** Edge Highlight now skips items and only brightens the world.
+
+<sub>The left picture is from a video of our own shader before the fix. The original Photon has the same flash. The right picture is the newest build in a different spot, facing the same way.</sub>
 
 ## Everything at a glance
 
