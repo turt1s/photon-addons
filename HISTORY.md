@@ -1,5 +1,9 @@
 # Every version, in order
 
+**Known problems in the newest version**
+
+- Shader r53: diamonds in the background can flicker.
+
 Click a version to see every file as it was then. Times are UTC.
 
 - **original**: the files from that day.
@@ -81,3 +85,7 @@ Click a version to see every file as it was then. Times are UTC.
 | 2026-12-22 22:33 | shader | [r51](https://github.com/turt1s/photon-addons/tree/8dcf5d64012f494ae53b691de33fad7a4bd6e60a) | Clearer shader menus | The shader menus were hard to read before sharing them with other people. | original |
 | 2026-12-23 00:37 | packs-icons | [v1](https://github.com/turt1s/photon-addons/tree/05d5e9cc58b83a7ad86d46f18342a8281639fb59) | New in-game icons for the packs | The packs needed proper pictures before being shared. | original |
 | 2026-12-23 00:38 | photon-addons | [1.0.0](https://github.com/turt1s/photon-addons/tree/8cca66f5abc8364a915c259b8fc615a50e4b15e4) | First version: particle list, XP orb glow and trim glow per piece | The glow features only work with the shader, so they became their own mod instead of being part of PvP Tweaks. | original |
+| 2026-12-23 01:52 | shader | [r50b](https://github.com/turt1s/photon-addons/tree/0ebc9f4fdce6f4d390c1fcdb17f36cde6f2a822e) | The r52 fixes on top of r50 | The new shader needs the new mods, so the fixes were also made for the older setup. | original |
+| 2026-12-23 01:52 | shader | [r52](https://github.com/turt1s/photon-addons/tree/55f1d6af368381c3ebcd15b64de2b3005a9b7c07) | Dropped enchanted items no longer turn fully bright; first try at hiding glows behind held blocks | Dropped enchanted items turned into flat bright shapes from further away, and glows showed through blocks held in the hand. | original |
+| 2026-12-23 03:06 | shader | [r50c](https://github.com/turt1s/photon-addons/tree/cfd187cb86ac04226c94629bc462336661397d37) | The r53 fixes on top of r50 | Same reason as r50b, for the r53 fixes. | original |
+| 2026-12-23 03:06 | shader | [r53](https://github.com/turt1s/photon-addons/tree/5658a21614fc80ad24534cab1d69de4954fa9adb) | Held blocks hide the glows behind them; held and dropped ores only glow on the specks | Glows close behind a held block still showed through it, and held ore blocks glowed all over instead of only on the specks. | original |
