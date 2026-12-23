@@ -5,6 +5,8 @@
 An unofficial, edited copy of the [Photon](https://github.com/sixthsurge/photon) shader (v1.3b) for Minecraft 1.21.11, by turt1s.
 Ores, armor trims, enchantments, items, blocks and particles glow and light up the world.
 
+**[See everything it does](FEATURES.md)**: how it differs from the original Photon, the 12 problems it fixes, and everything it adds.
+
 | Folder | What it is | Needs |
 |---|---|---|
 | [shader](shader) | The edited shader | Iris |
