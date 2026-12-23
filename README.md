@@ -1,5 +1,7 @@
 # Photon Addons
 
+![A Minecraft base at night with glowing ores, armor trims, enchanted items and glow berries lighting up the blocks around them](banner.png)
+
 An unofficial, edited copy of the [Photon](https://github.com/sixthsurge/photon) shader (v1.3b) for Minecraft 1.21.11, by turt1s.
 Ores, armor trims, enchantments, items, blocks and particles glow and light up the world.
 
