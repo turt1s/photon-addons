@@ -123,6 +123,8 @@ The enchantment shimmer on armor behind the block shows through it in the origin
 
 We ran the unedited original (v1.3-maintenance, commit 90451cc) and build r58 side by side in Minecraft 1.21.11 with Iris 1.10.7. Each of these shows up in the original and is gone in ours.
 
+Our shader is based on Photon v1.3b. The newer Photon v1.4 is also out. We tested it too, and all 7 of these problems are still there. Our shader does not include what v1.4 added.
+
 | What went wrong | Now |
 | --- | --- |
 | Red hitbox and debug lines looked orange, because they went through Photon's lighting and final color processing | Lines are drawn in their exact color, on top of the finished picture |
