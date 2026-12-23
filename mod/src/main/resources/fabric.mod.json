@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "photonaddons",
+  "version": "${version}",
+  "name": "Photon Addons",
+  "description": "An add-on for the glow edition of the Photon shader. Makes particles glow and give off light, with a list to change every single one, and adds the XP orb glow and the glow switch for each armor piece's trim. Does nothing without that shader. Not made by the authors of Photon.",
+  "authors": ["turt1s"],
+  "license": "Apache-2.0",
+  "icon": "assets/photonaddons/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["turt1s.photonaddons.PhotonAddons"],
+    "modmenu": ["turt1s.photonaddons.ModMenuIntegration"]
+  },
+  "mixins": ["photonaddons.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  },
+  "suggests": { "modmenu": "*", "iris": "*", "maseffects": "*" },
+  "breaks": { "pvptweaks": "<1.2.0" }
+}

@@ -1,0 +1,19 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "turt1s.photonaddons.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "XpOrbGlowMixin",
+    "XpOrbStateMixin",
+    "ArmorPieceSlotMixin",
+    "TrimLayerMarkerMixin",
+    "ParticleEngineMixin",
+    "SingleQuadParticleMixin",
+    "QuadParticleGroupMixin",
+    "QuadParticleRenderStateMixin",
+    "SpriteLoaderMixin",
+    "SpriteContentsAccessor"
+  ],
+  "injectors": { "defaultRequire": 1 }
+}
