@@ -376,3 +376,5 @@ r55: speed only, everything looks the same as r54.
 
 r56: r55 skipped the trim flicker fix for trimmed armor items added by other mods; they get it again.
 The pack loads again with Steady Reflections or Held Items Give Light off.
+
+r57: thrown wind charges are visible again, in their normal light colour (since r36 they were not drawn at all).

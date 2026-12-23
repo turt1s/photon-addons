@@ -381,6 +381,7 @@ void main() {
 #endif
 
 #if defined PROGRAM_GBUFFERS_ENTITIES
+    if (entityId != 10250) // [Patch r57] wind charges have no hurt flash (it painted them dark)
     base_color.rgb = mix(base_color.rgb, entityColor.rgb, entityColor.a);
 #endif
 
@@ -529,9 +530,6 @@ void main() {
     }
 #endif
 #if defined PROGRAM_GBUFFERS_ENTITIES
-    // [Patch r36] wind charges: the see-through swirl is drawn solid here, so its dark
-    // pixels would show black. Drop them.
-    if (entityId == 10250 && (max_of(base_color.rgb) < 0.2 || base_color.a < 0.35)) { discard; return; }
     if (entityId == 10250) new_material_mask = 0u;
 #endif
 #if defined PROGRAM_GBUFFERS_ENTITIES || defined PROGRAM_GBUFFERS_HAND
