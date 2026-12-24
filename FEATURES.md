@@ -2,7 +2,7 @@
 
 By turt1s. Made for Minecraft 1.21.11 on Fabric with Iris.
 
-This list compares the edited shader with the original Photon v1.3b by SixthSurge. It covers shader build r58 and Photon Addons 1.0.2.
+This list compares the edited shader with the original Photon v1.3b by SixthSurge. It covers shader build r59 and Photon Addons 1.0.2.
 
 This is an unofficial edit. SixthSurge did not make or approve it, so please don't report problems with it to them.
 
@@ -55,11 +55,17 @@ They glow, fade slowly between green and yellow, and light up the ground. This n
 
 The particles light up the player and the ground. The gold trim glows as well. This needs the Photon Addons mod.
 
+**Totems of undying**
+
+![A totem in the offhand, one on the ground and one in another player's hand at night, dark on the left, glowing gold on the right](images/compare/totems.jpg)
+
+Totems glow and give off warm gold light in your hand, on the ground and in other players' hands. No resource pack is needed.
+
 **End crystals**
 
 ![Two end crystals at night and one in the hand](images/compare/end-crystals.jpg)
 
-In the original, only the core of a placed crystal glows. Here the outer shell and the crystal in your hand glow too, and they light up the area in pink.
+In the original, only the core of a placed crystal glows. Here the outer shell and the crystal in your hand glow too, and placed crystals light up the area in pink. The crystal in your hand also gives light if you turn on Handheld Lighting, which is off by default.
 
 **Enchanted gear**
 
@@ -158,6 +164,7 @@ Most of these have separate switches for glowing and for lighting up the area, p
 - **Blocks:** respawn anchors shine purple instead of orange (brighter with each charge). Ender chests, dragon eggs, firefly bushes and resin glow.
 - **Redstone wire:** in the original, all wire lights up the area in red, even without power. Here only powered wire glows, by signal strength, and it does not light up the area.
 - **Items:** blaze rods, glowstone dust, glow ink, magma cream, ender pearls, fire charges, XP bottles, dragon's breath and more.
+- **Totems of undying:** they glow and give off warm gold light in your hand, on the ground and in other players' hands.
 - **End crystals and fireballs:** they already glow in the original. We made them light up the area, and the shell and item of the end crystal glow too.
 - **Light From Yourself:** stops your held item, your armor, or both from lighting up the area around you. Other players are not affected.
 

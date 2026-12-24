@@ -28,7 +28,7 @@ Original Photon on the left, Photon Addons on the right.
 
 | | What it is | Do I need it? | |
 |---|---|---|---|
-| <img src="images/photon-addons.png" width="64" alt=""> | **Shader**<br>The edited Photon shader, with all the glow, light and fixes | **Yes** | **[Download](https://github.com/turt1s/photon-addons/raw/main/downloads/PhotonAddons-Shader-r58.zip)** |
+| <img src="images/photon-addons.png" width="64" alt=""> | **Shader**<br>The edited Photon shader, with all the glow, light and fixes | **Yes** | **[Download](https://github.com/turt1s/photon-addons/raw/main/downloads/PhotonAddons-Shader-r59.zip)** |
 | <img src="images/photon-addons.png" width="64" alt=""> | **Photon Addons mod**<br>Makes particles glow, with a setting for every single one. Also adds the XP orb fade and trim switches for each armor piece | Recommended | **[Download](https://github.com/turt1s/photon-addons/raw/main/downloads/photonaddons-1.0.2.jar)** |
 | <img src="images/glowing-ores.png" width="64" alt=""> | **Glowing Ores**<br>Resource pack: normal ores, but the ore part glows | Pick one ore pack | **[Download](https://github.com/turt1s/photon-addons/raw/main/downloads/Glowing-Ores.zip)** |
 | <img src="images/glowing-highlighted-ores.png" width="64" alt=""> | **Glowing Highlighted Ores**<br>Resource pack: ores with a glowing outline, easier to spot | Pick one ore pack | **[Download](https://github.com/turt1s/photon-addons/raw/main/downloads/Glowing-Highlighted-Ores.zip)** |
